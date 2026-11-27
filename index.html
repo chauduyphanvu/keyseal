@@ -9,82 +9,238 @@
 <link rel="stylesheet" href="./assets/site.css">
 <script src="./assets/site.js" defer></script>
 </head>
-<body class="page-index" data-api="https://api.keyseal.app">
+<body class="page-index" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
+<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="./buy/">Buy Keyseal Pro</a></p>
+<header class="wrap top">
   <a class="mark" href="./"><img src="./assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
   <nav aria-label="Site">
     <a href="./pricing/">Pricing</a>
+    <a class="hide-narrow" href="./apps/">Tested apps</a>
+    <a class="hide-narrow" href="./stores/">What Keyseal stores</a>
     <a href="./help/">Help</a>
-    <a href="./stores/">What Keyseal stores</a>
-    <a class="nav-download" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
 <section class="hero">
-  <h1>Type a few letters. Keyseal types the rest.</h1>
-  <p class="lede">Keyseal is a text expander for the Mac. Give your address, your replies and your signature a short trigger, and Keyseal types them wherever you are writing. Your snippets are encrypted on your Mac, and your text never leaves it.</p>
-  <p class="typing" role="img" aria-label="An example: typing ;addr in a sentence turns it into an address."><span class="typed"></span><span class="marked"></span><span class="caret" aria-hidden="true"></span></p>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Text expander for the Mac</p>
+      <h1>Type a few letters. Keyseal types the rest.</h1>
+      <p class="lede">Give your address, your replies and your signature a short trigger, and Keyseal types them wherever you are writing. Your snippets are encrypted on your Mac, and your text never leaves it.</p>
+      <p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download Keyseal 1.0.0</a> <a class="more" href="pricing/">See pricing</a></p>
+      <p class="fine">Free for the 10 snippets you use most, with 14 days of Pro on every Mac. Runs on macOS 26 or later, on Macs with Apple silicon.</p>
+    </div>
+    <div class="demo">
+      <div class="demo-head"><span>New message</span><span class="demo-state">Expanding</span></div>
+      <p class="typing" role="img" aria-label="An example: typing ;addr in a sentence turns it into an address."><span class="typed"></span><span class="marked"></span><span class="caret" aria-hidden="true"></span></p>
+      <div class="try">
+        <label for="try-field">Your turn. Type <kbd>;addr</kbd>, <kbd>;late</kbd> or <kbd>;sig</kbd> here.</label>
+        <textarea id="try-field" rows="3" spellcheck="false" autocomplete="off" placeholder="Please send the contract to ;addr"></textarea>
+        <p class="try-status" role="status">This box only imitates Keyseal. The app does it in your own apps.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<figure class="shot hero-shot">
-  <picture><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s Snippets window: the library in the sidebar, snippets with their triggers and how often each is used, and a meeting follow-up open in the editor with a choice of greeting and a tab stop for the name." loading="lazy" decoding="async"></picture>
-</figure>
-
-<h2>What you can count on</h2>
-<ul class="promises">
-  <li>
-    <h3>It types, so it works where pasting doesn't</h3>
-    <p>Keyseal types its text as keys, in order, even when you type fast, so it works in terminals, remote desktops and web apps as well as ordinary text fields. Formatted snippets are pasted, and your clipboard is put back right after. Press Backspace right after an expansion to take it back.</p>
-  </li>
-  <li>
-    <h3>Your text stays on your Macs</h3>
-    <p>Your snippets are encrypted, and the key is kept in your Mac's Keychain. Snippets you mark sensitive ask for Touch ID first. To keep your Macs the same, Pro syncs through a folder you already sync, as one encrypted file per Mac. The only connection Keyseal makes is the update check, and you can turn it off. <a href="stores/">What Keyseal stores</a> lists every file and the exact request.</p>
-  </li>
-  <li>
-    <h3>You buy it once and keep it</h3>
-    <p>No account and no subscription. Pro is $39 with a year of new features. After that year Keyseal keeps working, with every fix for new versions of macOS, and you pay for another year only if you want its features. Export your snippets whenever you like.</p>
-  </li>
-</ul>
-
-<div class="shots pair">
-  <figure class="shot">
-    <picture><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="392" height="384" alt="Keyseal&#x27;s menu in the menu bar: Expanding, a search box, and the last three expansions." loading="lazy" decoding="async"></picture>
-    <figcaption>The menu bar shows whether Keyseal is on, and what just went in.</figcaption>
-  </figure>
-  <figure class="shot">
-    <picture><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="332" height="236" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill." loading="lazy" decoding="async"></picture>
-    <figcaption>In Pro, ⌃⌥F fills a form from your own details.</figcaption>
-  </figure>
-</div>
-
-
-<section class="get" id="get">
-  <h2>Try Keyseal free</h2>
-  <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. Pro is $39 once, with a year of new features.</p>
-  <p><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download Keyseal 1.0.0</a> <a href="pricing/">See pricing</a></p>
-  <p class="note">Keyseal runs on macOS 26 or later, on Macs with Apple silicon.</p>
+<section class="band tight">
+  <div class="wrap">
+    <ul class="facts">
+      <li><strong><span data-pro-price>$39</span>, once</strong><span>No subscription. A year of new features is included.</span></li>
+      <li><strong>No account</strong><span>Download it and start. There's nothing to sign up for.</span></li>
+      <li><strong>Encrypted on your Mac</strong><span>The key is kept in your Mac's Keychain.</span></li>
+      <li><strong>One request a day</strong><span>The update check, and you can turn it off.</span></li>
+    </ul>
+    <figure class="hero-shot">
+      <picture><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s Snippets window: the library in the sidebar, snippets with their triggers and how often each is used, and a meeting follow-up open in the editor with a choice of greeting and a tab stop for the name." loading="lazy" decoding="async"></picture>
+      <figcaption>A meeting follow-up behind <span class="trigger">;mtg</span>: pick the greeting, Tab to the name, and finish where the cursor lands.</figcaption>
+    </figure>
+  </div>
 </section>
 
+<section class="band">
+  <div class="wrap">
+    <h2>What you can count on</h2>
+    <ul class="promises">
+      <li>
+        <h3>It types, so it works where pasting doesn't</h3>
+        <p>Keyseal types its text as keys, in order, even when you type fast, so it works in terminals, remote desktops and web apps as well as ordinary text fields. Formatted snippets are pasted, and your clipboard is put back right after.</p>
+        <a class="more" href="apps/">See the apps it's tested in</a>
+      </li>
+      <li>
+        <h3>Your text stays on your Macs</h3>
+        <p>Your snippets are encrypted, and snippets you mark sensitive ask for Touch ID first. To keep your Macs the same, Pro syncs through a folder you already sync, as one encrypted file per Mac.</p>
+        <a class="more" href="stores/">See every file Keyseal keeps</a>
+      </li>
+      <li>
+        <h3>You buy it once and keep it</h3>
+        <p>Pro is <span data-pro-price>$39</span> with a year of new features. After that year Keyseal keeps working, with every fix for new versions of macOS. Export your snippets whenever you like.</p>
+        <a class="more" href="pricing/">See what's free and what's Pro</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band wash switch">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Switching</p>
+      <h2>Leaving a subscription? Bring your snippets.</h2>
+      <p class="sub">Keyseal shows every snippet before anything is added: what it'll type, what changed, and which ones it can't bring over. Pick where you're coming from.</p>
+      <ul class="from">
+        <li><a href="textexpander-alternative/">TextExpander</a></li>
+        <li><a href="typinator-alternative/">Typinator</a></li>
+        <li><a href="espanso-alternative/">Espanso</a></li>
+        <li><a href="raycast-alternative/">Raycast</a></li>
+        <li><a href="alfred-alternative/">Alfred</a></li>
+        <li><a href="atext-alternative/">aText</a></li>
+        <li><a href="apple-text-replacement/">Apple's Text Replacement</a></li>
+      </ul>
+    </div>
+    <div class="cost">
+      <h3>Three years of a text expander</h3>
+      <dl>
+        <div><dt>Keyseal Pro, bought once <b>$39</b></dt><dd class="ours" style="width: 21.7%"></dd></div>
+        <div><dt>TextExpander Pro, $60 a year <b>$180</b></dt><dd style="width: 100%"></dd></div>
+      </dl>
+      <p class="fine">Keyseal is $77 over three years if you add both optional years of new features. TextExpander's price is from its pricing page, checked on 27 November 2026. It runs on Windows and phones, which Keyseal doesn't: <a href="textexpander-alternative/">where TextExpander is still the better choice</a>. TextExpander is a trademark of its owner; Keyseal isn't connected with it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>More than pasting text</h2>
+    <p class="sub">The whole engine is free. Pro adds the parts marked Pro.</p>
+    <div class="features">
+      <article class="feature">
+        <div class="pic"><picture><source srcset="./assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/landed-light.png" width="325" height="102" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>Take it back with Backspace</h3><p>Fired by mistake? Press Backspace right after an expansion to take it back.</p></div>
+      </article>
+      <article class="feature">
+        <div class="pic"><picture><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="392" height="384" alt="Keyseal&#x27;s menu in the menu bar: Expanding, a search box, and the last three expansions." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>See what just went in</h3><p>The menu bar shows whether Keyseal is on, and the last expansions with the app each one went to.</p></div>
+      </article>
+      <article class="feature">
+        <div class="pic"><picture><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="332" height="236" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>Fill a form from your details <span class="pro">Pro</span></h3><p><kbd>⌃⌥F</kbd> fills your name, addresses and phone numbers, chosen by each field's label.</p></div>
+      </article>
+      <article class="feature wide">
+        <div class="pic"><picture><source srcset="./assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: the last expansions and where each went, one that missed with the reason and the fix, and this week&#x27;s count by app." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>When something doesn't expand, Keyseal says why</h3><p>Activity lists the last expansions and where each went. A miss comes with its reason and the fix, so you aren't left guessing.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band wash privacy">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Privacy</p>
+      <h2>Your text never leaves your Mac</h2>
+      <p class="sub">The only connection Keyseal makes is the update check, and you can turn it off. This is the whole request.</p>
+      <ul class="checks">
+        <li>Your snippets are encrypted with AES-256, and the key is kept in your Mac's Keychain.</li>
+        <li>Snippets you mark sensitive ask for Touch ID first.</li>
+        <li>Keyseal pauses while a password field is open.</li>
+        <li>A copy of your vault is kept for each of the last 14 days you changed it.</li>
+      </ul>
+      <a class="more" href="stores/">What Keyseal stores, file by file</a>
+    </div>
+    <div class="request">
+      <header>Once a day, if you allow it</header>
+<pre>GET https://keyseal.app/appcast.xml
+User-Agent: Keyseal/1.0.0 Sparkle/2.10.1</pre>
+      <footer>Nothing about your Mac, your snippets or how you use them goes with it.</footer>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Free to use. Pro once.</h2>
+    <p class="sub">Every Mac gets 14 days of Pro, counted from your first expansion. When they end, nothing is deleted or locked.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul class="checks">
+          <li>Keep as many snippets as you like, and choose 10 that expand</li>
+          <li>The whole engine: tab stops, dates, the clipboard, Backspace to undo</li>
+          <li>The encrypted vault, daily snapshots and Touch ID</li>
+          <li>Import and export</li>
+          <li>Every update</li>
+        </ul>
+        <a class="button plain" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download Keyseal 1.0.0</a>
+      </div>
+      <div class="plan best">
+        <h3>Pro</h3>
+        <p class="price"><span data-pro-price>$39</span><small>once</small></p>
+        <ul class="checks">
+          <li>All of your snippets expand</li>
+          <li>Sync between your Macs through a folder you choose</li>
+          <li>Formatted snippets with links and pictures</li>
+          <li>Choice lists, forms, and text from 1Password</li>
+          <li>Snippets that expand only in some apps or sites</li>
+          <li>A year of new features, on all of your Macs</li>
+        </ul>
+        <a class="button" href="buy/">Buy Keyseal Pro</a>
+      </div>
+    </div>
+    <p class="after-plans">Ask within 30 days for your money back, no reason needed. Students and teachers get half off. <a href="pricing/">Compare Free and Pro line by line</a></p>
+
+    <h2 class="next">Questions</h2>
+    <div class="faq">
+      <details><summary>What happens when my year of new features ends?</summary><p>Nothing stops. Keyseal keeps working with everything you had, and still gets the fixes that keep it working on new versions of macOS. Another year of new features is $19, only if you want it.</p></details>
+      <details><summary>Does it work in password fields?</summary><p>No. Password fields turn on macOS's Secure Input, which hides keys from every app like Keyseal, so nothing expands there. <a href="secure-input/">More about Secure Input</a>.</p></details>
+      <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one encrypted file there, and Keyseal itself never connects to the network.</p></details>
+      <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs on the Mac.</p></details>
+      <details><summary>What does Keyseal need?</summary><p>macOS 26 or later, on a Mac with Apple silicon (M1 or later).</p></details>
+      <details><summary>Can I get my snippets out again?</summary><p>Yes. Export your snippets whenever you like, on Free or Pro. <a href="formats/">File formats</a> shows how each file is laid out.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="wrap">
+    <div>
+      <h2>Try Keyseal free</h2>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
+    </div>
+    <div>
+      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download Keyseal 1.0.0</a>
+      <p class="fine">macOS 26 or later, Apple silicon</p>
+    </div>
+  </div>
+</section>
 
 </main>
-<footer class="bottom">
-  <nav aria-label="More">
-    <a href="./pricing/">Pricing</a>
-    <a href="./help/">Help</a>
-    <a href="./stores/">What Keyseal stores</a>
-    <a href="./apps/">Tested apps</a>
-    <a href="./formats/">File formats</a>
-    <a href="./changelog/">What's new</a>
-    <a href="./press/">Press</a>
-    <a href="./feedback/">Send feedback</a>
-    <a href="./resend/">Resend my license</a>
-    <a href="./terms/">Terms</a>
-    <a href="./privacy/">Privacy</a>
-    <a href="./refunds/">Refunds</a>
-    <a href="./acknowledgements/">Acknowledgements</a>
-    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
-  </nav>
+<footer class="wrap bottom">
+  <div class="cols">
+    <div><h3>Keyseal</h3><ul>
+      <li><a href="./pricing/">Pricing</a></li>
+      <li><a href="./apps/">Tested apps</a></li>
+      <li><a href="./changelog/">What's new</a></li>
+      <li><a href="./press/">Press</a></li>
+    </ul></div>
+    <div><h3>Help</h3><ul>
+      <li><a href="./help/">Help</a></li>
+      <li><a href="./feedback/">Send feedback</a></li>
+      <li><a href="./resend/">Resend my license</a></li>
+      <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div><h3>Your data</h3><ul>
+      <li><a href="./stores/">What Keyseal stores</a></li>
+      <li><a href="./formats/">File formats</a></li>
+      <li><a href="./privacy/">Privacy</a></li>
+      <li><a href="./acknowledgements/">Acknowledgements</a></li>
+    </ul></div>
+    <div><h3>Buying</h3><ul>
+      <li><a href="./terms/">Terms</a></li>
+      <li><a href="./refunds/">Refunds</a></li>
+    </ul></div>
+  </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
 </footer>
 </body>

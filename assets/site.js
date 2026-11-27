@@ -1,9 +1,26 @@
-// The site's one script: the line on the home page that shows a trigger turning into text, the resend and
-// feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
+// The site's one script: the line on the home page that shows a trigger turning into text and the box to try one in,
+// the resend and feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
 "use strict";
 
 const api = document.body.dataset.api;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// A sale, from site.json: until it ends, its price stands beside the regular one and its code goes to the checkout.
+// It ends by the visitor's clock, so the site needs no republish. A code from a mail, or a renewal, takes its place.
+const saleOn = (() => {
+    const { saleCode, saleEnds } = document.body.dataset;
+    const params = new URLSearchParams(location.search);
+    return Boolean(saleCode) && Date.now() < Date.parse(saleEnds) && !params.has("code") && !params.has("renew");
+})();
+
+function sale() {
+    document.querySelectorAll(".sale").forEach((banner) => { banner.hidden = false; });
+    document.querySelectorAll("[data-pro-price]").forEach((price) => {
+        const regular = document.createElement("s");
+        regular.textContent = price.textContent;
+        price.replaceChildren(regular, ` ${document.body.dataset.salePrice}`);
+    });
+}
 
 // The home page's line: what someone types, the trigger shown underlined as Keyseal's keyboard shows it, then the
 // text it stands for.
@@ -17,15 +34,16 @@ function typingLine(root) {
     const typed = root.querySelector(".typed");
     const marked = root.querySelector(".marked");
     const show = (a, m = "") => { typed.textContent = a; marked.textContent = m; };
-    if (reduceMotion) {
-        const e = examples[0];
-        show(e.before + e.text + e.after);
-        return;
-    }
+    // The first example stands finished until the line starts moving, so the page never opens on an empty box.
+    show(examples[0].before + examples[0].text + examples[0].after);
+    if (reduceMotion) return;
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async () => {
-        for (let i = 0; ; i = (i + 1) % examples.length) {
+        await wait(2200);
+        for (let i = 1; ; i = (i + 1) % examples.length) {
             const e = examples[i];
+            show("");
+            await wait(500);
             for (let n = 0; n <= e.before.length; n++) { show(e.before.slice(0, n)); await wait(28); }
             for (let n = 1; n <= e.trigger.length; n++) { show(e.before, e.trigger.slice(0, n)); await wait(110); }
             await wait(700);
@@ -33,10 +51,24 @@ function typingLine(root) {
             await wait(140);
             for (let n = 1; n <= e.after.length; n++) { show(e.before + e.text + e.after.slice(0, n)); await wait(60); }
             await wait(2600);
-            show("");
-            await wait(500);
         }
     })();
+}
+
+// The home page's box: a trigger typed here turns into its text, as Keyseal does it in a real app.
+function tryField(root) {
+    const field = root.querySelector("textarea");
+    const status = root.querySelector(".try-status");
+    field.addEventListener("input", () => {
+        const caret = field.selectionStart;
+        const head = field.value.slice(0, caret);
+        const hit = examples.find((e) => head.endsWith(e.trigger));
+        if (!hit) return;
+        const start = caret - hit.trigger.length;
+        field.value = head.slice(0, start) + hit.text + field.value.slice(caret);
+        field.selectionStart = field.selectionEnd = start + hit.text.length;
+        status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
+    });
 }
 
 // The resend and feedback forms: their fields and Cloudflare's check, posted to the license server.
@@ -104,7 +136,7 @@ function sentWith(form) {
 function checkout(root) {
     const params = new URLSearchParams(location.search);
     const renew = params.get("renew");
-    const code = renew ? null : params.get("code");
+    const code = renew ? null : params.get("code") ?? (saleOn ? document.body.dataset.saleCode : null);
     const discountCode = code && /^[A-Za-z0-9]{1,32}$/.test(code) ? code : undefined;
     const button = root.querySelector("button");
     const status = root.querySelector(".status");
@@ -197,7 +229,9 @@ function license(root) {
     ask();
 }
 
+if (saleOn) sale();
 document.querySelectorAll(".typing").forEach(typingLine);
+document.querySelectorAll(".try").forEach(tryField);
 document.querySelectorAll("form.feedback").forEach(sentWith);
 document.querySelectorAll("form[data-endpoint]").forEach(postForm);
 document.querySelectorAll(".buy").forEach(checkout);
