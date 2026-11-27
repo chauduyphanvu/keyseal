@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure Input · Keyseal</title>
+<meta name="description" content="Why nothing expands in a password field, how Keyseal tells you, and what to do when an app leaves Secure Input on.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-secure-input" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Secure Input</h1>
+<p class="lede">While you type a password, macOS hides your keys from every other app, Keyseal included. Nothing expands then, and that's how it should be.</p>
+
+<h2>What it is</h2>
+<p>When a password field has the keyboard, macOS turns on Secure Input. Until it's turned off again, no other app can see what you type. Text expanders, keyboard tools and anything else that watches the keyboard all stop seeing keys. Keyseal doesn't try to get around it.</p>
+<p>Some apps turn it on for other reasons. Terminal and iTerm2 have <strong>Secure Keyboard Entry</strong> in their app menu, which hides everything you type in them. A password manager turns it on while you type your main password.</p>
+
+<h2>How Keyseal tells you</h2>
+<p>While Secure Input is on, Keyseal's menu says <strong>Paused by secure input</strong>, and names the app that turned it on when macOS says which. Triggers you type then stay as you typed them, and expanding starts again by itself once Secure Input ends.</p>
+<p>Usually that's a few seconds: you type a password and move on. If one app keeps it on for longer than typing a password takes, Keyseal sends a notification naming it, since a quiet stop is the most confusing thing a text expander can do.</p>
+
+<h2>When an app leaves it on</h2>
+<ul>
+  <li>Finish with the password field, or click somewhere else.</li>
+  <li>In Terminal or iTerm2, turn off Secure Keyboard Entry in the app menu, if you don't need it.</li>
+  <li>Otherwise, quit the app Keyseal names and open it again. An app that leaves Secure Input on after its password field is gone has a bug, and quitting it turns Secure Input off.</li>
+</ul>
+
+<h2>Fields that aren't password fields</h2>
+<p>Some pages ask for a PIN or a one-time code in a field that doesn't turn on Secure Input. Keyseal can see those keys, and your triggers still expand there. But Keyseal never learns from them: suggestions and learned replies skip any field named for a password, a PIN, a one-time or security code, a card number or an API key, and everything typed in a password manager. <a href="../stores/">What Keyseal stores</a> has the details.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

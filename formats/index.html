@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File formats · Keyseal</title>
+<meta name="description" content="How Keyseal's exports, vault, recovery file and license are laid out, so your snippets are never locked in.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-formats" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>File formats</h1>
+<p class="lede">Your snippets are yours. Every file Keyseal writes is described here, so you can read your data with or without Keyseal.</p>
+
+<h2>Plain exports</h2>
+<p>To take your snippets anywhere else, choose Import and Export › Export… in the toolbar of Keyseal's Snippets window, then JSON or CSV. Sensitive snippets and your records go in only if you say so, since these files aren't encrypted.</p>
+
+<h3>JSON</h3>
+<p>Everything a snippet holds. The top level has <code>type</code> (always <code>keyseal.snippets</code>), <code>format</code> (1), <code>exported</code> (ISO 8601, UTC), <code>app</code> (the Keyseal that wrote it), <code>snippets</code> and, if you chose them, <code>records</code>. <code>sensitive</code>, <code>forms</code>, <code>bindings</code>, <code>source</code>, <code>folder</code>, <code>rtfd</code> and <code>scopes</code> are left out when they'd be empty or false. Readers should ignore fields they don't know: later versions may add some, never rename them.</p>
+<table>
+  <thead><tr><th scope="col">Snippet field</th><th scope="col">What it holds</th></tr></thead>
+  <tbody>
+    <tr><td><code>trigger</code>, <code>name</code>, <code>text</code></td><td>The trigger, its name, and the text it types, placeholders such as <code>&#123;&#123;cursor}}</code> included.</td></tr>
+    <tr><td><code>enabled</code></td><td>Whether it expands.</td></tr>
+    <tr><td><code>sensitive</code></td><td><code>true</code> if it asks for Touch ID.</td></tr>
+    <tr><td><code>forms</code></td><td>What to type instead in a field that asks for one <code>kind</code> of thing: <code>email</code>, <code>phone</code>, <code>givenName</code>, <code>familyName</code>, <code>fullName</code>, <code>street</code>, <code>city</code>, <code>postalCode</code>, <code>country</code>, <code>organization</code>, <code>username</code> or <code>url</code>.</td></tr>
+    <tr><td><code>bindings</code></td><td>Where it may expand: apps by bundle id (<code>app</code>, <code>appName</code>) and sites (<code>host</code>).</td></tr>
+    <tr><td><code>source</code></td><td>Where its text comes from at the moment it's typed: <code>onePassword</code> (an <code>op://</code> reference), <code>file</code> (a path) or <code>contact</code> (a field kind from your own card).</td></tr>
+    <tr><td><code>folder</code></td><td>The name of the folder it's in. Importing puts it back in the folder with that name, made if there isn't one.</td></tr>
+    <tr><td><code>rtfd</code></td><td>A formatted snippet's formatting and pictures: flat RTFD, as macOS writes it, in base64. <code>text</code> is then its plain text, without the pictures.</td></tr>
+  </tbody>
+</table>
+<p>A record has a <code>key</code>, a <code>name</code> and <code>values</code>, each with a <code>kind</code>, a <code>label</code>, the <code>value</code> and, optionally, <code>scopes</code> shaped like bindings.</p>
+<pre>&#123;
+  &quot;app&quot; : &quot;Keyseal 1.0.0 (1)&quot;,
+  &quot;exported&quot; : &quot;2026-11-25T10:00:00Z&quot;,
+  &quot;format&quot; : 1,
+  &quot;records&quot; : [
+    &#123;
+      &quot;key&quot; : &quot;me&quot;,
+      &quot;name&quot; : &quot;Me&quot;,
+      &quot;values&quot; : [
+        &#123;
+          &quot;kind&quot; : &quot;email&quot;,
+          &quot;label&quot; : &quot;&quot;,
+          &quot;value&quot; : &quot;sam@example.com&quot;
+        },
+        &#123;
+          &quot;kind&quot; : &quot;phone&quot;,
+          &quot;label&quot; : &quot;mobile&quot;,
+          &quot;value&quot; : &quot;+1 555 0100&quot;
+        },
+        &#123;
+          &quot;kind&quot; : &quot;email&quot;,
+          &quot;label&quot; : &quot;proton&quot;,
+          &quot;scopes&quot; : [
+            &#123;
+              &quot;host&quot; : &quot;proton.me&quot;
+            }
+          ],
+          &quot;value&quot; : &quot;sam@proton.me&quot;
+        }
+      ]
+    }
+  ],
+  &quot;snippets&quot; : [
+    &#123;
+      &quot;enabled&quot; : true,
+      &quot;folder&quot; : &quot;Personal&quot;,
+      &quot;name&quot; : &quot;Email&quot;,
+      &quot;text&quot; : &quot;sam@example.com&quot;,
+      &quot;trigger&quot; : &quot;@email&quot;
+    },
+    &#123;
+      &quot;bindings&quot; : [
+        &#123;
+          &quot;app&quot; : &quot;com.apple.mail&quot;,
+          &quot;appName&quot; : &quot;Mail&quot;
+        }
+      ],
+      &quot;enabled&quot; : true,
+      &quot;name&quot; : &quot;Signature&quot;,
+      &quot;rtfd&quot; : &quot;cnRmZAAAAAADAAAAAgAAAAcAAABUWFQucnRmAQAAAC5SAQAAKwAAAAEAAABKAQAAe1xydGYxXGFuc2lcYW5zaWNwZzEyNTJcY29jb2FydGYyOTA4Clxjb2NvYXRleHRzY2FsaW5nMFxjb2NvYXBsYXRmb3JtMHtcZm9udHRibFxmMFxmbmlsXGZjaGFyc2V0MCBIZWx2ZXRpY2FOZXVlO30Ke1xjb2xvcnRibDtccmVkMjU1XGdyZWVuMjU1XGJsdWUyNTU7fQp7XCpcZXhwYW5kZWRjb2xvcnRibDs7fQpccGFyZFx0eDU2MFx0eDExMjBcdHgxNjgwXHR4MjI0MFx0eDI4MDBcdHgzMzYwXHR4MzkyMFx0eDQ0ODBcdHg1MDQwXHR4NTYwMFx0eDYxNjBcdHg2NzIwXHBhcmRpcm5hdHVyYWxccGFydGlnaHRlbmZhY3RvcjAKClxmMFxiXGZzMjYgXGNmMCBCZXN0LApcYjAgXApTYW19AQAAACMAAAABAAAABwAAAFRYVC5ydGYQAAAAxYEIa7YBAAAAAAAAAAAAAA==&quot;,
+      &quot;text&quot; : &quot;Best,\nSam&quot;,
+      &quot;trigger&quot; : &quot;;sig&quot;
+    },
+    &#123;
+      &quot;enabled&quot; : true,
+      &quot;folder&quot; : &quot;Personal&quot;,
+      &quot;forms&quot; : [
+        &#123;
+          &quot;kind&quot; : &quot;street&quot;,
+          &quot;text&quot; : &quot;1 Main St&quot;
+        },
+        &#123;
+          &quot;kind&quot; : &quot;city&quot;,
+          &quot;text&quot; : &quot;Springfield&quot;
+        }
+      ],
+      &quot;name&quot; : &quot;Home address&quot;,
+      &quot;text&quot; : &quot;1 Main St, Springfield&quot;,
+      &quot;trigger&quot; : &quot;;home&quot;
+    },
+    &#123;
+      &quot;bindings&quot; : [
+        &#123;
+          &quot;host&quot; : &quot;github.com&quot;
+        }
+      ],
+      &quot;enabled&quot; : false,
+      &quot;name&quot; : &quot;Reply to \&quot;thanks\&quot;&quot;,
+      &quot;text&quot; : &quot;You&#x27;re welcome!&quot;,
+      &quot;trigger&quot; : &quot;;thx&quot;
+    },
+    &#123;
+      &quot;enabled&quot; : true,
+      &quot;name&quot; : &quot;Account number&quot;,
+      &quot;sensitive&quot; : true,
+      &quot;text&quot; : &quot;0123 4567&quot;,
+      &quot;trigger&quot; : &quot;;acct&quot;
+    },
+    &#123;
+      &quot;enabled&quot; : true,
+      &quot;name&quot; : &quot;Wi-Fi password&quot;,
+      &quot;source&quot; : &#123;
+        &quot;onePassword&quot; : &quot;op://Private/Wi-Fi/password&quot;
+      },
+      &quot;text&quot; : &quot;&quot;,
+      &quot;trigger&quot; : &quot;;wifi&quot;
+    }
+  ],
+  &quot;type&quot; : &quot;keyseal.snippets&quot;
+}</pre>
+
+<h3>CSV</h3>
+<p>For spreadsheets and other text expanders. The columns are <code>trigger,name,text,enabled,sensitive,folder</code>, with <code>folder</code> empty for a snippet in none. Every field is in double quotes, a quote inside one is doubled, and line breaks inside a snippet's text stay as they are. Rows end with CRLF, and the file starts with a UTF-8 byte-order mark so spreadsheets read it as UTF-8. Snippets whose text comes from a source have no text to write, so they're left out. A formatted snippet goes in as its plain text.</p>
+<pre>&quot;trigger&quot;,&quot;name&quot;,&quot;text&quot;,&quot;enabled&quot;,&quot;sensitive&quot;,&quot;folder&quot;
+&quot;@email&quot;,&quot;Email&quot;,&quot;sam@example.com&quot;,&quot;true&quot;,&quot;false&quot;,&quot;Personal&quot;
+&quot;;sig&quot;,&quot;Signature&quot;,&quot;Best,
+Sam&quot;,&quot;true&quot;,&quot;false&quot;,&quot;&quot;
+&quot;;home&quot;,&quot;Home address&quot;,&quot;1 Main St, Springfield&quot;,&quot;true&quot;,&quot;false&quot;,&quot;Personal&quot;
+&quot;;thx&quot;,&quot;Reply to &quot;&quot;thanks&quot;&quot;&quot;,&quot;You&#x27;re welcome!&quot;,&quot;false&quot;,&quot;false&quot;,&quot;&quot;
+&quot;;acct&quot;,&quot;Account number&quot;,&quot;0123 4567&quot;,&quot;true&quot;,&quot;true&quot;,&quot;&quot;</pre>
+
+<h2>Sealed exports</h2>
+<p>A <code>.keysealexport</code> file holds your whole library, sensitive snippets and records included, locked with a passphrase you choose. It's laid out the same way as the vault:</p>
+<table>
+  <thead><tr><th scope="col">Bytes</th><th scope="col">What they hold</th></tr></thead>
+  <tbody>
+    <tr><td>3</td><td><code>KSX</code></td></tr>
+    <tr><td>1</td><td>The format: 1.</td></tr>
+    <tr><td>4</td><td>The header's length, big-endian.</td></tr>
+    <tr><td>as long as that</td><td>The header, as JSON: <code>format</code>, <code>minimumReader</code>, <code>keyID</code>, <code>deviceID</code> (empty here) and <code>slots</code>, with one passphrase slot.</td></tr>
+    <tr><td>the rest</td><td>The contents, sealed with AES-256-GCM: a 12-byte nonce, the ciphertext, then a 16-byte tag. Every byte before them is the authenticated data, so the header can't be changed on its own.</td></tr>
+  </tbody>
+</table>
+<p>The key is a random 256-bit key made for this export, in the passphrase slot. The contents are JSON with <code>version</code>, <code>exported</code> (seconds since 1 January 2001), <code>app</code> and <code>contents</code>, the library as the vault holds it (below), with sensitive values sealed with the export's key.</p>
+
+<h2>The passphrase slot</h2>
+<p>Sealed exports and the recovery file keep their key the same way. The slot has <code>kind</code> (<code>passphrase</code>), <code>salt</code> (16 bytes, base64), <code>rounds</code> (600,000) and <code>wrappedKey</code> (60 bytes, base64). To get the key:</p>
+<ol>
+  <li>Derive a 32-byte key with PBKDF2-HMAC-SHA256 from the passphrase (UTF-8, in Unicode normal form C), the salt and the rounds.</li>
+  <li>Open <code>wrappedKey</code> with it, as AES-256-GCM (12-byte nonce, the 32-byte key, a 16-byte tag), with the authenticated data <code>keyseal.passphrase-slot</code>, a zero byte, and the <code>keyID</code> as text.</li>
+  <li>Check it: <code>keyID</code> is the first 8 bytes, in hex, of HMAC-SHA256 with the key over the text <code>sigil.key-id</code>.</li>
+</ol>
+
+<h2>The recovery file</h2>
+<p>A <code>.keysealrecovery</code> file holds your vault's key in a passphrase slot, so a new Mac, or a lost Keychain, never costs you your snippets. It's plain JSON: <code>type</code> (<code>keyseal.recovery</code>), <code>format</code> (1), <code>keyID</code>, <code>slot</code>, <code>created</code> and a <code>note</code>. The file and its passphrase together open your vault and every snapshot of it. Neither does alone.</p>
+
+<h2>The vault</h2>
+<p><code>vault.keyseal</code>, and each snapshot in <code>Backups</code>, is laid out like a sealed export, with <code>KSV</code> and format 3. Its header names the key by <code>keyID</code>, and its one slot, <code>device</code>, says the key is in your login Keychain, as “Keyseal vault key”. The recovery file holds the same key.</p>
+<p>The contents are Keyseal's own JSON, which may change between versions. Use the plain JSON export to move snippets. Inside, sensitive text and record values are sealed again with the same key, as <code>{"sealed": …}</code> in base64 (nonce, ciphertext, tag). The authenticated data is the snippet's id as 16 bytes, or for a record value the text <code>sigil.record</code> followed by the record's and the value's ids, 16 bytes each.</p>
+<p>A header with a <code>minimumReader</code> higher than a Keyseal knows makes that Keyseal open the vault read-only, so an older version never saves over a newer file. From Keyseal 1.0, format 3 stays as it is: a version that adds something an older one would drop raises <code>minimumReader</code>.</p>
+
+<h2>Sync files</h2>
+<p>With sync on, each Mac writes <code>vault.&lt;id&gt;.keyseal</code> to the <code>Keyseal</code> folder in the folder you chose. The id is 16 hex characters, the start of a SHA-256 hash of the Mac's hardware id, so it's the same on every launch and can't be traced back to the Mac. Each Mac writes only its own file and reads the others'. Files with any other name, such as a sync service's conflict copies, are ignored.</p>
+<p>The file is laid out like the vault, with <code>KSY</code> and format 1. Its header names the vault key by <code>keyID</code> and the Mac by <code>deviceID</code>, and its one slot is <code>device</code>: there's never a passphrase slot, so the file is only as easy to open as the random key. Inside is JSON with the Mac's name, when it was written, and the synced library: <code>snippets</code>, <code>folders</code>, <code>records</code> and <code>deletions</code>, as the vault holds them.</p>
+<p>Each snippet, folder and record has a <code>revision</code>, raised by one at every save that changes it, and <code>updated</code>. A deletion keeps the id and the revision it was deleted at, for 365 days. Each Mac merges every file it reads: for each id the higher revision wins, then the later <code>updated</code>, so every Mac comes to the same library whatever order the files arrive in. A file that doesn't open is waited for, never taken to mean anything was deleted. A file whose <code>minimumReader</code> is higher than a Keyseal knows pauses sync on that Mac until it's updated.</p>
+
+<h2>Other files</h2>
+<p><code>emissions.keyseal</code> (where expansions went), <code>harvest.keyseal</code> (suggestion counts) and <code>messages.keyseal</code> (learned replies) start with <code>KSE</code>, <code>KSH</code> or <code>KSM</code> and a version byte, followed by an AES-256-GCM box with those 4 bytes as the authenticated data. Each has its own key, derived from the vault's with HKDF-SHA256 (no salt, 32 bytes, info <code>sigil.emissions</code>, <code>sigil.harvest</code> or <code>sigil.messages</code>). What's inside is Keyseal's own and may change. <a href="../stores/">What Keyseal stores</a> says what each holds.</p>
+
+<h2>The license</h2>
+<p>A <code>.keyseal-license</code> file is plain text, signed, not encrypted: a line naming who it's for, then a token between <code>-----BEGIN KEYSEAL LICENSE-----</code> and <code>-----END KEYSEAL LICENSE-----</code>, wrapped at 64 characters. The token is <code>KS1.</code>, the signing key's id, a dot, the payload, a dot and the signature, both in base64url without padding. The payload is JSON with <code>v</code>, <code>kid</code>, <code>product</code>, <code>id</code>, <code>name</code>, <code>email</code>, <code>purchased</code> and <code>updatesUntil</code>; the signature is Ed25519 over the payload's exact bytes. Keyseal checks it on your Mac, against public keys built into the app.</p>
+
+<p class="fine">Files written before Keyseal was renamed start with <code>SGL</code>, <code>SGH</code>, <code>SGE</code> or <code>SGM</code>; Keyseal still reads them.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

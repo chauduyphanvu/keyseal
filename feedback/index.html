@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send feedback · Keyseal</title>
+<meta name="description" content="Tell us what works in Keyseal, what doesn't, and what you'd like next. It goes by mail to support and nowhere else.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-feedback" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Send feedback</h1>
+<p class="lede">What works, what doesn't, what you'd like next. It goes by mail to support and isn't kept anywhere else.</p>
+<form data-endpoint="feedback" class="feedback">
+  <label for="feedback-message">Your message</label>
+  <textarea id="feedback-message" name="message" rows="8" maxlength="5000" required></textarea>
+  <label for="feedback-email">Your email address, if you'd like an answer</label>
+  <input id="feedback-email" type="email" name="email" autocomplete="email" placeholder="you@example.com">
+  <details>
+    <summary>Add diagnostics</summary>
+    <p class="note">In Keyseal, open Settings › License › Copy Diagnostics, copy, and paste here. Diagnostics hold versions, permission states and what recent expansions did, never snippet text.</p>
+    <label class="visually-hidden" for="feedback-diagnostics">Diagnostics</label>
+    <textarea id="feedback-diagnostics" name="diagnostics" rows="6" maxlength="20000"></textarea>
+  </details>
+  <input type="hidden" name="version">
+  <input type="hidden" name="macOS">
+  <p class="note sent-with" hidden></p>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGWHD9aMqs5W5Moq"></div>
+  <p><button type="submit">Send Feedback</button></p>
+  <p class="status" role="status"></p>
+</form>
+<p class="note">Or write to <a href="mailto:support@keyseal.app">support@keyseal.app</a>.</p>
+</div>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

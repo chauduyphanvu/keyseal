@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Espanso alternative for the Mac · Keyseal</title>
+<meta name="description" content="How Keyseal compares with Espanso, where Espanso is still the better choice, and how to bring your matches over.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-espanso-alternative" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Moving from Espanso</h1>
+<p class="lede">Espanso is free and open source, and for many people it's the right choice. Keyseal is for people who'd rather have a Mac app with a window than YAML files, and their snippets encrypted. Here's how they compare, and how to bring your matches over.</p>
+
+<h2>How they differ</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Keyseal</th><th scope="col">Espanso</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features.</td><td>Free and open source.</td></tr>
+    <tr><th scope="row">Editing snippets</th><td>A window with a table, search and a place to try them.</td><td>YAML files in a folder.</td></tr>
+    <tr><th scope="row">Where snippets live</th><td>On your Mac, encrypted. Sensitive ones ask for Touch ID.</td><td>Plain text files on your Mac.</td></tr>
+    <tr><th scope="row">Systems</th><td>macOS.</td><td>macOS, Windows and Linux.</td></tr>
+  </tbody>
+</table>
+
+<h2>Where Espanso is better</h2>
+<ul>
+  <li>It's free, and its code is open for anyone to read.</li>
+  <li>It runs on Windows and Linux too, with the same files.</li>
+  <li>Matches can run shell commands and scripts, and triggers can be regular expressions. Keyseal does neither.</li>
+  <li>Your snippets are plain files you can keep in git, and there's a hub of packages to install.</li>
+</ul>
+
+<h2>Where Keyseal is different</h2>
+<ul>
+  <li><strong>A window, not a config file.</strong> Find, edit and try snippets in one place, with undo, and see when two triggers clash.</li>
+  <li><strong>Your snippets are encrypted.</strong> Keep an account number or a license key in a snippet that asks for Touch ID. The only thing Keyseal sends is the update check. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
+  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as keys, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets, snippets that include the clipboard, and text sent while an input method is on are pasted, and your clipboard is put back right after. By default, Espanso types matches of up to about 100 characters and pastes longer ones, then restores your clipboard.</li>
+  <li><strong>It fills forms from your own details</strong> with ⌃⌥F, in Pro: your name, addresses and phone numbers, chosen by the field's label.</li>
+</ul>
+
+<h2>Bring your matches over</h2>
+<ol>
+  <li>Find Espanso's folder: run <code>espanso path</code> in Terminal. It's usually <code>~/Library/Application Support/espanso</code>, with your matches in its <code>match</code> folder.</li>
+  <li>In the toolbar of Keyseal's Snippets window, choose Import and Export › From Espanso… and pick the <code>match</code> folder, or some of its <code>.yml</code> files.</li>
+  <li>Keyseal shows every match before anything is added: what it'll type, what changed, and which ones it can't bring over. Choose Import when it looks right.</li>
+</ol>
+<p>The cursor position, dates with their offsets, the clipboard and form fields come over as Keyseal's own placeholders and tab stops, and choice and list fields as choice lists, which are part of Pro. HTML and images come in as formatted snippets, with pictures on the web left out. Shell commands, scripts and regular-expression triggers are left out, so a file can't make Keyseal run anything. Espanso loads files whose names start with <code>_</code> only when another file imports or includes them. Keyseal doesn't follow imports and skips those files, so copy their matches into a file it reads. Matches that would press Return or Tab arrive turned off, for you to check.</p>
+
+<p class="fine">Espanso's folder layout is from <a href="https://espanso.org/docs/configuration/basics">its documentation</a>, the files it loads from <a href="https://espanso.org/docs/matches/organizing-matches/">Organizing matches</a> and how it types or pastes from <a href="https://espanso.org/docs/configuration/options/">its options</a>, checked on 27 November 2026. Keyseal isn't connected with Espanso.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

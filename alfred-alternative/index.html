@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving your snippets from Alfred · Keyseal</title>
+<meta name="description" content="How Keyseal compares with Alfred's snippets, where Alfred is still the better choice, and how to bring your collections over.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-alfred-alternative" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Moving from Alfred</h1>
+<p class="lede">Keyseal is a text expander for the Mac that you buy once. Your snippets stay encrypted on your Mac. Here's how it compares with the snippets in Alfred's Powerpack, where Alfred is still the better choice, and how to bring your collections over.</p>
+
+<h2>How they differ</h2>
+<table>
+  <thead><tr><th scope="col"></th><th scope="col">Keyseal</th><th scope="col">Alfred</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features; another year is $19 if you want it.</td><td>Snippets need the Powerpack: £40 for an Alfred 6 single license, or £70 for a Mega Supporter license with free upgrades for life. Older licenses upgrade at a discount.</td></tr>
+    <tr><th scope="row">What it is</th><td>A text expander.</td><td>A launcher, with snippets as one of the Powerpack's features.</td></tr>
+    <tr><th scope="row">Where snippets live</th><td>On your Mac, encrypted. Sensitive ones ask for Touch ID.</td><td>On your Mac, or in a synced folder you choose.</td></tr>
+    <tr><th scope="row">Devices</th><td>Your Macs, through a synced folder with Pro.</td><td>Your Macs, through the synced folder.</td></tr>
+  </tbody>
+</table>
+
+<h2>Where Alfred is better</h2>
+<ul>
+  <li>The Powerpack does much more than snippets: workflows, clipboard history and file actions. If you use those, Alfred is worth keeping.</li>
+  <li>A snippet can paste an earlier clipboard item or a random choice. Keyseal reads only the current clipboard, and has no random values.</li>
+  <li>It runs on older macOS: Alfred 6 supports macOS 12 and later. Keyseal needs a Mac with Apple silicon and macOS 26 or later.</li>
+</ul>
+
+<h2>Where Keyseal is different</h2>
+<ul>
+  <li><strong>Your snippets are encrypted.</strong> The vault is sealed with a key in your Keychain, and snippets you mark sensitive ask for Touch ID. The only thing Keyseal sends is the update check. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
+  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as keys, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets, snippets that include the clipboard, and text sent while an input method is on are pasted, and your clipboard is put back right after.</li>
+  <li><strong>Tab stops.</strong> Besides the cursor position, a snippet can hold places to fill in. Tab moves between them, and a name typed once fills every place that uses it.</li>
+  <li><strong>It fills forms from your own details</strong> with ⌃⌥F, in Pro: your name, addresses and phone numbers, chosen by the field's label.</li>
+</ul>
+
+<h2>Bring your collections over</h2>
+<ol>
+  <li>In Alfred's Features › Snippets, right-click a collection and choose Export…. It saves an <code>.alfredsnippets</code> file.</li>
+  <li>In the toolbar of Keyseal's Snippets window, choose Import and Export › From Alfred… and pick the file. Do the same for each collection.</li>
+  <li>Keyseal shows every snippet before anything is added: what it'll type, what changed, and which ones it can't bring over. Choose Import when it looks right.</li>
+</ol>
+<p>Each trigger keeps its collection's prefix and suffix. The date and time, the clipboard and its case changes, the cursor position and other snippets come over as Keyseal's own placeholders. Alfred's date styles and date arithmetic become Keyseal's, and earlier clipboard items and random values become tab stops, with a note on each snippet that has one. A snippet Alfred only offered in its viewer comes in with no trigger, to find by name.</p>
+
+<p class="fine">Alfred's snippets are from <a href="https://www.alfredapp.com/help/features/snippets/">its help</a>, placeholders such as <code>{clipboard:1}</code> and <code>{random}</code> from <a href="https://www.alfredapp.com/help/workflows/advanced/placeholders/">its placeholders page</a>, the Powerpack's prices from <a href="https://www.alfredapp.com/powerpack/">its Powerpack page</a> and <a href="https://www.alfredapp.com/help/powerpack/license-types/">license types</a>, and the macOS versions it supports from <a href="https://www.alfredapp.com/whats-new/">What's New in Alfred 6</a>, checked on 27 November 2026. Alfred is a trademark of Running with Crayons Ltd; Keyseal isn't connected with it.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

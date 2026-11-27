@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Keyseal stores · Keyseal</title>
+<meta name="description" content="Every file Keyseal keeps on your Mac, what's in it and for how long, and the one request it sends: the update check.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-stores" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>What Keyseal stores</h1>
+<p class="lede">Everything Keyseal keeps is on your Mac, and in a folder you sync if you turn on sync. The only thing it sends is the update check, shown below exactly as it goes.</p>
+
+<h2>On your Mac</h2>
+<p>In <code>~/Library/Application Support/Keyseal</code>. Each file except the license is encrypted with AES-256-GCM, and the key is kept in your Mac's Keychain, where only Keyseal can read it. The license is signed, not encrypted, and holds only what's listed below. <a href="../formats/">File formats</a> shows how each file is laid out.</p>
+<table>
+  <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
+  <tbody>
+    <tr><td><code>vault.keyseal</code></td><td>Your snippets, records and settings.</td><td>Until you delete them.</td></tr>
+    <tr><td><code>Backups</code></td><td>A copy of the vault from each day you changed it, encrypted the same way, to go back to from Settings.</td><td>The last 14 days.</td></tr>
+    <tr><td><code>emissions.keyseal</code></td><td>Where each expansion went: the app, the site's address without anything after the <code>?</code>, the window or document title, and the field. Never the text: a keyed hash of each snippet only tells whether it has changed since. Sensitive snippets leave out the title, and nothing is kept for expansions into a password manager or an app holding <a href="../secure-input/">Secure Input</a>. Settings › Privacy &amp; Security › Remember where expansions went turns this off and deletes it.</td><td>90 days, and 20,000 expansions at most.</td></tr>
+    <tr><td><code>harvest.keyseal</code></td><td>Only if you turn on suggestions: counters for phrases you type often, indexed by keyed hashes, never the phrases. Nothing typed in a password manager, or in a field named for a password, a PIN, a one-time or security code, a card number or an API key, is counted. Turning suggestions off deletes it.</td><td>While suggestions are on.</td></tr>
+    <tr><td><code>messages.keyseal</code></td><td>Only in the apps and sites you choose for learning: messages you send there, to propose templates from your replies. Never from password fields, fields named for a secret, or a field a sensitive snippet went into.</td><td>30 days, and 2,000 messages at most.</td></tr>
+    <tr><td><code>License.keyseal-license</code></td><td>Your Pro license, if you have one: your name, email address, the day you bought it and how long its new features run.</td><td>Until you remove it.</td></tr>
+  </tbody>
+</table>
+<p>Keyseal's preferences also hold the day your trial started, so reinstalling doesn't restart it, and whether Keyseal has told you it ended. The keys you type are held in memory only, a few at a time, to spot a trigger. They are never written down or sent.</p>
+<h2>In the folder you sync</h2>
+<p>Only with sync turned on, in Settings › Sync. Keyseal writes to the folder and reads from it; iCloud Drive, Dropbox or whichever service syncs the folder moves the files between your Macs, under its own terms. Keyseal never connects to it. The service sees each file's name, size and when it changed, not what's in it.</p>
+<table>
+  <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
+  <tbody>
+    <tr><td><code>Keyseal/vault.&lt;id&gt;.keyseal</code></td><td>One for each Mac: your snippets, folders and records, which snippets were deleted, and the Mac's name, encrypted with your vault's key. The id is a one-way hash, not your Mac's serial number. Settings, counts, history and the license stay on each Mac.</td><td>Until you turn sync off on that Mac.</td></tr>
+  </tbody>
+</table>
+<p>Your recovery file never goes there: Keyseal won't sync through a folder that holds one, and won't save one into the folder you sync.</p>
+
+<p>When Keyseal pastes, it puts back what was on the clipboard a moment later. If that was copied from a password manager, the password manager can no longer clear it by itself, so Keyseal clears it 90 seconds later, unless you've copied something else.</p>
+
+<h2>What Keyseal sends</h2>
+<p>One request, once a day, if you allow it when Keyseal asks. It asks for the list of versions:</p>
+<pre>GET https://keyseal.app/appcast.xml
+User-Agent: Keyseal/1.0.0 Sparkle/2.10.1</pre>
+<p>That's Keyseal's name and version, and the version of Sparkle, the open-source updater it uses. Nothing about your Mac, your snippets or how you use them goes with it. Like any request, it reaches the server from your internet address. The server adds one to a count of that day's checks for that version, once for each internet address, which is how we know about how many copies are in use. It keeps the address until a day or two after the check, only for that, and nothing else about the request. Settings › General › Check for updates automatically turns it off; Check Now sends the same request when you choose.</p>
+<p>When you install an update, Keyseal downloads it from GitHub, where the disk images are kept.</p>
+<p>Keyseal checks your license on your Mac. It never sends it anywhere.</p>
+<p>Settings › License › Send Feedback opens <a href="../feedback/">a page</a> in your browser, with Keyseal's version and your macOS version filled in. Nothing goes until you press Send there.</p>
+
+<h2>What other programs send</h2>
+<p>Snippets that take text from 1Password ask 1Password's command-line tool, <code>op</code>, for it. <code>op</code> makes its own connection to 1Password, as it does when you use it yourself.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

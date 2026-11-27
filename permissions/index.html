@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permissions · Keyseal</title>
+<meta name="description" content="Why Keyseal needs Accessibility access, what it asks macOS for, and how to fix access that stopped working.">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-permissions" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    
+  </nav>
+</header>
+<main id="main">
+<div class="doc">
+<h1>Permissions</h1>
+<p class="lede">Keyseal needs one permission to work: Accessibility. Everything else it asks for is for a feature you choose to use.</p>
+
+<h2>Accessibility</h2>
+<p>On macOS 27 it's in System Settings › Privacy &amp; Security › <strong>Device Control and Data Access</strong>. On macOS 26 it's in Privacy &amp; Security › Accessibility. The name sounds alarming. It's the permission every text expander needs, because it lets an app:</p>
+<ul>
+  <li>see the keys you type, so it can spot a trigger;</li>
+  <li>type the text a trigger stands for;</li>
+  <li>read the field you're typing in, for forms, tab stops and snippets that only expand on certain sites.</li>
+</ul>
+<p>Keyseal holds the keys you type in memory, a few at a time, to spot a trigger. It never writes them down and never sends them anywhere. <a href="../stores/">What Keyseal stores</a> lists everything it keeps.</p>
+<p>The first time you open Keyseal, its setup explains this before macOS asks. Click Continue, turn Keyseal on in the list, and setup moves on by itself once Keyseal can see your typing.</p>
+
+<h2>When access stops working</h2>
+<p>macOS ties the permission to one copy of the app. Sometimes, after an app is replaced, macOS keeps an entry for the old copy: the switch looks on, but the new copy is turned away. Keyseal notices in two ways and tells you:</p>
+<ul>
+  <li>it had access the last time it ran and doesn't now;</li>
+  <li>System Settings shows it as allowed, but macOS refuses it.</li>
+</ul>
+<p>Either way, Keyseal opens its setup with <strong>Repair Access</strong>. That clears Keyseal's entry from the list, macOS asks again, and you turn it on once more. You'll also find Repair Access in Keyseal's menu whenever access is missing.</p>
+<p>If macOS won't let Keyseal clear its entry, run this in Terminal, then turn Keyseal on again:</p>
+<pre>tccutil reset Accessibility app.keyseal.Keyseal</pre>
+<p>Or select Keyseal in the list, click −, and add it again with +.</p>
+<p>Keep Keyseal in your Applications folder. A copy run from its disk image or Downloads is a different copy to macOS, so access given to it doesn't carry over. Keyseal offers to move itself when you first open it from somewhere else.</p>
+
+<h2>Notifications</h2>
+<p>If Keyseal stops seeing your typing (access lost, or an app holding <a href="../secure-input/">Secure Input</a> for a long time), it says so with a notification, since its icon may be hidden in a full menu bar. macOS asks whether to allow them the first time. Click a notification about access to go straight to Repair Access.</p>
+
+<h2>Only for features you use</h2>
+<ul>
+  <li><strong>Contacts</strong>: only for snippets that type your name, address, email or phone from your own card. Keyseal reads your card, nothing else.</li>
+  <li><strong>Touch ID</strong>: snippets you mark sensitive ask for it, or for your Mac's password, before they're typed.</li>
+  <li><strong>1Password</strong>: snippets that take text from 1Password ask its command-line tool, which asks you to approve in 1Password.</li>
+</ul>
+
+<h2>The Keyseal keyboard</h2>
+<p>The Keyseal keyboard is optional, and in beta. It's an input source of its own that shows each expansion before it goes in, and types Vietnamese with Telex. It needs no other permission. Install it from Keyseal's Settings under General, then log out and back in: macOS lists a new input source only after a new login. Then add “Keyseal – ABC” or “Keyseal – Telex” in Keyboard settings › Input Sources.</p>
+</div>
+
+</main>
+<footer class="bottom">
+  <nav aria-label="More">
+    <a href="../pricing/">Pricing</a>
+    <a href="../help/">Help</a>
+    <a href="../stores/">What Keyseal stores</a>
+    <a href="../apps/">Tested apps</a>
+    <a href="../formats/">File formats</a>
+    <a href="../changelog/">What's new</a>
+    <a href="../press/">Press</a>
+    <a href="../feedback/">Send feedback</a>
+    <a href="../resend/">Resend my license</a>
+    <a href="../terms/">Terms</a>
+    <a href="../privacy/">Privacy</a>
+    <a href="../refunds/">Refunds</a>
+    <a href="../acknowledgements/">Acknowledgements</a>
+    <a href="mailto:support@keyseal.app">support@keyseal.app</a>
+  </nav>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>
