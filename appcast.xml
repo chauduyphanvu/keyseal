@@ -1,0 +1,25 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:keyseal="https://keyseal.app/xml/2026" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Keyseal</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Fri, 27 Nov 2026 16:50:04 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>The first release of Keyseal. It needs macOS 26 or later on a Mac with Apple silicon. Every Mac gets 14 days of Pro to try, and Keyseal stays free for the 10 snippets you choose after that.</p>
+<ul>
+  <li>Type a trigger and Keyseal types a plain snippet as keys, so it works in terminals and remote desktops too. Press Backspace right after to take it back.</li>
+  <li>Your snippets are encrypted on your Mac, with 14 days of snapshots. Sensitive snippets ask for Touch ID, and nothing expands while a password field is open.</li>
+  <li>Snippets can hold dates (tomorrow's or next month's too), the clipboard, the cursor position and tab stops.</li>
+  <li>Bring your snippets from TextExpander, Typinator, Espanso, Raycast, Alfred, aText or Apple's text replacements, or from any CSV.</li>
+  <li>Pro adds sync between your Macs through a folder you choose, formatted snippets with links and pictures, choice lists, forms, and expanding only in some apps or sites.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg" length="5174620" type="application/octet-stream" sparkle:edSignature="SQXXBiek9fkVJzN9bMB3moofp+8po7zM8RnZW8J4uE2H6I/EE/TnHQXF0jmGtczFXyJjxjxL++YrYbTbVyWyBw=="/>
+        </item>
+    </channel>
+</rss>
