@@ -1,5 +1,5 @@
-// The site's one script: the line on the home page that shows a trigger turning into text, the waitlist, resend
-// and feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
+// The site's one script: the line on the home page that shows a trigger turning into text, the resend and
+// feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
 "use strict";
 
 const api = document.body.dataset.api;
@@ -39,7 +39,7 @@ function typingLine(root) {
     })();
 }
 
-// The waitlist, resend and feedback forms: their fields and Cloudflare's check, posted to the license server.
+// The resend and feedback forms: their fields and Cloudflare's check, posted to the license server.
 function postForm(form) {
     const status = form.querySelector(".status");
     const button = form.querySelector("button");
@@ -197,33 +197,7 @@ function license(root) {
     ask();
 }
 
-// The waitlist's confirm page: the mailed link only opens it, and the button confirms, since mail filters open links.
-function confirmPlace(root) {
-    const token = new URLSearchParams(location.search).get("token") ?? "";
-    const button = root.querySelector("button");
-    const status = root.querySelector(".status");
-    button.addEventListener("click", async () => {
-        button.disabled = true;
-        try {
-            const response = await fetch(`${api}/waitlist/confirm`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ token }),
-            });
-            const answer = await response.json().catch(() => ({}));
-            status.className = response.ok ? "status" : "status error";
-            status.textContent = answer.message ?? answer.error ?? "Something went wrong. Try again in a minute.";
-            if (!response.ok) button.disabled = false;
-        } catch {
-            status.className = "status error";
-            status.textContent = "The server couldn't be reached. Check your connection and try again.";
-            button.disabled = false;
-        }
-    });
-}
-
 document.querySelectorAll(".typing").forEach(typingLine);
-document.querySelectorAll(".confirm").forEach(confirmPlace);
 document.querySelectorAll("form.feedback").forEach(sentWith);
 document.querySelectorAll("form[data-endpoint]").forEach(postForm);
 document.querySelectorAll(".buy").forEach(checkout);

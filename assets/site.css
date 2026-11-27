@@ -148,8 +148,8 @@ button:disabled { opacity: 0.55; cursor: default; }
 .status { min-height: 1.5em; margin-top: 12px; font-weight: 550; }
 .status.error { color: var(--wax); }
 .cf-turnstile { margin-top: 12px; }
-.waitlist { margin-top: 72px; padding: 28px 30px 30px; background: var(--wash); border-radius: 14px; max-width: 760px; }
-.waitlist h2 { margin-top: 0; }
+.get { margin-top: 72px; padding: 28px 30px 30px; background: var(--wash); border-radius: 14px; max-width: 760px; }
+.get h2 { margin-top: 0; }
 
 /* Pricing: a real comparison, so a real table. */
 table { border-collapse: collapse; width: 100%; margin-top: 28px; font-size: 16px; }
