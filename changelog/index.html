@@ -19,7 +19,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.1/Keyseal-1.0.1.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
@@ -27,6 +27,19 @@
 <h1>What's new</h1>
 </div></header>
 <div class="doc">
+<section class="release" id="v1.0.1"><h2>1.0.1</h2>
+<p>Fixes and hardening after the first release, and less work on every key you type.</p>
+<ul>
+  <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>
+  <li>A sensitive snippet goes in after Touch ID only where you typed its trigger, and a click on the Touch ID sheet no longer cancels it.</li>
+  <li>Expansions work in virtual machines, and ⌃⌥R and ⌃⌥⌫ work straight after a trigger ended with Return or Tab through the Keyseal keyboard.</li>
+  <li>A vault that didn't open because the Keychain didn't answer has Try Again, and restoring a snapshot tries it first.</li>
+  <li>Sync no longer holds up quitting while it waits on a cloud folder, and a join that fails leaves sync running where it was.</li>
+  <li>Importing reads files without freezing the window, shows a snippet's forms before you import it, and turns off what would press Return or read the screen until you've checked it. Files that hung the app no longer do.</li>
+  <li>What you typed before a password field is forgotten when the field opens, nothing is learned in terminals, and the history keeps only web addresses.</li>
+  <li>The Keyseal keyboard is replaced when the installed copy isn't signed as Keyseal's.</li>
+</ul>
+</section>
 <section class="release" id="v1.0.0"><h2>1.0.0</h2>
 <p>The first release of Keyseal. It needs macOS 26 or later on a Mac with Apple silicon. Every Mac gets 14 days of Pro to try, and Keyseal stays free for the 10 snippets you choose after that.</p>
 <ul>
