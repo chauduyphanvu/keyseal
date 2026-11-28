@@ -19,7 +19,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
@@ -36,7 +36,7 @@
   <tbody>
     <tr><td><code>vault.keyseal</code></td><td>Your snippets, records and settings.</td><td>Until you delete them.</td></tr>
     <tr><td><code>Backups</code></td><td>A copy of the vault from each day you changed it, encrypted the same way, to go back to from Settings.</td><td>The last 14 days.</td></tr>
-    <tr><td><code>emissions.keyseal</code></td><td>Where each expansion went: the app, the site's address without anything after the <code>?</code>, the window or document title, and the field. Never the text: a keyed hash of each snippet only tells whether it has changed since. Sensitive snippets leave out the title, and nothing is kept for expansions into a password manager or an app holding <a href="../secure-input/">Secure Input</a>. Settings › Privacy &amp; Security › Remember where expansions went turns this off and deletes it.</td><td>90 days, and 20,000 expansions at most.</td></tr>
+    <tr><td><code>emissions.keyseal</code></td><td>Where each expansion went: the app, the site's address without anything after the <code>?</code>, the window or document title, and the field. Never the text: a keyed hash of each snippet only tells whether it has changed since. Sensitive snippets leave out the title, and nothing is kept for expansions into a password manager or an app holding <a href="../secure-input/">Secure Input</a>. Settings › Privacy › Expansion history turns this off and deletes it.</td><td>90 days, and 20,000 expansions at most.</td></tr>
     <tr><td><code>harvest.keyseal</code></td><td>Only if you turn on suggestions: counters for phrases you type often, indexed by keyed hashes, never the phrases. Nothing typed in a password manager, or in a field named for a password, a PIN, a one-time or security code, a card number or an API key, is counted. Turning suggestions off deletes it.</td><td>While suggestions are on.</td></tr>
     <tr><td><code>messages.keyseal</code></td><td>Only in the apps and sites you choose for learning: messages you send there, to propose templates from your replies. Never from password fields, fields named for a secret, or a field a sensitive snippet went into.</td><td>30 days, and 2,000 messages at most.</td></tr>
     <tr><td><code>License.keyseal-license</code></td><td>Your Pro license, if you have one: your name, email address, the day you bought it and how long its new features run.</td><td>Until you remove it.</td></tr>
@@ -58,8 +58,8 @@
 <h2>What Keyseal sends</h2>
 <p>One request, once a day, if you allow it when Keyseal asks. It asks for the list of versions:</p>
 <pre>GET https://keyseal.app/appcast.xml
-User-Agent: Keyseal/1.1.0 Sparkle/2.10.1</pre>
-<p>That's Keyseal's name and version, and the version of Sparkle, the open-source updater it uses. Nothing about your Mac, your snippets or how you use them goes with it. Like any request, it reaches the server from your internet address. The server adds one to a count of that day's checks for that version, once for each internet address, which is how we know about how many copies are in use. It keeps the address until a day or two after the check, only for that, and nothing else about the request. Settings › General › Check for updates automatically turns it off; Check Now sends the same request when you choose.</p>
+User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
+<p>That's Keyseal's name and version, and the version of Sparkle, the open-source updater it uses. Nothing about your Mac, your snippets or how you use them goes with it. Like any request, it reaches the server from your internet address. The server adds one to a count of that day's checks for that version, once for each internet address, which is how we know about how many copies are in use. It keeps the address until a day or two after the check, only for that, and nothing else about the request. Settings › Privacy › Automatic update checks turns it off; Check Now sends the same request when you choose.</p>
 <p>When you install an update, Keyseal downloads it from GitHub, where the disk images are kept.</p>
 <p>Keyseal checks your license on your Mac. It never sends it anywhere.</p>
 <p>Settings › License › Send Feedback opens <a href="../feedback/">a page</a> in your browser, with Keyseal's version and your macOS version filled in. Nothing goes until you press Send there.</p>
@@ -74,7 +74,7 @@ User-Agent: Keyseal/1.1.0 Sparkle/2.10.1</pre>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
     <div>
-      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg">Download Keyseal 1.1.0</a>
+      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
       <p class="fine">macOS 26 or later, Apple silicon</p>
     </div>
   </div>

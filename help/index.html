@@ -19,7 +19,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
@@ -49,7 +49,7 @@
 </ul>
 
 <h2 id="keys-in-other-apps">Keys in other apps</h2>
-<p>Keyseal answers these keys in any app. The Keys button in the menu bar panel shows the same list as it stands on your Mac, with what's turned off and the way to turn it on.</p>
+<p>Keyseal answers these keys in any app. Choose Keys from the menu bar panel's ••• menu (or open Settings › Expanding) to see the same list as it stands on your Mac, with what's turned off and the way to turn it on.</p>
 <table>
   <thead><tr><th scope="col">Keys</th><th scope="col">What they do</th></tr></thead>
   <tbody>
@@ -87,7 +87,7 @@
 <p>A formatted snippet is pasted rather than typed, so the app gets the formatting, and Keyseal puts your clipboard back right after. A snippet that includes the clipboard is pasted the same way. An app that takes only plain text gets the text, without the pictures. Pictures on the web aren't fetched when you paste a web page's text in: copy the picture itself and paste that. Formatted snippets can't be sensitive, since sensitive text is never pasted. Formatting is part of Pro.</p>
 
 <h2 id="folders">Folders</h2>
-<p>Each snippet can be in one folder. Make one with New Folder in the sidebar, then drag snippets onto it, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in its Folder row. A folder's own right-click menu turns all its snippets on or off at once, renames it, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
+<p>Each snippet can be in one folder. Make one with + next to Folders in the sidebar, then drag snippets onto it, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in its Folder row. A folder's own right-click menu turns all its snippets on or off at once, renames it, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
 
 <h2 id="dates-and-choices">Dates and choices</h2>
 <p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. The Date menu above a snippet's text has the usual ones.</p>
@@ -96,7 +96,7 @@
 <h2 id="sync-between-macs">Sync between Macs</h2>
 <p>With Pro, your Macs keep the same snippets, folders and records through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and reads the others'. Keyseal itself never connects to the network.</p>
 <ol>
-  <li>On your first Mac, make a recovery file in Settings › Privacy &amp; Security. Keep it in your password manager, not in the synced folder.</li>
+  <li>On your first Mac, make a recovery file in Settings › Privacy. Keep it in your password manager, not in the synced folder.</li>
   <li>In Settings › Sync, choose Turn On…, then the folder, then Start Sync.</li>
   <li>On each other Mac, choose the same folder. Keyseal asks for the recovery file, its passphrase and Touch ID, then joins: that Mac's snippets are kept as a snapshot first, then merged in, without the ones already there.</li>
 </ol>

@@ -3,6 +3,27 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>1.2.0</title>
+            <pubDate>Sat, 28 Nov 2026 12:29:38 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
+<ul>
+  <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
+  <li>Editor: glanceable rule pills, a labeled insert bar for dates, tab stops, and the clipboard, bordered template chips, on-demand preview, and a compact Try it rail at the bottom.</li>
+  <li>Records: a contact-card header with click-to-rename keys, single-line rows with one-click copyable tokens and popover options, and a Form Fill Preview that fits above the fold.</li>
+  <li>Activity &amp; Menu Bar: scannable app-icon timelines, structured miss cards, an elevated 14-day insights panel, and a cleaner menu bar drawer with one-click new snippet creation.</li>
+  <li>Settings &amp; Setup: consolidated from eight panes into five (General, Expanding, Privacy, Sync, License) with status pills and on-demand ⓘ explanations, plus a four-step first-run flow.</li>
+  <li>Caret panels: crisper borders and dividers, higher contrast on dark surfaces, and a Touch ID pill marking sealed values in Form Fill offers.</li>
+  <li>⌃⌥F wakes web accessibility on demand in browsers, scopes form fill to the active form, and reads web labels reliably.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg" length="5614179" type="application/octet-stream" sparkle:edSignature="QL5d+DCLK0pmxrXwdQe0G4aoLhLnGfVmsLdbS4tRpf0qhLjRhrmFycnZ6d8M47ybpX2QA0bIl7WCZCJ3cU/cBw=="/>
+        </item>
+        <item>
             <title>1.1.0</title>
             <pubDate>Sat, 28 Nov 2026 10:06:02 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -48,25 +69,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.1/Keyseal-1.0.1.dmg" length="5216671" type="application/octet-stream" sparkle:edSignature="e618IOVYDDqvricmgZTl/yioQihbLRjs3TGusuNn6lkhhP/XYR26LkTih9/nGdl+uqvCq4I+9whCLGFtDBmNCQ=="/>
-        </item>
-        <item>
-            <title>1.0.0</title>
-            <pubDate>Fri, 27 Nov 2026 16:50:04 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>The first release of Keyseal. It needs macOS 26 or later on a Mac with Apple silicon. Every Mac gets 14 days of Pro to try, and Keyseal stays free for the 10 snippets you choose after that.</p>
-<ul>
-  <li>Type a trigger and Keyseal types a plain snippet as keys, so it works in terminals and remote desktops too. Press Backspace right after to take it back.</li>
-  <li>Your snippets are encrypted on your Mac, with 14 days of snapshots. Sensitive snippets ask for Touch ID, and nothing expands while a password field is open.</li>
-  <li>Snippets can hold dates (tomorrow's or next month's too), the clipboard, the cursor position and tab stops.</li>
-  <li>Bring your snippets from TextExpander, Typinator, Espanso, Raycast, Alfred, aText or Apple's text replacements, or from any CSV.</li>
-  <li>Pro adds sync between your Macs through a folder you choose, formatted snippets with links and pictures, choice lists, forms, and expanding only in some apps or sites.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.0/Keyseal-1.0.0.dmg" length="5174620" type="application/octet-stream" sparkle:edSignature="SQXXBiek9fkVJzN9bMB3moofp+8po7zM8RnZW8J4uE2H6I/EE/TnHQXF0jmGtczFXyJjxjxL++YrYbTbVyWyBw=="/>
         </item>
     </channel>
 </rss>
