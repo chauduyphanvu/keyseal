@@ -3,6 +3,31 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>1.1.0</title>
+            <pubDate>Sat, 28 Nov 2026 10:06:02 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
+<ul>
+  <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
+  <li>When a trigger doesn't expand, a short note beside it says why, and the menu bar's Recent list has the same fix buttons as Activity.</li>
+  <li>When a search by name matches more than one snippet, they're listed beside the caret: choose one with ↑ and ↓, then Return (Pro).</li>
+  <li>Return in the menu bar's Find types the snippet into the app you were in. ⌘Return opens it.</li>
+  <li>Services › New Keyseal Snippet makes a snippet from text you've selected in any app, and ⌘K makes one from the clipboard.</li>
+  <li>The keys Keyseal answers in other apps are listed in one place, as your Mac has them set up: from the menu bar, ⌘K, Settings › Expanding and Help.</li>
+  <li>The editor's notes fix what they point at in one click, and Try It runs tab stops, choice lists and searches by name the way other apps do.</li>
+  <li>With several snippets selected, add an app or a site to all of them, or change the start of their triggers, as one step you can undo.</li>
+  <li>Search in ⌘K and the menu bar matches words in any order and puts exact triggers first, and ⌘K moves a selection to any folder.</li>
+  <li>Your first expansions show the keys that act on them, and a snippet you take back twice in a row gets the offer of a trigger that won't fire by accident.</li>
+  <li>With an input method such as Telex turned on, Keyseal says what changes, and offers its own keyboard for typing Vietnamese.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg" length="5452402" type="application/octet-stream" sparkle:edSignature="G8X5pjcjZg7O/fZC1CNEVqtIIfaOH/zy8nejidfmAOVZvC9zmufrlKCJrmpZ6uxNtv8LBTyDZ6MiAPOlqxiKAA=="/>
+        </item>
+        <item>
             <title>1.0.1</title>
             <pubDate>Fri, 27 Nov 2026 22:38:57 -0500</pubDate>
             <link>https://keyseal.app</link>

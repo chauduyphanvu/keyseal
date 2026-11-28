@@ -19,7 +19,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.1/Keyseal-1.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
@@ -28,6 +28,7 @@
 <p class="lede">How to set Keyseal up, move your snippets over from another app, and keep your data yours.</p>
 <ul class="from" aria-label="On this page">
   <li><a href="#setting-up">Setting up</a></li>
+  <li><a href="#keys-in-other-apps">Keys in other apps</a></li>
   <li><a href="#languages-and-input-sources">Languages and input sources</a></li>
   <li><a href="#moving-to-keyseal">Moving to Keyseal</a></li>
   <li><a href="#formatted-snippets">Formatted snippets</a></li>
@@ -46,6 +47,23 @@
   <li><a href="../secure-input/">Secure Input</a>: why nothing expands in a password field, and what to do when an app leaves it on.</li>
   <li><a href="../apps/">Tested apps</a>: the apps Keyseal has been checked in, with the date and the macOS version.</li>
 </ul>
+
+<h2 id="keys-in-other-apps">Keys in other apps</h2>
+<p>Keyseal answers these keys in any app. The Keys button in the menu bar panel shows the same list as it stands on your Mac, with what's turned off and the way to turn it on.</p>
+<table>
+  <thead><tr><th scope="col">Keys</th><th scope="col">What they do</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><kbd>⌫</kbd></th><td>Right after an expansion, takes it back and puts the trigger back. Within 5 seconds, before anything else is typed, and for text on one line.</td></tr>
+    <tr><th scope="row"><kbd>⌃⌥R</kbd></th><td>Swaps the nearest expansion for its next form, the next match or another record value. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥⌫</kbd></th><td>Later, takes the nearest expansion back out and puts its trigger back. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥F</kbd></th><td>Fills the field from your records. Twice in a row, the whole form. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌥⇥</kbd></th><td>Puts in the rest of a snippet when it shows at the caret. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⎋</kbd></th><td>In a snippet's tab stops, ⇥ goes to the next and ⎋ ends them.</td></tr>
+    <tr><th scope="row"><kbd>↑↓</kbd></th><td>On a choice list, puts in the next or the previous choice. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>;</kbd></th><td>Type <kbd>;wifi</kbd> and a space to expand the snippet that “wifi” names. Type <kbd>;</kbd> again for the next match. <span class="pro">Pro</span></td></tr>
+  </tbody>
+</table>
+<p><kbd>;</kbd> is the leader unless you choose another in Settings › Expanding, where offering the rest of a snippet turns on and off too. <kbd>⌃⌥F</kbd> fills from the records under Records in the Snippets window. On Free, the keys marked Pro go through to the app as if Keyseal didn't know them.</p>
 
 <h2 id="languages-and-input-sources">Languages and input sources</h2>
 <p>Snippets can hold text in any language and script. Keyseal types the characters on your keyboard layout with their own keys and sends the rest as text, so a snippet in Japanese, Chinese, Korean or Russian comes out the same on any layout. Triggers can use any letters too: on a Cyrillic layout, a trigger such as <code>спс</code> follows the same rules as a Latin one, and waits for a space.</p>
