@@ -23,22 +23,35 @@
   </nav>
 </header>
 <main id="main">
-<div class="doc">
+<header class="page-head"><div class="wrap">
 <h1>Help</h1>
 <p class="lede">How to set Keyseal up, move your snippets over from another app, and keep your data yours.</p>
-
-<h2>Setting up</h2>
+<ul class="from" aria-label="On this page">
+  <li><a href="#setting-up">Setting up</a></li>
+  <li><a href="#languages-and-input-sources">Languages and input sources</a></li>
+  <li><a href="#moving-to-keyseal">Moving to Keyseal</a></li>
+  <li><a href="#formatted-snippets">Formatted snippets</a></li>
+  <li><a href="#folders">Folders</a></li>
+  <li><a href="#dates-and-choices">Dates and choices</a></li>
+  <li><a href="#sync-between-macs">Sync between Macs</a></li>
+  <li><a href="#your-data">Your data</a></li>
+  <li><a href="#your-license">Your license</a></li>
+  <li><a href="#still-stuck">Still stuck?</a></li>
+</ul>
+</div></header>
+<div class="doc">
+<h2 id="setting-up">Setting up</h2>
 <ul>
   <li><a href="../permissions/">Permissions</a>: what Keyseal asks macOS for, why, and how to fix access that stopped working.</li>
   <li><a href="../secure-input/">Secure Input</a>: why nothing expands in a password field, and what to do when an app leaves it on.</li>
   <li><a href="../apps/">Tested apps</a>: the apps Keyseal has been checked in, with the date and the macOS version.</li>
 </ul>
 
-<h2>Languages and input sources</h2>
+<h2 id="languages-and-input-sources">Languages and input sources</h2>
 <p>Snippets can hold text in any language and script. Keyseal types the characters on your keyboard layout with their own keys and sends the rest as text, so a snippet in Japanese, Chinese, Korean or Russian comes out the same on any layout. Triggers can use any letters too: on a Cyrillic layout, a trigger such as <code>спс</code> follows the same rules as a Latin one, and waits for a space.</p>
 <p>An input method, such as Japanese, Chinese, Korean or Vietnamese Telex, rewrites the keys you type. While one is on, Keyseal pastes its text instead of typing it, then puts your clipboard back, and sensitive snippets don't expand, since they're never put on the clipboard. Whether a trigger typed while the input method is still composing (the underlined text) expands depends on the input method and the app. If one doesn't, switch to a keyboard layout such as ABC to type triggers.</p>
 
-<h2>Moving to Keyseal</h2>
+<h2 id="moving-to-keyseal">Moving to Keyseal</h2>
 <ul>
   <li><a href="../textexpander-alternative/">From TextExpander</a></li>
   <li><a href="../typinator-alternative/">From Typinator</a></li>
@@ -51,18 +64,18 @@
 <p>From anything else: export your snippets as CSV with a trigger and a text column, then choose Import and Export › From File… in the toolbar of Keyseal's Snippets window. Keyseal shows what it found before anything is added.</p>
 <p>Groups come along as folders: a TextExpander group, an Alfred collection or an Espanso file becomes a folder with its name, and a file with no groups goes into a folder named after it. A CSV can name each snippet's folder in a <code>folder</code> column. Uncheck “Into folders” before importing to keep them out of any.</p>
 
-<h2>Formatted snippets</h2>
+<h2 id="formatted-snippets">Formatted snippets</h2>
 <p>For a signature or a reply with bold, links or a logo, choose Formatted in the menu above a snippet's text (it says Plain Text until then). Use the bar under it, or ⌘B, ⌘I and ⌘U, or paste text and pictures in from Mail, a browser or a document. Placeholders such as <code>&#123;&#123;date}}</code> work in formatted text too.</p>
 <p>A formatted snippet is pasted rather than typed, so the app gets the formatting, and Keyseal puts your clipboard back right after. A snippet that includes the clipboard is pasted the same way. An app that takes only plain text gets the text, without the pictures. Pictures on the web aren't fetched when you paste a web page's text in: copy the picture itself and paste that. Formatted snippets can't be sensitive, since sensitive text is never pasted. Formatting is part of Pro.</p>
 
-<h2>Folders</h2>
+<h2 id="folders">Folders</h2>
 <p>Each snippet can be in one folder. Make one with New Folder in the sidebar, then drag snippets onto it, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in its Folder row. A folder's own right-click menu turns all its snippets on or off at once, renames it, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
 
-<h2>Dates and choices</h2>
+<h2 id="dates-and-choices">Dates and choices</h2>
 <p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. The Date menu above a snippet's text has the usual ones.</p>
 <p>A tab stop can offer choices: <code>&#123;&#123;1:Hi|Hello|Dear}}</code> puts in Hi, selected. Press ↓ or ↑ for the next or previous choice, Tab or Return to keep it and move on, or type over it. A choice can be empty, as in <code>Vu&#123;&#123;1:|, Jr.}}</code>. Choice List in the Tab Stop menu adds one. Choice lists are part of Pro.</p>
 
-<h2>Sync between Macs</h2>
+<h2 id="sync-between-macs">Sync between Macs</h2>
 <p>With Pro, your Macs keep the same snippets, folders and records through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and reads the others'. Keyseal itself never connects to the network.</p>
 <ol>
   <li>On your first Mac, make a recovery file in Settings › Privacy &amp; Security. Keep it in your password manager, not in the synced folder.</li>
@@ -72,19 +85,19 @@
 <p>The first time Keyseal uses an iCloud Drive folder, macOS asks whether it may: choose Allow. If you chose Don't Allow, turn Keyseal on in System Settings › Privacy &amp; Security › Files &amp; Folders, and sync carries on.</p>
 <p>A change on one Mac reaches the others once the service has moved its file, usually within a minute with iCloud Drive. If two Macs change the same snippet before that, Keyseal keeps one of the changes, the same one on every Mac. A restore reaches the other Macs too. Settings, counts, history and the license stay on each Mac. Turn Off in Settings › Sync takes that Mac's file out of the folder and leaves its snippets as they are.</p>
 
-<h2>Your data</h2>
+<h2 id="your-data">Your data</h2>
 <ul>
   <li><a href="../stores/">What Keyseal stores</a>: every file on your Mac, and the one request Keyseal sends.</li>
   <li><a href="../formats/">File formats</a>: how exports, the vault, the recovery file and sync files are laid out, so your data is never locked in.</li>
 </ul>
 
-<h2>Your license</h2>
+<h2 id="your-license">Your license</h2>
 <ul>
   <li><a href="../pricing/">Pricing</a>: what Free and Pro include, and the year of new features.</li>
   <li><a href="../resend/">Resend my license</a>: get your license by mail again.</li>
 </ul>
 
-<h2>Still stuck?</h2>
+<h2 id="still-stuck">Still stuck?</h2>
 <p>Write to <a href="mailto:support@keyseal.app">support@keyseal.app</a>. If Keyseal isn't expanding somewhere, add what Copy Diagnostics gives you: it's in Keyseal's Settings under License, and shows you everything it copies. It never holds your snippets or what you type.</p>
 <p>For anything else, from a bug to an idea, <a href="../feedback/">send feedback</a>. Settings › License › Send Feedback opens that page with your versions filled in.</p>
 </div>
