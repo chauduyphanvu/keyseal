@@ -35,7 +35,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
   </nav>
 </header>
 <main id="main">
@@ -43,6 +43,23 @@
 <h1>What's new</h1>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.0.1"><h2>2.0.1</h2>
+<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
+<ul>
+  <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
+  <li>Chords: give a snippet two to four keys, press them together, and it types with no trigger to erase.</li>
+  <li>Counterparty check: when one client's details are about to go to another, the send key is held once and Keyseal says why. Press it again to send.</li>
+  <li>Runs: type a playbook's trigger with a table on the clipboard, and it fills the form one row at a time. You send each row; ⌃⏎ fills the next.</li>
+  <li>Wax seals: a snippet can sign what it types. The reader checks the text at keyseal.app/verify, against your domain's DNS record or your key's fingerprint.</li>
+  <li>Sealed tap (off by default, new): the keyboard is watched from a helper that can't reach the network or write files, and Keyseal itself sees only which trigger was typed. Turn it on in Settings › Privacy.</li>
+  <li>Caret Shell (⌃⌥P) pipes the selection through transforms such as redact, sort and unique, and an inline calculator (;; or ⌃⌥=) works where you type.</li>
+  <li>Egress guard: a snippet can be kept off AI sites or the web, or typed there with its private parts redacted. Adaptive Markdown types the form each site expects.</li>
+  <li>Playbooks fill several fields from one trigger and pause where you need to write. ⌃⌥E re-enters the last template's tab stops.</li>
+  <li>Entities keep each client's facts together for snippets and checks. Project overlays load a repository's snippets once you approve them.</li>
+  <li>Encrypted shadow drafts (⌃⌥Z), structural editing (⌃;), and an opt-in local socket with the <code>ks</code> command-line tool.</li>
+  <li>Form and playbook fills wait for each field to take its text before moving to the next.</li>
+</ul>
+</section>
 <section class="release" id="v1.2.0"><h2>1.2.0</h2>
 <p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
 <ul>

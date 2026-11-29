@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a wax seal · Keyseal</title>
+<meta name="description" content="Check that a piece of text came from the person who sealed it with Keyseal, and that nothing in it has been changed. The text stays in your browser.">
+<link rel="canonical" href="https://keyseal.app/verify/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Check a wax seal · Keyseal">
+<meta property="og:description" content="Check that a piece of text came from the person who sealed it with Keyseal, and that nothing in it has been changed. The text stays in your browser.">
+<meta property="og:url" content="https://keyseal.app/verify/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Check a wax seal · Keyseal">
+<meta name="twitter:description" content="Check that a piece of text came from the person who sealed it with Keyseal, and that nothing in it has been changed. The text stays in your browser.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-verify" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<a class="skip" href="#main">Skip to content</a>
+<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
+<header class="wrap top">
+  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    <a class="hide-narrow" href="../apps/">Tested apps</a>
+    <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
+    <a href="../help/">Help</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+  </nav>
+</header>
+<main id="main">
+<header class="page-head"><div class="wrap">
+<p class="eyebrow">Wax seals</p>
+<h1>Check a wax seal</h1>
+<p class="lede">Text typed by Keyseal can end with a link to this page. Paste the text here, link included, to check who sealed it and that nothing has been changed since.</p>
+</div></header>
+<div class="doc">
+<form class="seal-check">
+  <label for="seal-text">The text, with its link</label>
+  <textarea id="seal-text" rows="8" spellcheck="false" required></textarea>
+  <p><button type="submit">Check Seal</button></p>
+  <p class="status" role="status" id="seal-result"></p>
+</form>
+<h2 id="what-a-seal-says">What a seal says</h2>
+<p>A seal is a signature over the words of the text. Line breaks and spacing don't count, since mail and chat apps change those; every letter and digit does. Change one and the seal is broken.</p>
+<p>A seal names either a domain or a key. For a domain, such as <code>example.com</code>, the key that must have signed the text is published in that domain's DNS, in a TXT record at <code>_keyseal.example.com</code>, so only whoever runs the domain can seal as it. For a key, there's nothing to look up: this page shows the key's fingerprint, and you compare it with the one the sender gave you some other way.</p>
+<h2 id="what-this-page-sends">What this page sends</h2>
+<p>The text you paste is checked in your browser and goes nowhere. For a seal that names a domain, the page asks Cloudflare's public DNS resolver for that domain's <code>_keyseal</code> record. That request holds the domain's name and nothing else.</p>
+</div>
+<script type="module" src="../assets/verify.js"></script>
+
+</main>
+<footer class="wrap bottom">
+  <div class="cols">
+    <div><h3>Keyseal</h3><ul>
+      <li><a href="../pricing/">Pricing</a></li>
+      <li><a href="../apps/">Tested apps</a></li>
+      <li><a href="../changelog/">What's new</a></li>
+      <li><a href="../press/">Press</a></li>
+    </ul></div>
+    <div><h3>Help</h3><ul>
+      <li><a href="../help/">Help</a></li>
+      <li><a href="../feedback/">Send feedback</a></li>
+      <li><a href="../resend/">Resend my license</a></li>
+      <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div><h3>Your data</h3><ul>
+      <li><a href="../stores/">What Keyseal stores</a></li>
+      <li><a href="../formats/">File formats</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="../acknowledgements/">Acknowledgements</a></li>
+    </ul></div>
+    <div><h3>Buying</h3><ul>
+      <li><a href="../terms/">Terms</a></li>
+      <li><a href="../refunds/">Refunds</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</footer>
+</body>
+</html>

@@ -3,6 +3,32 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.0.1</title>
+            <pubDate>Sun, 29 Nov 2026 14:20:48 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
+<ul>
+  <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
+  <li>Chords: give a snippet two to four keys, press them together, and it types with no trigger to erase.</li>
+  <li>Counterparty check: when one client's details are about to go to another, the send key is held once and Keyseal says why. Press it again to send.</li>
+  <li>Runs: type a playbook's trigger with a table on the clipboard, and it fills the form one row at a time. You send each row; ⌃⏎ fills the next.</li>
+  <li>Wax seals: a snippet can sign what it types. The reader checks the text at keyseal.app/verify, against your domain's DNS record or your key's fingerprint.</li>
+  <li>Sealed tap (off by default, new): the keyboard is watched from a helper that can't reach the network or write files, and Keyseal itself sees only which trigger was typed. Turn it on in Settings › Privacy.</li>
+  <li>Caret Shell (⌃⌥P) pipes the selection through transforms such as redact, sort and unique, and an inline calculator (;; or ⌃⌥=) works where you type.</li>
+  <li>Egress guard: a snippet can be kept off AI sites or the web, or typed there with its private parts redacted. Adaptive Markdown types the form each site expects.</li>
+  <li>Playbooks fill several fields from one trigger and pause where you need to write. ⌃⌥E re-enters the last template's tab stops.</li>
+  <li>Entities keep each client's facts together for snippets and checks. Project overlays load a repository's snippets once you approve them.</li>
+  <li>Encrypted shadow drafts (⌃⌥Z), structural editing (⌃;), and an opt-in local socket with the <code>ks</code> command-line tool.</li>
+  <li>Form and playbook fills wait for each field to take its text before moving to the next.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg" length="10507434" type="application/octet-stream" sparkle:edSignature="U1BjPEabYssKhC4JCTcuiVBv1/jwekhs+P/4rtLJXWd4pgzgExk7pobbjqVNEz0NwUw0P7vlQ5iZtou2k7Q0CQ=="/>
+        </item>
+        <item>
             <title>1.2.0</title>
             <pubDate>Sat, 28 Nov 2026 12:29:38 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -47,28 +73,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg" length="5452402" type="application/octet-stream" sparkle:edSignature="G8X5pjcjZg7O/fZC1CNEVqtIIfaOH/zy8nejidfmAOVZvC9zmufrlKCJrmpZ6uxNtv8LBTyDZ6MiAPOlqxiKAA=="/>
-        </item>
-        <item>
-            <title>1.0.1</title>
-            <pubDate>Fri, 27 Nov 2026 22:38:57 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>3</sparkle:version>
-            <sparkle:shortVersionString>1.0.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
-<ul>
-  <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>
-  <li>A sensitive snippet goes in after Touch ID only where you typed its trigger, and a click on the Touch ID sheet no longer cancels it.</li>
-  <li>Expansions work in virtual machines, and ⌃⌥R and ⌃⌥⌫ work straight after a trigger ended with Return or Tab through the Keyseal keyboard.</li>
-  <li>A vault that didn't open because the Keychain didn't answer has Try Again, and restoring a snapshot tries it first.</li>
-  <li>Sync no longer holds up quitting while it waits on a cloud folder, and a join that fails leaves sync running where it was.</li>
-  <li>Importing reads files without freezing the window, shows a snippet's forms before you import it, and turns off what would press Return or read the screen until you've checked it. Files that hung the app no longer do.</li>
-  <li>What you typed before a password field is forgotten when the field opens, nothing is learned in terminals, and the history keeps only web addresses.</li>
-  <li>The Keyseal keyboard is replaced when the installed copy isn't signed as Keyseal's.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.0.1/Keyseal-1.0.1.dmg" length="5216671" type="application/octet-stream" sparkle:edSignature="e618IOVYDDqvricmgZTl/yioQihbLRjs3TGusuNn6lkhhP/XYR26LkTih9/nGdl+uqvCq4I+9whCLGFtDBmNCQ=="/>
         </item>
     </channel>
 </rss>
