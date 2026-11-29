@@ -44,12 +44,14 @@
 <h1>Privacy</h1>
 </div></header>
 <div class="doc">
-<p class="note">Last updated 27 November 2026.</p>
+<p class="note">Last updated 29 November 2026.</p>
 <p>Keyseal keeps your text on your Mac. This page says what the app, this site and the license server collect, who else is involved, how long things are kept, and what you can ask us to do. Ardenfold makes Keyseal and is responsible for this data. Questions: <a href="mailto:support@keyseal.app">support@keyseal.app</a>.</p>
 
 <h2>The app</h2>
 <p>The app has no account, no analytics and no automatic crash reporting. Your snippets and everything else it keeps stay on your Mac, encrypted; <a href="../stores/">What Keyseal stores</a> lists each file. If you turn on sync, each of your Macs also writes one encrypted file to a folder you choose, and the service that syncs that folder moves it. Keyseal never connects to that service.</p>
 <p>The app connects only to check for updates, once a day if you allow it, and that request carries only the app's name and version. We count those checks by day and version, once a day for each internet address, to know about how many copies are in use, and keep nothing else about them. When you choose to install an update, Keyseal downloads it from GitHub, which sees your internet address. You can turn the check off in Settings.</p>
+<p>If you seal a snippet with a wax seal, the text it types carries a signature and, unless you set a domain, your public signing key. Whoever you send it to can check it on <a href="../verify/">the verifier page</a>, which runs in their browser: the text they paste isn't sent anywhere, and for a seal that names a domain the page asks Cloudflare's public DNS resolver for that domain's record, by the domain's name only. The app itself never makes that request.</p>
+<p>With the sealed tap turned on, the part of the app that sees your keys runs as a separate helper that macOS prevents from using the network or writing files.</p>
 
 <h2>Buying Keyseal Pro</h2>
 <p>Paddle.com sells Keyseal Pro as our reseller and merchant of record. It takes your payment and handles tax under <a href="https://www.paddle.com/legal/privacy">its own privacy policy</a>, and keeps its own records of the sale.</p>

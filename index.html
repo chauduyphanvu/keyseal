@@ -176,6 +176,60 @@
 
 <section class="band">
   <div class="wrap">
+    <p class="eyebrow">New in 2.0</p>
+    <h2>It arrives, and it goes to the right person</h2>
+    <p class="sub">An expander types for you where mistakes cost the most: a client's rate, your bank details, sixty rows of a form. Keyseal now checks its own work.</p>
+    <div class="primitives">
+      <article class="primitive">
+        <p class="primitive-tag">Free</p>
+        <h3>Delivery that checks itself</h3>
+        <p>After each expansion Keyseal reads the field back. Where a slow app or a remote desktop lost keys, it types the text again more slowly, and keeps that pace for the app from then on. There are no typing-speed settings to tune.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>j</kbd><kbd>k</kbd> · <span class="pro">Pro</span></p>
+        <h3>Chords</h3>
+        <p>Give a snippet two to four keys and press them together. The keys never reach the app, so there is no trigger to type and none to erase. Keyseal refuses a chord you would hit by accident while typing.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>⌘⏎</kbd> · <span class="pro">Pro</span></p>
+        <h3>Counterparty check</h3>
+        <p>Keyseal knows which client a rate or an account number belongs to. If it is about to be sent to a different client, the send key is held once and Keyseal says why. Press it again to send anyway.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>⌃⏎</kbd> · <span class="pro">Pro</span></p>
+        <h3>Runs</h3>
+        <p>Copy a table, type a playbook's trigger, and it fills the form from the first row and reads every field back. You send it; <kbd>⌃⏎</kbd> fills the next. A row that doesn't fit stops the run there, and a stopped run picks up where it left off.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><code>_keyseal</code> · <span class="pro">Pro</span></p>
+        <h3>Wax seals</h3>
+        <p>A snippet can sign what it types. Whoever receives your bank details pastes them into <a href="verify/">the verifier</a> and sees that they came from your domain and that no digit was changed on the way.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag">Off by default · Free</p>
+        <h3>Sealed tap</h3>
+        <p>Turn it on and the keyboard is watched by a small helper that macOS stops from reaching the network or writing a file. The app that holds your vault then learns only which trigger you typed, never the keys around it.</p>
+      </article>
+    </div>
+    <div class="features pair">
+      <article class="feature">
+        <div class="pic"><picture><source srcset="./assets/shots/sendguard-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/sendguard-light.png" width="482" height="106" alt="A note at the caret: Acme&#x27;s details are going to globex.com. Press the send key again to send, or Escape." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>Held once, with the reason</h3><p>The send key waits only when the details in the field belong to someone other than the person you're writing to.</p></div>
+      </article>
+      <article class="feature">
+        <div class="pic"><picture><source srcset="./assets/shots/run-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/run-light.png" width="522" height="106" alt="A note at the caret: Expense, row 12 of 60 filled. Send it, then Control-Return for the next row." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>A table, one row at a time</h3><p>Keyseal fills and checks; you look and send. It never presses a site's Submit for you.</p></div>
+      </article>
+      <article class="feature wide">
+        <div class="pic"><picture><source srcset="./assets/shots/seal-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/seal-light.png" width="1286" height="806" alt="The Snippets window with a payment-details snippet open: its chord, j and k, and its wax seal turned on." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>A chord and a seal on one snippet</h3><p>Both are a row in the editor. A sensitive snippet is never sealed, since a signature would let a guess be checked.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
     <h2>What you can count on</h2>
     <ul class="promises">
       <li>
@@ -283,6 +337,7 @@ User-Agent: Keyseal/2.0.1 Sparkle/2.10.1</pre>
         <ul class="checks">
           <li>Keep as many snippets as you like, and choose 10 that expand</li>
           <li>The whole typing engine: tab stops, dates, clipboard, Backspace undo</li>
+          <li>Delivery checks: lost keys are typed again</li>
           <li>AES-256 encrypted vault, 14-day snapshots, and Touch ID</li>
           <li>Import from 7 apps and export anytime</li>
           <li>Every update</li>
@@ -297,6 +352,7 @@ User-Agent: Keyseal/2.0.1 Sparkle/2.10.1</pre>
           <li>AI Egress Guard (<code>neverAI</code>, <code>neverWeb</code>) &amp; semantic formatting</li>
           <li>Ambient Context Bus (<code>&#123;&#123;term.branch}}</code>, browser URL) &amp; Caret Shell (<kbd>⌃⌥P</kbd>)</li>
           <li>Multi-field Playbooks, <kbd>⌃⌥F</kbd> form fill, and Drift Detection</li>
+          <li>Chords, the counterparty check, runs over a table, and wax seals</li>
           <li>Git-native Project Overlays, choice lists, rich text, and 1Password</li>
           <li>A year of new features, on all of your Macs</li>
         </ul>
@@ -310,6 +366,7 @@ User-Agent: Keyseal/2.0.1 Sparkle/2.10.1</pre>
       <details><summary>What happens when my year of new features ends?</summary><p>Nothing stops. Keyseal keeps working with everything you had, and still gets the fixes that keep it working on new versions of macOS. Another year of new features is $19, only if you want it.</p></details>
       <details><summary>How does AI Egress Guard protect sensitive text?</summary><p>Sensitive snippets, and any snippet tagged with a <code>neverAI</code>, <code>neverWeb</code>, or internal-only rule, are checked against the active app and browser host before expansion. If you trigger one inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, Keyseal intercepts it and lets you insert a redacted version or cancel.</p></details>
       <details><summary>Does the Ambient Context Bus record my screen or terminal?</summary><p>No. Context frames (such as your current git branch, last terminal command, or active browser URL) are kept strictly in RAM in memory-only structures that are never serialized to disk or sent over the network.</p></details>
+      <details><summary>What does a wax seal prove?</summary><p>That the text was typed by someone holding your key, and that nothing in it has changed since. With a domain, the key is published in your DNS, so only whoever runs the domain can seal as it. The reader checks it on <a href="verify/">the verifier page</a>, in their browser; the text they paste goes nowhere.</p></details>
       <details><summary>Does it work in password fields?</summary><p>No. Password fields turn on macOS's Secure Input, which hides keys from every app like Keyseal, so nothing expands there. <a href="secure-input/">More about Secure Input</a>.</p></details>
       <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one encrypted file there, and Keyseal itself never connects to the network.</p></details>
       <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs natively on the Mac (macOS 26 or later, Apple silicon).</p></details>

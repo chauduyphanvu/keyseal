@@ -363,6 +363,8 @@ summary { cursor: pointer; font-weight: 600; }
 
 /* Features: a picture of each, with Pro marked. */
 .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.features.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.features.pair .feature:not(.wide) .pic { height: 150px; }
 .feature { display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; background: var(--paper); }
 /* One height for the three small pictures, so the headings under them line up. */
 .feature .pic { display: flex; align-items: center; justify-content: center; background: var(--wash); border-bottom: 1px solid var(--rule); height: 260px; padding: 4px 8px; }
@@ -436,7 +438,7 @@ summary { cursor: pointer; font-weight: 600; }
     th, td { padding: 10px; overflow-wrap: anywhere; }
     .doc table td, .doc table th { font-size: 14px; }
     .doc table td:first-child code, .doc table th:first-child code { white-space: normal; overflow-wrap: break-word; }
-    .features, .plans, .primitives { grid-template-columns: minmax(0, 1fr); }
+    .features, .features.pair, .plans, .primitives { grid-template-columns: minmax(0, 1fr); }
     .top nav a.hide-narrow { display: none; }
     .cta .button { flex: 1 1 100%; text-align: center; }
 }

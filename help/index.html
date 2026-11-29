@@ -51,6 +51,7 @@
   <li><a href="#folders">Folders</a></li>
   <li><a href="#dates-and-choices">Dates and choices</a></li>
   <li><a href="#context-pipelines-playbooks">Context, pipelines &amp; playbooks</a></li>
+  <li><a href="#delivery-chords-seals">Delivery, chords, checks, runs &amp; seals</a></li>
   <li><a href="#sync-between-macs">Sync between Macs</a></li>
   <li><a href="#your-data">Your data</a></li>
   <li><a href="#your-license">Your license</a></li>
@@ -126,6 +127,27 @@
   <li><strong>Drift Detection &amp; Live Re-entry (<kbd>⌃⌥E</kbd>):</strong> Activity › Outdated highlights places where an older version of a snippet or record attribute was emitted (tracked via keyed hashes, never text). Press <kbd>⌃⌥E</kbd> after an expansion to jump back into its tab stops.</li>
   <li><strong>Git Project Overlays:</strong> Place a <code>.keyseal/</code> folder (with <code>manifest.yaml</code> and <code>.ks</code> snippet files) in a repository to mount project-specific triggers with explicit least-privilege capability approval.</li>
 </ul>
+
+<h2 id="delivery-chords-seals">Delivery, chords, checks, runs and seals</h2>
+<h3 id="delivery">When an app loses keys</h3>
+<p>After each typed expansion Keyseal reads the field back. If characters are missing, doubled or out of order, it types the text again over the damaged copy at a slower pace, and from then on types at that pace in that app. Recent marks the expansion as typed again, or says it didn't arrive. Nothing is repaired if you've typed since, in a password field, in a password manager, or for a sensitive snippet. If the first few characters themselves were lost, Keyseal can't tell where its text begins, so it tells you and leaves the field as it is. Turn the check off in Settings › Expanding › Delivery, where Forget also clears what Keyseal has learned about each app.</p>
+<h3 id="chords">Chords <span class="pro">Pro</span></h3>
+<p>In a snippet's editor, choose Chord and type two to four keys, such as <kbd>j</kbd><kbd>k</kbd>. Pressing them at the same moment types the snippet; pressing them one after the other types the letters as usual. A snippet can have a chord, a trigger, or both. Keyseal refuses pairs that are often typed in a row, such as <kbd>t</kbd><kbd>h</kbd>, and keys another chord already uses. Typing a chord's first key shows up about three hundredths of a second late, which is how long Keyseal waits for the rest.</p>
+<h3 id="counterparty-check">The counterparty check <span class="pro">Pro</span></h3>
+<p>This uses entities: a client or a company with its facts (a rate, an account number) and how to recognise it (an email domain, a web address). When a field holds one entity's facts and the message is addressed to a different one, <kbd>⌘⏎</kbd> is held once and a note says whose details are going where. In chat apps the same goes for <kbd>⏎</kbd>. Press the key again to send, or <kbd>⎋</kbd> to go back. Keyseal stays quiet when it can't tell who the message is for, and for entities you've related to each other. It also holds the key while a tab stop is still unfilled. Turn it off in Settings › Expanding › Delivery.</p>
+<h3 id="runs">Runs <span class="pro">Pro</span></h3>
+<ol>
+  <li>Make a playbook whose steps use variables, such as <code>&#123;&#123;var.amount}}</code> and <code>&#123;&#123;var.note}}</code>.</li>
+  <li>Copy a table from a spreadsheet or a CSV file. Its first row names the columns: Amount, Note.</li>
+  <li>Click in the form and type the playbook's trigger. Keyseal fills the first row and reads each field back.</li>
+  <li>Check it and send it yourself. Press <kbd>⌃⏎</kbd> for the next row, or <kbd>⎋</kbd> to stop.</li>
+</ol>
+<p>A row that doesn't fit (a choice the form doesn't offer, a field that already holds something) stops the run at that row and says why. After three rows that went in cleanly, the next row follows by itself once the form comes back empty. Typing the trigger again with the same table copied picks up after the last row you sent. Keyseal keeps only a keyed hash of each row for this, for 30 days. A playbook that pauses for you to write can't run over a table.</p>
+<h3 id="wax-seals">Wax seals <span class="pro">Pro</span></h3>
+<p>Turn on Wax Seal in a snippet's editor and what it types ends with a link to <a href="../verify/">keyseal.app/verify</a>. The reader pastes the text there, link included, and sees whether it's what you sealed. Line breaks and spacing don't count, since mail and chat apps change them; every letter and digit does.</p>
+<p>To have a seal say “sealed by your-domain.com”, enter the domain in Settings › Privacy › Wax seals and add the TXT record shown there to its DNS, at <code>_keyseal.your-domain.com</code>. With no domain, the seal carries your key and the reader compares its fingerprint, also shown in Settings, with one you gave them some other way. To check a seal yourself, select the text in any app and choose Services › Verify Keyseal Seal. Sensitive and formatted snippets can't be sealed.</p>
+<h3 id="sealed-tap">The sealed tap</h3>
+<p>Settings › Privacy › Sealed tap moves the part of Keyseal that sees your keys into a helper that macOS stops from connecting to the network or writing any file. The helper tells the app only which trigger was typed. Settings shows the helper's own report that both are refused. While it's on, three things that read what you type are off: offering the rest of a snippet, suggested snippets, and the Keyseal keyboard. It is new in 2.0 and off by default; if expansions stop after you turn it on, turn it off and <a href="../feedback/">tell us</a>.</p>
 
 <h2 id="sync-between-macs">Sync between Macs</h2>
 <p>With Pro, your Macs keep the same snippets, folders and records through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and reads the others'. Keyseal itself never connects to the network.</p>
