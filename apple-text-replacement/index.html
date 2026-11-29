@@ -3,10 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why not Apple's Text Replacement? · Keyseal</title>
-<meta name="description" content="What macOS's built-in Text Replacement does well, where it stops, and when Keyseal is worth having as well.">
+<title>Why not Apple&#x27;s Text Replacement? · Keyseal</title>
+<meta name="description" content="What macOS&#x27;s built-in Text Replacement does well, where it stops, and when Keyseal is worth having as well.">
+<link rel="canonical" href="https://keyseal.app/apple-text-replacement/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Why not Apple&#x27;s Text Replacement? · Keyseal">
+<meta property="og:description" content="What macOS&#x27;s built-in Text Replacement does well, where it stops, and when Keyseal is worth having as well.">
+<meta property="og:url" content="https://keyseal.app/apple-text-replacement/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why not Apple&#x27;s Text Replacement? · Keyseal">
+<meta name="twitter:description" content="What macOS&#x27;s built-in Text Replacement does well, where it stops, and when Keyseal is worth having as well.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-apple-text-replacement" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -41,10 +57,10 @@
 <section class="ours">
 <h2>Where it stops</h2>
 <ul>
-  <li><strong>It isn't in every app.</strong> Apple says text replacements <a href="https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac">aren't available in all apps</a>, and some terminals, web apps and apps that handle typing themselves may ignore them. Keyseal types plain snippets as keys, so they work in those apps too. <a href="../apps/">Tested apps</a> lists where it's been checked.</li>
-  <li><strong>Plain text only.</strong> No date, no cursor position, no clipboard, no blanks to fill in. Keyseal has all of these.</li>
-  <li><strong>Nothing locks them.</strong> Anyone at your keyboard can use any replacement. Keyseal encrypts its snippets, and the ones you mark sensitive ask for Touch ID first.</li>
-  <li><strong>Hard to manage as the list grows.</strong> It's a plain list in System Settings, with no names for what each one is for and no way to try one before you rely on it. You can <a href="https://support.apple.com/guide/mac-help/back-up-and-share-text-replacements-on-mac-mchl2a7bd795/mac">export them</a> by dragging them from the list to the desktop, as a <code>.plist</code> file that Keyseal can import.</li>
+  <li><strong>It isn't in every app.</strong> Apple says text replacements <a href="https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac">aren't available in all apps</a>, and terminals, web apps, and custom editors often ignore them. Keyseal types plain snippets as real keystrokes, so they work everywhere. <a href="../apps/">Tested apps</a> lists where it's been checked.</li>
+  <li><strong>Plain static text only.</strong> No dates, cursor position, clipboard, tab stops, choice lists, live terminal/browser context, Caret Shell pipelines (<kbd>⌃⌥P</kbd>), or multi-field Playbooks. Keyseal has all of these.</li>
+  <li><strong>Nothing locks or guards them.</strong> Anyone at your keyboard can trigger any replacement, and nothing stops a sensitive snippet from going into an AI chat. Keyseal encrypts its vault, asks for Touch ID on sensitive snippets, and adds <code>neverAI</code> Egress Guard in Pro.</li>
+  <li><strong>Hard to manage as the list grows.</strong> System Settings has no folders, names, drift tracking, or Try It box. You can <a href="https://support.apple.com/guide/mac-help/back-up-and-share-text-replacements-on-mac-mchl2a7bd795/mac">export them</a> by dragging them to the desktop as a <code>.plist</code> file, or import them straight from Keyseal's toolbar.</li>
 </ul>
 </section>
 </div>
@@ -58,9 +74,10 @@
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

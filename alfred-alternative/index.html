@@ -4,9 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving your snippets from Alfred · Keyseal</title>
-<meta name="description" content="How Keyseal compares with Alfred's snippets, where Alfred is still the better choice, and how to bring your collections over.">
+<meta name="description" content="How Keyseal compares with Alfred&#x27;s snippets, where Alfred is still the better choice, and how to bring your collections over.">
+<link rel="canonical" href="https://keyseal.app/alfred-alternative/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Moving your snippets from Alfred · Keyseal">
+<meta property="og:description" content="How Keyseal compares with Alfred&#x27;s snippets, where Alfred is still the better choice, and how to bring your collections over.">
+<meta property="og:url" content="https://keyseal.app/alfred-alternative/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moving your snippets from Alfred · Keyseal">
+<meta name="twitter:description" content="How Keyseal compares with Alfred&#x27;s snippets, where Alfred is still the better choice, and how to bring your collections over.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-alfred-alternative" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -35,7 +51,7 @@
   <thead><tr><th scope="col"></th><th scope="col">Keyseal</th><th scope="col">Alfred</th></tr></thead>
   <tbody>
     <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features; another year is $19 if you want it.</td><td>Snippets need the Powerpack: £40 for an Alfred 6 single license, or £70 for a Mega Supporter license with free upgrades for life. Older licenses upgrade at a discount.</td></tr>
-    <tr><th scope="row">What it is</th><td>A text expander.</td><td>A launcher, with snippets as one of the Powerpack's features.</td></tr>
+    <tr><th scope="row">What it is</th><td>A dedicated local-first typing engine.</td><td>A launcher, with snippets as one of the Powerpack's features.</td></tr>
     <tr><th scope="row">Where snippets live</th><td>On your Mac, encrypted. Sensitive ones ask for Touch ID.</td><td>On your Mac, or in a synced folder you choose.</td></tr>
     <tr><th scope="row">Devices</th><td>Your Macs, through a synced folder with Pro.</td><td>Your Macs, through the synced folder.</td></tr>
   </tbody>
@@ -45,18 +61,18 @@
 <section>
 <h2>Where Alfred is better</h2>
 <ul>
-  <li>The Powerpack does much more than snippets: workflows, clipboard history and file actions. If you use those, Alfred is worth keeping.</li>
-  <li>A snippet can paste an earlier clipboard item or a random choice. Keyseal reads only the current clipboard, and has no random values.</li>
+  <li>The Powerpack does much more than typing: launcher workflows, persistent clipboard history, and file actions. If you rely on those, Alfred is worth keeping alongside Keyseal.</li>
+  <li>Alfred keeps persistent clipboard history across restarts and supports random choice values. Keyseal Pro's RAM-only Context Bus keeps up to 20 recent non-concealed clipboard items (<code>&#123;&#123;clip[1]}}</code>–<code>&#123;&#123;clip[20]}}</code>) in memory only and clears them on sleep/lock (imported Alfred offset placeholders arrive as tab stops), and has no random values.</li>
   <li>It runs on older macOS: Alfred 6 supports macOS 12 and later. Keyseal needs a Mac with Apple silicon and macOS 26 or later.</li>
 </ul>
 </section>
 <section class="ours">
 <h2>Where Keyseal is different</h2>
 <ul>
-  <li><strong>Your snippets are encrypted.</strong> The vault is sealed with a key in your Keychain, and snippets you mark sensitive ask for Touch ID. The only thing Keyseal sends is the update check. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
-  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as keys, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets, snippets that include the clipboard, and text sent while an input method is on are pasted, and your clipboard is put back right after.</li>
-  <li><strong>Tab stops.</strong> Besides the cursor position, a snippet can hold places to fill in. Tab moves between them, and a name typed once fills every place that uses it.</li>
-  <li><strong>It fills forms from your own details</strong> with ⌃⌥F, in Pro: your name, addresses and phone numbers, chosen by the field's label.</li>
+  <li><strong>Encrypted locally, with AI Egress Guard.</strong> Your vault is sealed with a key in Keychain, sensitive snippets ask for Touch ID, and <code>neverAI</code> egress rules stop sensitive text from landing in ChatGPT or Claude. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
+  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as real keystrokes, in order, so they work in terminals and remote desktops and don't touch your clipboard.</li>
+  <li><strong>Interactive tab stops, Caret Shell, and Ambient Context.</strong> Tab through blanks and choice lists, transform selected text with <kbd>⌃⌥P</kbd> Caret Shell pipes, and inject live git branch, terminal command, or active browser URL straight from RAM.</li>
+  <li><strong>Forms, Playbooks, and Drift Detection.</strong> Fill forms with <kbd>⌃⌥F</kbd>, automate multi-field workflows with Playbooks, and spot outdated emissions across apps in Activity.</li>
 </ul>
 </section>
 </div>
@@ -77,9 +93,10 @@
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

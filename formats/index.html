@@ -4,9 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>File formats · Keyseal</title>
-<meta name="description" content="How Keyseal's exports, vault, recovery file and license are laid out, so your snippets are never locked in.">
+<meta name="description" content="How Keyseal&#x27;s exports, vault, recovery file and license are laid out, so your snippets are never locked in.">
+<link rel="canonical" href="https://keyseal.app/formats/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="File formats · Keyseal">
+<meta property="og:description" content="How Keyseal&#x27;s exports, vault, recovery file and license are laid out, so your snippets are never locked in.">
+<meta property="og:url" content="https://keyseal.app/formats/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="File formats · Keyseal">
+<meta name="twitter:description" content="How Keyseal&#x27;s exports, vault, recovery file and license are laid out, so your snippets are never locked in.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-formats" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -191,11 +207,11 @@ Sam&quot;,&quot;true&quot;,&quot;false&quot;,&quot;&quot;
 
 <h2>Sync files</h2>
 <p>With sync on, each Mac writes <code>vault.&lt;id&gt;.keyseal</code> to the <code>Keyseal</code> folder in the folder you chose. The id is 16 hex characters, the start of a SHA-256 hash of the Mac's hardware id, so it's the same on every launch and can't be traced back to the Mac. Each Mac writes only its own file and reads the others'. Files with any other name, such as a sync service's conflict copies, are ignored.</p>
-<p>The file is laid out like the vault, with <code>KSY</code> and format 1. Its header names the vault key by <code>keyID</code> and the Mac by <code>deviceID</code>, and its one slot is <code>device</code>: there's never a passphrase slot, so the file is only as easy to open as the random key. Inside is JSON with the Mac's name, when it was written, and the synced library: <code>snippets</code>, <code>folders</code>, <code>records</code> and <code>deletions</code>, as the vault holds them.</p>
-<p>Each snippet, folder and record has a <code>revision</code>, raised by one at every save that changes it, and <code>updated</code>. A deletion keeps the id and the revision it was deleted at, for 365 days. Each Mac merges every file it reads: for each id the higher revision wins, then the later <code>updated</code>, so every Mac comes to the same library whatever order the files arrive in. A file that doesn't open is waited for, never taken to mean anything was deleted. A file whose <code>minimumReader</code> is higher than a Keyseal knows pauses sync on that Mac until it's updated.</p>
+<p>The file is laid out like the vault, with <code>KSY</code> and format 1. Its header names the vault key by <code>keyID</code> and the Mac by <code>deviceID</code>, and its one slot is <code>device</code>: there's never a passphrase slot, so the file is only as easy to open as the random key. Inside is JSON with the Mac's name, when it was written, and the synced library: <code>snippets</code>, <code>folders</code>, <code>records</code>, <code>playbooks</code>, and <code>deletions</code>, as the vault holds them.</p>
+<p>Each snippet, folder, record, and playbook has a <code>revision</code>, raised by one at every save that changes it, and <code>updated</code>. A deletion keeps the id and the revision it was deleted at, for 365 days. Each Mac merges every file it reads: for each id the higher revision wins, then the later <code>updated</code>, so every Mac comes to the same library whatever order the files arrive in. A file that doesn't open is waited for, never taken to mean anything was deleted. A file whose <code>minimumReader</code> is higher than a Keyseal knows pauses sync on that Mac until it's updated.</p>
 
 <h2>Other files</h2>
-<p><code>emissions.keyseal</code> (where expansions went), <code>harvest.keyseal</code> (suggestion counts) and <code>messages.keyseal</code> (learned replies) start with <code>KSE</code>, <code>KSH</code> or <code>KSM</code> and a version byte, followed by an AES-256-GCM box with those 4 bytes as the authenticated data. Each has its own key, derived from the vault's with HKDF-SHA256 (no salt, 32 bytes, info <code>sigil.emissions</code>, <code>sigil.harvest</code> or <code>sigil.messages</code>). What's inside is Keyseal's own and may change. <a href="../stores/">What Keyseal stores</a> says what each holds.</p>
+<p><code>emissions.keyseal</code> (where expansions went), <code>harvest.keyseal</code> (suggestion counts) and <code>messages.keyseal</code> (learned replies) start with <code>KSE</code>, <code>KSH</code> or <code>KSM</code> and a version byte, followed by an AES-256-GCM box with those 4 bytes as the authenticated data. Each has its own key, derived from the vault's with HKDF-SHA256 (no salt, 32 bytes, info <code>sigil.emissions</code>, <code>sigil.harvest</code> or <code>sigil.messages</code>). <code>overlays.keyseal</code> (approved <code>.keyseal/</code> overlay paths, digests, and capabilities) starts with <code>KSO</code> and version byte 1, encrypted directly with the vault key via AES-256-GCM using those 4 bytes as authenticated data. What's inside is Keyseal's own and may change. <a href="../stores/">What Keyseal stores</a> says what each holds.</p>
 
 <h2>The license</h2>
 <p>A <code>.keyseal-license</code> file is plain text, signed, not encrypted: a line naming who it's for, then a token between <code>-----BEGIN KEYSEAL LICENSE-----</code> and <code>-----END KEYSEAL LICENSE-----</code>, wrapped at 64 characters. The token is <code>KS1.</code>, the signing key's id, a dot, the payload, a dot and the signature, both in base64url without padding. The payload is JSON with <code>v</code>, <code>kid</code>, <code>product</code>, <code>id</code>, <code>name</code>, <code>email</code>, <code>purchased</code> and <code>updatesUntil</code>; the signature is Ed25519 over the payload's exact bytes. Keyseal checks it on your Mac, against public keys built into the app.</p>

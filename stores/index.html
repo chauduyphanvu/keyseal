@@ -4,9 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What Keyseal stores · Keyseal</title>
-<meta name="description" content="Every file Keyseal keeps on your Mac, what's in it and for how long, and the one request it sends: the update check.">
+<meta name="description" content="Every file Keyseal keeps on your Mac, what&#x27;s in it and for how long, and the one request it sends: the update check.">
+<link rel="canonical" href="https://keyseal.app/stores/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="What Keyseal stores · Keyseal">
+<meta property="og:description" content="Every file Keyseal keeps on your Mac, what&#x27;s in it and for how long, and the one request it sends: the update check.">
+<meta property="og:url" content="https://keyseal.app/stores/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Keyseal stores · Keyseal">
+<meta name="twitter:description" content="Every file Keyseal keeps on your Mac, what&#x27;s in it and for how long, and the one request it sends: the update check.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-stores" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -34,21 +50,23 @@
 <table>
   <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
   <tbody>
-    <tr><td><code>vault.keyseal</code></td><td>Your snippets, records and settings.</td><td>Until you delete them.</td></tr>
+    <tr><td><code>vault.keyseal</code></td><td>Your snippets, folders, records, playbooks, and settings.</td><td>Until you delete them.</td></tr>
     <tr><td><code>Backups</code></td><td>A copy of the vault from each day you changed it, encrypted the same way, to go back to from Settings.</td><td>The last 14 days.</td></tr>
+    <tr><td><code>overlays.keyseal</code></td><td>Only if you approve a repository's <code>.keyseal/</code> overlay bundle: its path, content digest, and the least-privilege capabilities you granted.</td><td>Until you revoke the overlay.</td></tr>
     <tr><td><code>emissions.keyseal</code></td><td>Where each expansion went: the app, the site's address without anything after the <code>?</code>, the window or document title, and the field. Never the text: a keyed hash of each snippet only tells whether it has changed since. Sensitive snippets leave out the title, and nothing is kept for expansions into a password manager or an app holding <a href="../secure-input/">Secure Input</a>. Settings › Privacy › Expansion history turns this off and deletes it.</td><td>90 days, and 20,000 expansions at most.</td></tr>
     <tr><td><code>harvest.keyseal</code></td><td>Only if you turn on suggestions: counters for phrases you type often, indexed by keyed hashes, never the phrases. Nothing typed in a password manager, or in a field named for a password, a PIN, a one-time or security code, a card number or an API key, is counted. Turning suggestions off deletes it.</td><td>While suggestions are on.</td></tr>
     <tr><td><code>messages.keyseal</code></td><td>Only in the apps and sites you choose for learning: messages you send there, to propose templates from your replies. Never from password fields, fields named for a secret, or a field a sensitive snippet went into.</td><td>30 days, and 2,000 messages at most.</td></tr>
     <tr><td><code>License.keyseal-license</code></td><td>Your Pro license, if you have one: your name, email address, the day you bought it and how long its new features run.</td><td>Until you remove it.</td></tr>
   </tbody>
 </table>
+<p>Keyseal also uses two local-only Unix domain sockets (<code>context.sock</code> and <code>compose.sock</code>, owner-only permissions) to receive shell context frames and talk to its optional keyboard helper on this Mac. Neither opens a network port. Ambient Context Bus frames (such as your active git branch, terminal command, browser URL, and up to 20 recent non-concealed clipboard items) stay strictly in RAM. They are never serialized to disk and are cleared when your Mac locks or sleeps.</p>
 <p>Keyseal's preferences also hold the day your trial started, so reinstalling doesn't restart it, and whether Keyseal has told you it ended. The keys you type are held in memory only, a few at a time, to spot a trigger. They are never written down or sent.</p>
 <h2>In the folder you sync</h2>
 <p>Only with sync turned on, in Settings › Sync. Keyseal writes to the folder and reads from it; iCloud Drive, Dropbox or whichever service syncs the folder moves the files between your Macs, under its own terms. Keyseal never connects to it. The service sees each file's name, size and when it changed, not what's in it.</p>
 <table>
   <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
   <tbody>
-    <tr><td><code>Keyseal/vault.&lt;id&gt;.keyseal</code></td><td>One for each Mac: your snippets, folders and records, which snippets were deleted, and the Mac's name, encrypted with your vault's key. The id is a one-way hash, not your Mac's serial number. Settings, counts, history and the license stay on each Mac.</td><td>Until you turn sync off on that Mac.</td></tr>
+    <tr><td><code>Keyseal/vault.&lt;id&gt;.keyseal</code></td><td>One for each Mac: your snippets, folders, records, and playbooks, which items were deleted, and the Mac's name, encrypted with your vault's key. The id is a one-way hash, not your Mac's serial number. Settings, counts, history and the license stay on each Mac.</td><td>Until you turn sync off on that Mac.</td></tr>
   </tbody>
 </table>
 <p>Your recovery file never goes there: Keyseal won't sync through a folder that holds one, and won't save one into the folder you sync.</p>
@@ -73,9 +91,10 @@ User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

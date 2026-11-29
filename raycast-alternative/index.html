@@ -4,9 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Moving your snippets from Raycast · Keyseal</title>
-<meta name="description" content="How Keyseal's snippets compare with Raycast's, where Raycast is still the better choice, and how to bring your snippets over.">
+<meta name="description" content="How Keyseal&#x27;s snippets compare with Raycast&#x27;s, where Raycast is still the better choice, and how to bring your snippets over.">
+<link rel="canonical" href="https://keyseal.app/raycast-alternative/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Moving your snippets from Raycast · Keyseal">
+<meta property="og:description" content="How Keyseal&#x27;s snippets compare with Raycast&#x27;s, where Raycast is still the better choice, and how to bring your snippets over.">
+<meta property="og:url" content="https://keyseal.app/raycast-alternative/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moving your snippets from Raycast · Keyseal">
+<meta name="twitter:description" content="How Keyseal&#x27;s snippets compare with Raycast&#x27;s, where Raycast is still the better choice, and how to bring your snippets over.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-raycast-alternative" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -26,7 +42,7 @@
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Switching</p>
 <h1>Moving from Raycast</h1>
-<p class="lede">Keyseal is a text expander for the Mac and nothing else: it doesn't launch apps or search files. Your snippets stay encrypted on your Mac. Here's how it compares with Raycast's snippets, where Raycast is still the better choice, and how to bring your snippets over.</p>
+<p class="lede">Keyseal is a dedicated local-first typing engine for the Mac: it doesn't launch apps or search files, and your snippets stay encrypted on your Mac. Here's how it compares with Raycast's snippets, where Raycast is still the better choice, and how to bring your snippets over.</p>
 <p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a> <a class="more" href="../pricing/">See pricing</a></p>
 </div></header>
 <div class="doc">
@@ -35,7 +51,7 @@
   <thead><tr><th scope="col"></th><th scope="col">Keyseal</th><th scope="col">Raycast</th></tr></thead>
   <tbody>
     <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features; another year is $19 if you want it.</td><td>Snippets are free. Raycast Pro, a subscription, adds AI and Cloud Sync.</td></tr>
-    <tr><th scope="row">What it is</th><td>A text expander.</td><td>A launcher, with snippets as one of its commands.</td></tr>
+    <tr><th scope="row">What it is</th><td>A dedicated local-first typing engine.</td><td>A launcher, with snippets as one of its commands.</td></tr>
     <tr><th scope="row">Where snippets live</th><td>On your Mac, encrypted. Sensitive ones ask for Touch ID.</td><td>On your Mac, and in Raycast's cloud with Cloud Sync.</td></tr>
     <tr><th scope="row">Devices</th><td>Your Macs, through a synced folder with Pro.</td><td>Mac, Windows and iPhone, synced with Cloud Sync in Raycast Pro.</td></tr>
   </tbody>
@@ -45,17 +61,18 @@
 <section>
 <h2>Where Raycast is better</h2>
 <ul>
-  <li>It's free, and it does much more than snippets: it launches apps, searches files and keeps your clipboard history. If snippets are all you need from it, it costs nothing.</li>
-  <li>A snippet can paste an earlier clipboard item. Keyseal reads only the current clipboard.</li>
+  <li>Its basic snippets are free, and it does much more than typing: it launches apps, searches files, and keeps persistent clipboard history on disk. If simple snippets are all you need, Raycast costs nothing.</li>
+  <li>Raycast keeps searchable clipboard history across restarts. Keyseal Pro's RAM-only Context Bus keeps up to 20 recent non-concealed clipboard items (<code>&#123;&#123;clip[1]}}</code>–<code>&#123;&#123;clip[20]}}</code>) in memory only and clears them when your Mac sleeps or locks; imported Raycast offset placeholders arrive as tab stops.</li>
+  <li>Raycast Pro syncs to Windows and iPhone via Raycast's cloud. Keyseal is Mac-only and syncs via your own folder.</li>
 </ul>
 </section>
 <section class="ours">
 <h2>Where Keyseal is different</h2>
 <ul>
-  <li><strong>It does one thing.</strong> Keyseal is only a text expander: no launcher, no file search, no clipboard history to set up.</li>
-  <li><strong>Your snippets are encrypted.</strong> The vault is sealed with a key in your Keychain, and snippets you mark sensitive ask for Touch ID. The only thing Keyseal sends is the update check. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
-  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as keys, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets, snippets that include the clipboard, and text sent while an input method is on are pasted, and your clipboard is put back right after.</li>
-  <li><strong>It fills forms from your own details</strong> with ⌃⌥F, in Pro: your name, addresses and phone numbers, chosen by the field's label.</li>
+  <li><strong>Built specifically as a deep typing engine.</strong> Beyond plain snippets, Keyseal adds RAM-only Ambient Context (<code>&#123;&#123;term.branch}}</code>, active URL), Caret Shell text pipelines (<kbd>⌃⌥P</kbd>), multi-field Playbooks, <kbd>⌃⌥F</kbd> form fill, and Drift Detection for stale links.</li>
+  <li><strong>Encrypted locally, with AI Egress Guard.</strong> Your vault is sealed with a key in Keychain, sensitive snippets require Touch ID, and <code>neverAI</code> rules stop protected text from landing in ChatGPT or Claude, with zero cloud sync subscription. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
+  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as real keystrokes, in order, so they work in terminals and remote desktops without clobbering your clipboard.</li>
+  <li><strong>Git-native team overlays.</strong> Share repo-scoped <code>.keyseal/</code> snippet bundles over Git with explicit capability approval and no cloud team plan.</li>
 </ul>
 </section>
 </div>
@@ -76,9 +93,10 @@
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

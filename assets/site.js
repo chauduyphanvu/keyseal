@@ -1,5 +1,5 @@
-// The site's one script: the line on the home page that shows a trigger turning into text and the box to try one in,
-// the resend and feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
+// The site's one script: the interactive four-mode hero demo, Homebrew copy button, resend and feedback forms,
+// Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
 "use strict";
 
 const api = document.body.dataset.api;
@@ -22,53 +22,406 @@ function sale() {
     });
 }
 
-// The home page's line: what someone types, the trigger shown underlined as Keyseal's keyboard shows it, then the
-// text it stands for.
-const examples = [
+// Copy-to-clipboard buttons for Homebrew install commands.
+function copyButtons() {
+    document.querySelectorAll("[data-copy]").forEach((button) => {
+        const original = button.textContent;
+        let timer = 0;
+        button.addEventListener("click", async () => {
+            clearTimeout(timer);
+            try {
+                await navigator.clipboard.writeText(button.dataset.copy);
+                button.textContent = "Copied";
+                timer = setTimeout(() => { button.textContent = original; }, 1800);
+            } catch {
+                button.textContent = "Select to copy";
+                timer = setTimeout(() => { button.textContent = original; }, 2200);
+            }
+        });
+    });
+}
+
+// Interactive 4-mode hero demo: Snippets, Context Bus, AI Egress Guard, and Caret Shell.
+const snippetExamples = [
     { before: "Please send the contract to ", trigger: ";addr", text: "14 Rue Daguerre, 75014 Paris", after: ". Thanks!" },
-    { before: "Hi Sam, ", trigger: ";late", text: "thanks for your patience. I'm looking into it today and will write by tomorrow morning", after: "." },
+    { before: "", trigger: ";mtg", text: "Hi Sam,\n\nThanks for your time today. Here's what we agreed:\n", after: "" },
     { before: "See you then.\n", trigger: ";sig", text: "Lan Tran\nSupport lead, Northwind", after: "" },
 ];
 
-function typingLine(root) {
-    const typed = root.querySelector(".typed");
-    const marked = root.querySelector(".marked");
-    const show = (a, m = "") => { typed.textContent = a; marked.textContent = m; };
-    // The first example stands finished until the line starts moving, so the page never opens on an empty box.
-    show(examples[0].before + examples[0].text + examples[0].after);
-    if (reduceMotion) return;
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-    (async () => {
-        await wait(2200);
-        for (let i = 1; ; i = (i + 1) % examples.length) {
-            const e = examples[i];
-            show("");
-            await wait(500);
-            for (let n = 0; n <= e.before.length; n++) { show(e.before.slice(0, n)); await wait(28); }
-            for (let n = 1; n <= e.trigger.length; n++) { show(e.before, e.trigger.slice(0, n)); await wait(110); }
-            await wait(700);
-            show(e.before + e.text);
-            await wait(140);
-            for (let n = 1; n <= e.after.length; n++) { show(e.before + e.text + e.after.slice(0, n)); await wait(60); }
-            await wait(2600);
+const contextExample = {
+    before: "",
+    trigger: ";bug",
+    text: "### Repro\n- Branch: feat/egress-guard (a91f4c2)\n- Command: swift test (exit 1)\n- Page: https://github.com/org/app/issues/418",
+    after: "",
+};
+
+const egressExample = {
+    trigger: ";handoff",
+    blockedMarker: "[BLOCKED by neverAI: click Insert redacted above]",
+    raw: "Release handoff: QA token sk_live_94f2a8c1 · sam.rivera@studio.example",
+    redacted: "Release handoff: QA token [REDACTED_SECRET] · [REDACTED_EMAIL]",
+};
+
+const pipeSample = "err user=sam@studio.example id=402\nerr token=sk_live_94f2a8c1 id=108\nerr user=sam@studio.example id=402\nwarn host=prod-2 id=215";
+
+function splitPipeStages(expression) {
+    const stages = [];
+    let current = "";
+    let inRegex = false;
+    let quote = "";
+    for (let i = 0; i < expression.length; i++) {
+        const ch = expression[i];
+        if (ch === "\\" && i + 1 < expression.length) {
+            current += ch + expression[i + 1];
+            i++;
+            continue;
         }
-    })();
+        if (!inRegex && (ch === '"' || ch === "'")) {
+            quote = quote === ch ? "" : (quote || ch);
+            current += ch;
+        } else if (!quote && ch === "/") {
+            inRegex = !inRegex;
+            current += ch;
+        } else if (!inRegex && !quote && ch === "|") {
+            stages.push(current.trim());
+            current = "";
+        } else {
+            current += ch;
+        }
+    }
+    if (current.trim()) stages.push(current.trim());
+    return stages.filter(Boolean);
 }
 
-// The home page's box: a trigger typed here turns into its text, as Keyseal does it in a real app.
-function tryField(root) {
+function runPipe(text, expression) {
+    const stages = splitPipeStages(expression);
+    if (stages.length === 0) return { error: "Enter at least one pipe stage, e.g. redact | unique | sort." };
+    let current = text;
+    for (const rawStage of stages) {
+        const lower = rawStage.toLowerCase();
+        if (lower === "redact") {
+            current = current
+                .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[REDACTED_EMAIL]")
+                .replace(/\bsk_(?:live|test)_[A-Za-z0-9]+\b/g, "[REDACTED_SECRET]");
+        } else if (lower.startsWith("extract ")) {
+            const m = /^extract\s+\/(.+)\/$/.exec(rawStage);
+            if (!m) return { error: `Use extract /pattern/, e.g. extract /id=(\\d+)/.` };
+            try {
+                const re = new RegExp(m[1], "g");
+                const matches = [];
+                let hit;
+                while ((hit = re.exec(current)) !== null) {
+                    matches.push(hit[1] ?? hit[0]);
+                    if (hit[0] === "") re.lastIndex++;
+                }
+                current = matches.join("\n");
+            } catch {
+                return { error: `Invalid regex in ${rawStage}.` };
+            }
+        } else if (lower === "unique" || lower === "uniq") {
+            const seen = new Set();
+            current = current.split("\n").filter((l) => {
+                if (seen.has(l)) return false;
+                seen.add(l);
+                return true;
+            }).join("\n");
+        } else if (lower === "sort" || lower === "sort -r" || lower === "sort -n" || lower === "sort -nr" || lower === "sort -rn") {
+            const lines = current.split("\n");
+            const numeric = lower.includes("n");
+            const desc = lower.includes("r");
+            lines.sort((a, b) => {
+                if (numeric) {
+                    const na = Number(a.trim()), nb = Number(b.trim());
+                    if (!Number.isNaN(na) && !Number.isNaN(nb)) return na - nb;
+                }
+                return a.localeCompare(b);
+            });
+            if (desc) lines.reverse();
+            current = lines.join("\n");
+        } else if (lower === "reverse") {
+            current = current.split("\n").reverse().join("\n");
+        } else if (lower === "upper") {
+            current = current.toUpperCase();
+        } else if (lower === "lower") {
+            current = current.toLowerCase();
+        } else if (lower === "trim") {
+            current = current.split("\n").map((l) => l.trim()).join("\n");
+        } else if (lower === "slug") {
+            current = current.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        } else if (lower === "cleanurl") {
+            current = current.replace(/https?:\/\/[^\s]+/g, (u) => {
+                try {
+                    const parsed = new URL(u);
+                    for (const key of Array.from(parsed.searchParams.keys())) {
+                        if (/^(utm_|fbclid|gclid|mc_|ref$)/i.test(key)) parsed.searchParams.delete(key);
+                    }
+                    return parsed.toString();
+                } catch {
+                    return u;
+                }
+            });
+        } else if (lower === "count") {
+            const freq = new Map();
+            for (const line of current.split("\n")) {
+                if (!line) continue;
+                freq.set(line, (freq.get(line) ?? 0) + 1);
+            }
+            current = Array.from(freq.entries())
+                .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+                .map(([line, n]) => `${n}\t${line}`)
+                .join("\n");
+        } else if (lower === "lines") {
+            current = String(current.split("\n").filter(Boolean).length);
+        } else if (lower === "sqlin") {
+            const items = current.split(/[\n,]+/).map((s) => s.trim()).filter(Boolean).map((s) => `'${s.replace(/'/g, "''")}'`);
+            current = `(${items.join(", ")})`;
+        } else if (lower === "mdtable") {
+            const rows = current.split("\n").filter(Boolean).map((r) => r.split(/\t|,\s*/));
+            if (rows.length > 0) {
+                const cols = Math.max(...rows.map((r) => r.length));
+                const pad = (r) => "| " + Array.from({ length: cols }, (_, i) => r[i] ?? "").join(" | ") + " |";
+                const sep = "| " + Array.from({ length: cols }, () => "---").join(" | ") + " |";
+                current = [pad(rows[0]), sep, ...rows.slice(1).map(pad)].join("\n");
+            }
+        } else if (lower === "jsonfmt" || lower === "jsonmin") {
+            try {
+                current = JSON.stringify(JSON.parse(current), null, lower === "jsonfmt" ? 2 : 0);
+            } catch {
+                return { error: `Input isn't valid JSON for ${rawStage}.` };
+            }
+        } else {
+            return { error: `Demo doesn't support “${rawStage}”. Try redact, extract /id=(\\d+)/, unique, sort, count, slug, or sqlIn.` };
+        }
+    }
+    return { output: current };
+}
+
+function heroDemo(root) {
+    const tablist = root.querySelector('[role="tablist"]');
+    const tabs = Array.from(root.querySelectorAll("[data-tab]"));
+    const panel = root.querySelector("[data-demo-panel]");
+    const state = root.querySelector("[data-demo-state]");
+    const typed = root.querySelector(".typed");
+    const marked = root.querySelector(".marked");
+    const egressBanner = root.querySelector("[data-egress-banner]");
+    const egressRedact = root.querySelector("[data-egress-redact]");
+    const egressReset = root.querySelector("[data-egress-reset]");
+    const pipeBar = root.querySelector("[data-pipe-bar]");
+    const pipeInput = root.querySelector("[data-pipe-input]");
+    const pipeRun = root.querySelector("[data-pipe-run]");
+    const label = root.querySelector("[data-try-label]");
     const field = root.querySelector("textarea");
     const status = root.querySelector(".try-status");
+
+    let activeTab = "snippets";
+    let runID = 0;
+
+    const show = (a, m = "") => {
+        typed.textContent = a;
+        marked.textContent = m;
+    };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    async function animateExample(e, token) {
+        if (reduceMotion) {
+            show(e.before + e.text + e.after);
+            return;
+        }
+        show("");
+        await wait(240);
+        if (token !== runID) return;
+        for (let n = 0; n <= e.before.length; n++) {
+            if (token !== runID) return;
+            show(e.before.slice(0, n));
+            await wait(24);
+        }
+        for (let n = 1; n <= e.trigger.length; n++) {
+            if (token !== runID) return;
+            show(e.before, e.trigger.slice(0, n));
+            await wait(95);
+        }
+        await wait(550);
+        if (token !== runID) return;
+        show(e.before + e.text);
+        await wait(120);
+        for (let n = 1; n <= e.after.length; n++) {
+            if (token !== runID) return;
+            show(e.before + e.text + e.after.slice(0, n));
+            await wait(50);
+        }
+    }
+
+    async function loopSnippets(token) {
+        show(snippetExamples[0].before + snippetExamples[0].text + snippetExamples[0].after);
+        if (reduceMotion) return;
+        await wait(2000);
+        for (let i = 1; token === runID; i = (i + 1) % snippetExamples.length) {
+            await animateExample(snippetExamples[i], token);
+            if (token !== runID) return;
+            await wait(2400);
+        }
+    }
+
+    async function playContext(token) {
+        await animateExample(contextExample, token);
+    }
+
+    async function playEgress(token) {
+        egressBanner.hidden = true;
+        if (reduceMotion) {
+            show("Summarize this release note: ", egressExample.trigger);
+            egressBanner.hidden = false;
+            return;
+        }
+        const prefix = "Summarize this release note: ";
+        show("");
+        for (let n = 0; n <= prefix.length; n++) {
+            if (token !== runID) return;
+            show(prefix.slice(0, n));
+            await wait(22);
+        }
+        for (let n = 1; n <= egressExample.trigger.length; n++) {
+            if (token !== runID) return;
+            show(prefix, egressExample.trigger.slice(0, n));
+            await wait(85);
+        }
+        await wait(350);
+        if (token !== runID) return;
+        egressBanner.hidden = false;
+    }
+
+    function activateTab(name, focusTab = false) {
+        activeTab = name;
+        runID += 1;
+        const token = runID;
+        tabs.forEach((t) => {
+            const selected = t.dataset.tab === name;
+            t.setAttribute("aria-selected", String(selected));
+            t.tabIndex = selected ? 0 : -1;
+            if (selected) {
+                panel.setAttribute("aria-labelledby", t.id);
+                if (focusTab) t.focus();
+            }
+        });
+        egressBanner.hidden = true;
+        pipeBar.hidden = true;
+        state.classList.remove("warn");
+
+        if (name === "snippets") {
+            state.textContent = "Expanding";
+            label.innerHTML = 'Your turn. Type <kbd>;addr</kbd>, <kbd>;mtg</kbd> or <kbd>;sig</kbd> here.';
+            field.value = "";
+            field.placeholder = "Please send the contract to ;addr";
+            status.textContent = "This box imitates Keyseal. The real app types straight into your Mac apps.";
+            loopSnippets(token);
+        } else if (name === "context") {
+            state.textContent = "RAM Context Bus";
+            label.innerHTML = 'Type <kbd>;bug</kbd> to inject simulated terminal &amp; browser context.';
+            field.value = "";
+            field.placeholder = "Type ;bug here";
+            status.textContent = "Reads active git branch, last command, and browser URL from RAM only.";
+            playContext(token);
+        } else if (name === "egress") {
+            state.textContent = "chatgpt.com · Guarded";
+            state.classList.add("warn");
+            label.innerHTML = 'Simulated AI chat. Type <kbd>;handoff</kbd> or <kbd>;acct</kbd> to test Egress Guard.';
+            field.value = "";
+            field.placeholder = "Ask ChatGPT about ;handoff";
+            status.textContent = "Snippets marked sensitive or neverAI are stopped before hitting AI surfaces.";
+            playEgress(token);
+        } else if (name === "pipe") {
+            state.textContent = "Caret Shell";
+            pipeBar.hidden = false;
+            show(pipeSample);
+            label.innerHTML = 'Edit the pipeline above (try <code>redact | unique | sort</code> or <code>redact | count</code>) and click Run pipe.';
+            field.value = pipeSample;
+            field.placeholder = "";
+            status.textContent = "Pure, deterministic transforms at your cursor, with zero shell execution risk.";
+        }
+    }
+
+    tabs.forEach((t) => {
+        t.addEventListener("click", () => activateTab(t.dataset.tab));
+    });
+
+    tablist.addEventListener("keydown", (e) => {
+        const idx = tabs.findIndex((t) => t.dataset.tab === activeTab);
+        if (idx < 0) return;
+        let next = -1;
+        if (e.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") next = 0;
+        else if (e.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+            e.preventDefault();
+            activateTab(tabs[next].dataset.tab, true);
+        }
+    });
+
+    egressRedact.addEventListener("click", () => {
+        if (activeTab !== "egress") return;
+        runID += 1;
+        show("Summarize this release note: " + egressExample.redacted);
+        egressBanner.hidden = true;
+        if (field.value.includes(egressExample.blockedMarker)) {
+            field.value = field.value.replaceAll(egressExample.blockedMarker, egressExample.redacted);
+        }
+        status.textContent = "Inserted redacted copy: secrets and emails were stripped before leaving Keyseal.";
+    });
+
+    egressReset.addEventListener("click", () => {
+        if (activeTab === "egress") activateTab("egress");
+    });
+
+    const executePipe = () => {
+        if (activeTab !== "pipe") return;
+        const result = runPipe(field.value || pipeSample, pipeInput.value);
+        if (result.error) {
+            status.textContent = result.error;
+            return;
+        }
+        show(result.output);
+        status.textContent = `Ran pipeline: ${pipeInput.value}`;
+    };
+    pipeRun.addEventListener("click", executePipe);
+    pipeInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            executePipe();
+        }
+    });
+
     field.addEventListener("input", () => {
         const caret = field.selectionStart;
         const head = field.value.slice(0, caret);
-        const hit = examples.find((e) => head.endsWith(e.trigger));
-        if (!hit) return;
-        const start = caret - hit.trigger.length;
-        field.value = head.slice(0, start) + hit.text + field.value.slice(caret);
-        field.selectionStart = field.selectionEnd = start + hit.text.length;
-        status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
+
+        if (activeTab === "snippets") {
+            const hit = snippetExamples.find((e) => head.endsWith(e.trigger));
+            if (!hit) return;
+            const start = caret - hit.trigger.length;
+            field.value = head.slice(0, start) + hit.text + field.value.slice(caret);
+            field.selectionStart = field.selectionEnd = start + hit.text.length;
+            status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
+        } else if (activeTab === "context") {
+            if (!head.endsWith(contextExample.trigger)) return;
+            const start = caret - contextExample.trigger.length;
+            field.value = head.slice(0, start) + contextExample.text + field.value.slice(caret);
+            field.selectionStart = field.selectionEnd = start + contextExample.text.length;
+            status.textContent = "Injected live git branch, last command, and cleaned browser URL from RAM.";
+        } else if (activeTab === "egress") {
+            const trigger = [";handoff", ";acct"].find((t) => head.endsWith(t));
+            if (!trigger) return;
+            runID += 1;
+            const start = caret - trigger.length;
+            const marker = egressExample.blockedMarker;
+            field.value = head.slice(0, start) + marker + field.value.slice(caret);
+            field.selectionStart = field.selectionEnd = start + marker.length;
+            egressBanner.hidden = false;
+            status.textContent = `Blocked ${trigger} on chatgpt.com. Use Insert redacted or cancel.`;
+        }
     });
+
+    activateTab("snippets");
 }
 
 // The resend and feedback forms: their fields and Cloudflare's check, posted to the license server.
@@ -230,8 +583,8 @@ function license(root) {
 }
 
 if (saleOn) sale();
-document.querySelectorAll(".typing").forEach(typingLine);
-document.querySelectorAll(".try").forEach(tryField);
+copyButtons();
+document.querySelectorAll("[data-demo]").forEach(heroDemo);
 document.querySelectorAll("form.feedback").forEach(sentWith);
 document.querySelectorAll("form[data-endpoint]").forEach(postForm);
 document.querySelectorAll(".buy").forEach(checkout);

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Keyseal Changelog</title>
+    <link>https://keyseal.app/changelog/</link>
+    <atom:link href="https://keyseal.app/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
+    <language>en-us</language>
+    <item>
+      <title>Keyseal 1.2.0</title>
+      <link>https://keyseal.app/changelog/#v1.2.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
+      <pubDate>Sat, 28 Nov 2026 12:29:38 -0500</pubDate>
+      <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
+<ul>
+  <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
+  <li>Editor: glanceable rule pills, a labeled insert bar for dates, tab stops, and the clipboard, bordered template chips, on-demand preview, and a compact Try it rail at the bottom.</li>
+  <li>Records: a contact-card header with click-to-rename keys, single-line rows with one-click copyable tokens and popover options, and a Form Fill Preview that fits above the fold.</li>
+  <li>Activity &amp; Menu Bar: scannable app-icon timelines, structured miss cards, an elevated 14-day insights panel, and a cleaner menu bar drawer with one-click new snippet creation.</li>
+  <li>Settings &amp; Setup: consolidated from eight panes into five (General, Expanding, Privacy, Sync, License) with status pills and on-demand ⓘ explanations, plus a four-step first-run flow.</li>
+  <li>Caret panels: crisper borders and dividers, higher contrast on dark surfaces, and a Touch ID pill marking sealed values in Form Fill offers.</li>
+  <li>⌃⌥F wakes web accessibility on demand in browsers, scopes form fill to the active form, and reads web labels reliably.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.1.0</title>
+      <link>https://keyseal.app/changelog/#v1.1.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
+      <pubDate>Sat, 28 Nov 2026 10:06:02 -0500</pubDate>
+      <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
+<ul>
+  <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
+  <li>When a trigger doesn't expand, a short note beside it says why, and the menu bar's Recent list has the same fix buttons as Activity.</li>
+  <li>When a search by name matches more than one snippet, they're listed beside the caret: choose one with ↑ and ↓, then Return (Pro).</li>
+  <li>Return in the menu bar's Find types the snippet into the app you were in. ⌘Return opens it.</li>
+  <li>Services › New Keyseal Snippet makes a snippet from text you've selected in any app, and ⌘K makes one from the clipboard.</li>
+  <li>The keys Keyseal answers in other apps are listed in one place, as your Mac has them set up: from the menu bar, ⌘K, Settings › Expanding and Help.</li>
+  <li>The editor's notes fix what they point at in one click, and Try It runs tab stops, choice lists and searches by name the way other apps do.</li>
+  <li>With several snippets selected, add an app or a site to all of them, or change the start of their triggers, as one step you can undo.</li>
+  <li>Search in ⌘K and the menu bar matches words in any order and puts exact triggers first, and ⌘K moves a selection to any folder.</li>
+  <li>Your first expansions show the keys that act on them, and a snippet you take back twice in a row gets the offer of a trigger that won't fire by accident.</li>
+  <li>With an input method such as Telex turned on, Keyseal says what changes, and offers its own keyboard for typing Vietnamese.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.0.1</title>
+      <link>https://keyseal.app/changelog/#v1.0.1</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
+      <pubDate>Fri, 27 Nov 2026 22:38:57 -0500</pubDate>
+      <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
+<ul>
+  <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>
+  <li>A sensitive snippet goes in after Touch ID only where you typed its trigger, and a click on the Touch ID sheet no longer cancels it.</li>
+  <li>Expansions work in virtual machines, and ⌃⌥R and ⌃⌥⌫ work straight after a trigger ended with Return or Tab through the Keyseal keyboard.</li>
+  <li>A vault that didn't open because the Keychain didn't answer has Try Again, and restoring a snapshot tries it first.</li>
+  <li>Sync no longer holds up quitting while it waits on a cloud folder, and a join that fails leaves sync running where it was.</li>
+  <li>Importing reads files without freezing the window, shows a snippet's forms before you import it, and turns off what would press Return or read the screen until you've checked it. Files that hung the app no longer do.</li>
+  <li>What you typed before a password field is forgotten when the field opens, nothing is learned in terminals, and the history keeps only web addresses.</li>
+  <li>The Keyseal keyboard is replaced when the installed copy isn't signed as Keyseal's.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.0.0</title>
+      <link>https://keyseal.app/changelog/#v1.0.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.0</guid>
+      <pubDate>Fri, 27 Nov 2026 16:47:07 -0500</pubDate>
+      <description><![CDATA[<p>The first release of Keyseal. It needs macOS 26 or later on a Mac with Apple silicon. Every Mac gets 14 days of Pro to try, and Keyseal stays free for the 10 snippets you choose after that.</p>
+<ul>
+  <li>Type a trigger and Keyseal types a plain snippet as keys, so it works in terminals and remote desktops too. Press Backspace right after to take it back.</li>
+  <li>Your snippets are encrypted on your Mac, with 14 days of snapshots. Sensitive snippets ask for Touch ID, and nothing expands while a password field is open.</li>
+  <li>Snippets can hold dates (tomorrow's or next month's too), the clipboard, the cursor position and tab stops.</li>
+  <li>Bring your snippets from TextExpander, Typinator, Espanso, Raycast, Alfred, aText or Apple's text replacements, or from any CSV.</li>
+  <li>Pro adds sync between your Macs through a folder you choose, formatted snippets with links and pictures, choice lists, forms, and expanding only in some apps or sites.</li>
+</ul>]]></description>
+    </item>
+  </channel>
+</rss>

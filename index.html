@@ -3,10 +3,57 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keyseal: a text expander for the Mac that keeps your text on it</title>
-<meta name="description" content="Type a short trigger and Keyseal types the text it stands for. Your snippets are encrypted on your Mac and never sent anywhere. Free for 10 snippets; Pro is one payment.">
+<title>Keyseal: your Mac&#x27;s private typing engine</title>
+<meta name="description" content="Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.">
+<link rel="canonical" href="https://keyseal.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Keyseal: your Mac&#x27;s private typing engine">
+<meta property="og:description" content="Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.">
+<meta property="og:url" content="https://keyseal.app/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Keyseal: your Mac&#x27;s private typing engine">
+<meta name="twitter:description" content="Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Keyseal",
+  "description": "Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.",
+  "url": "https://keyseal.app/",
+  "softwareVersion": "1.2.0",
+  "operatingSystem": "macOS 26.0 or later (Apple silicon)",
+  "applicationCategory": "UtilitiesApplication",
+  "image": "https://keyseal.app/assets/og-card.png",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Ardenfold"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    {
+      "@type": "Offer",
+      "name": "Pro",
+      "price": "39",
+      "priceCurrency": "USD"
+    }
+  ],
+  "downloadUrl": "https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg"
+}
+</script>
 <script src="./assets/site.js" defer></script>
 </head>
 <body class="page-index" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -26,19 +73,47 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Text expander for the Mac</p>
-      <h1>Type a few letters. Keyseal types the rest.</h1>
-      <p class="lede">Give your address, your replies and your signature a short trigger, and Keyseal types them wherever you are writing. Your snippets are encrypted on your Mac, and your text never leaves it.</p>
+      <p class="eyebrow">Local-first typing engine for the Mac</p>
+      <h1>Type less. Automate forms. Guard secrets.</h1>
+      <p class="lede">Expand snippets, pull live context from your terminal and browser, fill whole forms, transform selected text at your cursor, and stop sensitive text from reaching AI chats. Everything stays encrypted on your Mac, with zero cloud.</p>
       <p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a> <a class="more" href="pricing/">See pricing</a></p>
-      <p class="fine">Free for the 10 snippets you use most, with 14 days of Pro on every Mac. Runs on macOS 26 or later, on Macs with Apple silicon.</p>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">Free for the 10 snippets you use most, with 14 days of Pro on every Mac. Native Swift (~6 MB) for macOS 26 or later on Apple silicon.</p>
     </div>
-    <div class="demo">
-      <div class="demo-head"><span>New message</span><span class="demo-state">Expanding</span></div>
-      <p class="typing" role="img" aria-label="An example: typing ;addr in a sentence turns it into an address."><span class="typed"></span><span class="marked"></span><span class="caret" aria-hidden="true"></span></p>
-      <div class="try">
-        <label for="try-field">Your turn. Type <kbd>;addr</kbd>, <kbd>;late</kbd> or <kbd>;sig</kbd> here.</label>
-        <textarea id="try-field" rows="3" spellcheck="false" autocomplete="off" placeholder="Please send the contract to ;addr"></textarea>
-        <p class="try-status" role="status">This box only imitates Keyseal. The app does it in your own apps.</p>
+    <div class="demo" data-demo>
+      <div class="demo-head">
+        <div class="demo-tabs" role="tablist" aria-label="Try Keyseal features">
+          <button type="button" role="tab" id="tab-snippets" aria-controls="demo-panel" aria-selected="true" tabindex="0" data-tab="snippets">Snippets</button>
+          <button type="button" role="tab" id="tab-context" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-tab="context">Context</button>
+          <button type="button" role="tab" id="tab-egress" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-tab="egress">AI Guard</button>
+          <button type="button" role="tab" id="tab-pipe" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-tab="pipe">Caret Shell</button>
+        </div>
+        <span class="demo-state" data-demo-state>Expanding</span>
+      </div>
+      <div id="demo-panel" role="tabpanel" aria-labelledby="tab-snippets" data-demo-panel>
+        <div class="demo-stage" data-demo-stage>
+          <p class="typing" aria-live="polite"><span class="typed"></span><span class="marked"></span><span class="caret" aria-hidden="true"></span></p>
+          <div class="egress-banner" data-egress-banner hidden>
+            <div class="egress-row">
+              <strong>Blocked on chatgpt.com</strong>
+              <span>Protected by <code>neverAI</code> egress rule</span>
+            </div>
+            <div class="egress-actions">
+              <button type="button" class="mini-btn" data-egress-redact>Insert redacted</button>
+              <button type="button" class="mini-btn plain" data-egress-reset>Reset</button>
+            </div>
+          </div>
+          <div class="pipe-bar" data-pipe-bar hidden>
+            <code>⌃⌥P</code>
+            <input type="text" data-pipe-input value="redact | unique | sort" aria-label="Caret Shell pipeline">
+            <button type="button" class="mini-btn" data-pipe-run>Run pipe</button>
+          </div>
+        </div>
+        <div class="try">
+          <label for="try-field" data-try-label>Your turn. Type <kbd>;addr</kbd>, <kbd>;mtg</kbd> or <kbd>;sig</kbd> here.</label>
+          <textarea id="try-field" rows="3" spellcheck="false" autocomplete="off" placeholder="Please send the contract to ;addr"></textarea>
+          <p class="try-status" role="status">This box imitates Keyseal. The real app types straight into your Mac apps.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -48,14 +123,54 @@
   <div class="wrap">
     <ul class="facts">
       <li><strong><span data-pro-price>$39</span>, once</strong><span>No subscription. A year of new features is included.</span></li>
-      <li><strong>No account</strong><span>Download it and start. There's nothing to sign up for.</span></li>
-      <li><strong>Encrypted on your Mac</strong><span>The key is kept in your Mac's Keychain.</span></li>
+      <li><strong>No account, zero cloud</strong><span>Encrypted with AES-256; the key stays in your Keychain.</span></li>
+      <li><strong>AI Egress Guard</strong><span>Blocks sensitive text before it lands in ChatGPT or Claude.</span></li>
       <li><strong>One request a day</strong><span>The update check, and you can turn it off.</span></li>
     </ul>
     <figure class="hero-shot">
-      <picture><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s Snippets window: the library in the sidebar, snippets with their triggers and how often each is used, and a meeting follow-up open in the editor with a choice of greeting and a tab stop for the name." loading="lazy" decoding="async"></picture>
+      <picture><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s Snippets window: the library in the sidebar with Snippets, Playbooks and Activity, snippets with their triggers and usage counts, and a meeting follow-up open in the editor with visual choice and tab-stop pills." loading="lazy" decoding="async"></picture>
       <figcaption>A meeting follow-up behind <span class="trigger">;mtg</span>: pick the greeting, Tab to the name, and finish where the cursor lands.</figcaption>
     </figure>
+  </div>
+</section>
+
+<section class="band wash">
+  <div class="wrap">
+    <p class="eyebrow">Beyond text expansion</p>
+    <h2>Six primitives built for how you actually work</h2>
+    <p class="sub">Everything stays local, deterministic, and encrypted. No cloud accounts, no arbitrary shell scripts, no clipboard clobbering.</p>
+    <div class="primitives">
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>neverAI</kbd> · <span class="pro">Pro</span></p>
+        <h3>Egress Guard &amp; Semantic Formatting</h3>
+        <p>Write once in Markdown and emit natively per app. Attach <code>neverAI</code>, <code>neverWeb</code>, or internal-only rules so secrets and client notes are intercepted, with one-click redaction, before they reach ChatGPT, Claude, Gemini, or Perplexity.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><code>&#123;&#123;term.branch}}</code> · <span class="pro">Pro</span></p>
+        <h3>Ambient Context Bus (RAM-only)</h3>
+        <p>Pull your active git branch, commit SHA, last command and exit code, IDE file, or cleaned browser URL straight into bug reports and PRs. Context stays strictly in RAM and is never written to disk.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>⌃⌥P</kbd> · <span class="pro">Pro</span></p>
+        <h3>Caret Shell Pipelines</h3>
+        <p>Select text in any app and transform it in place with deterministic pipes: <code>redact</code>, <code>extract</code>, <code>unique</code>, <code>sort</code>, <code>sqlIn</code>, <code>mdTable</code>, <code>jsonFmt</code>, <code>cleanURL</code>, <code>calc</code>, and time zones. No arbitrary scripts required.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>⌃⏎</kbd> · <span class="pro">Pro</span></p>
+        <h3>Multi-Field Playbooks</h3>
+        <p>One trigger orchestrates a whole form: verify the host, capture a ticket ID, fill multiple fields from ambient context, pick dropdown choices, and pause for your human summary before finishing.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><kbd>⌃⌥E</kbd> · <span class="pro">Pro</span></p>
+        <h3>Drift Detection &amp; Live Re-entry</h3>
+        <p>Change your booking link, phone number, or pricing and Keyseal flags every Linear issue, Stripe page, or email where the old version went, using keyed hashes without storing text. Press <kbd>⌃⌥E</kbd> to re-enter your last template's tab stops.</p>
+      </article>
+      <article class="primitive">
+        <p class="primitive-tag"><code>.keyseal/</code> · <span class="pro">Pro</span></p>
+        <h3>Git-Native Project Overlays</h3>
+        <p>Add a <code>.keyseal/</code> folder (<code>manifest.yaml</code> and <code>.ks</code> files) to any repository to share project triggers with teammates over Git. Every bundle requires explicit least-privilege approval before mounting, with no team cloud.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -65,17 +180,17 @@
     <ul class="promises">
       <li>
         <h3>It types, so it works where pasting doesn't</h3>
-        <p>Keyseal types its text as keys, in order, even when you type fast, so it works in terminals, remote desktops and web apps as well as ordinary text fields. Formatted snippets are pasted, and your clipboard is put back right after.</p>
+        <p>Keyseal types plain snippets as real keystrokes, in order, even when you type fast. That means it works in terminals, SSH sessions, remote desktops, and web apps without touching your clipboard. Formatted snippets paste cleanly and restore your clipboard immediately.</p>
         <a class="more" href="apps/">See the apps it's tested in</a>
       </li>
       <li>
         <h3>Your text stays on your Macs</h3>
-        <p>Your snippets are encrypted, and snippets you mark sensitive ask for Touch ID first. To keep your Macs the same, Pro syncs through a folder you already sync, as one encrypted file per Mac.</p>
+        <p>Your vault is encrypted with AES-256-GCM in your Mac's Keychain, and sensitive snippets require Touch ID. To keep your Macs in sync, Pro writes one encrypted file per Mac into a folder you already sync.</p>
         <a class="more" href="stores/">See every file Keyseal keeps</a>
       </li>
       <li>
         <h3>You buy it once and keep it</h3>
-        <p>Pro is <span data-pro-price>$39</span> with a year of new features. After that year Keyseal keeps working, with every fix for new versions of macOS. Export your snippets whenever you like.</p>
+        <p>Pro is <span data-pro-price>$39</span> with a year of new features. After that year Keyseal keeps working with everything you had, plus fixes for new versions of macOS. Export your snippets whenever you like.</p>
         <a class="more" href="pricing/">See what's free and what's Pro</a>
       </li>
     </ul>
@@ -111,24 +226,24 @@
 
 <section class="band">
   <div class="wrap">
-    <h2>More than pasting text</h2>
-    <p class="sub">The whole engine is free. Pro adds the parts marked Pro.</p>
+    <h2>Crafted for daily speed</h2>
+    <p class="sub">The whole typing engine and vault safety are free. Pro adds scale, context, pipelines, and form automation.</p>
     <div class="features">
       <article class="feature">
         <div class="pic"><picture><source srcset="./assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/landed-light.png" width="342" height="106" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture></div>
-        <div class="text"><h3>Take it back with Backspace</h3><p>Fired by mistake? Press Backspace right after an expansion to take it back.</p></div>
+        <div class="text"><h3>Take it back with Backspace</h3><p>Fired by mistake? Press Backspace right after an expansion to take it back, or <kbd>⌃⌥E</kbd> to re-enter its tab stops.</p></div>
       </article>
       <article class="feature">
-        <div class="pic"><picture><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="408" height="470" alt="Keyseal&#x27;s menu in the menu bar: Expanding, a search box, and the last three expansions." loading="lazy" decoding="async"></picture></div>
-        <div class="text"><h3>See what just went in</h3><p>The menu bar shows whether Keyseal is on, and the last expansions with the app each one went to.</p></div>
+        <div class="pic"><picture><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="410" height="433" alt="Keyseal&#x27;s menu in the menu bar: Expanding, a search box, and the last three expansions." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>See what just went in</h3><p>The menu bar shows whether Keyseal is live, lets you find and type any snippet, and lists recent expansions by app.</p></div>
       </article>
       <article class="feature">
-        <div class="pic"><picture><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="352" height="238" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill." loading="lazy" decoding="async"></picture></div>
-        <div class="text"><h3>Fill a form from your details <span class="pro">Pro</span></h3><p><kbd>⌃⌥F</kbd> fills your name, addresses and phone numbers, chosen by each field's label.</p></div>
+        <div class="pic"><picture><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="352" height="238" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill, with Touch ID guarding sensitive fields." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>Fill a form from your records <span class="pro">Pro</span></h3><p><kbd>⌃⌥F</kbd> fills your name, addresses and phone numbers by field label, skipping passwords and guarding sealed fields with Touch ID.</p></div>
       </article>
       <article class="feature wide">
-        <div class="pic"><picture><source srcset="./assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: the last expansions and where each went, one that missed with the reason and the fix, and this week&#x27;s count by app." loading="lazy" decoding="async"></picture></div>
-        <div class="text"><h3>When something doesn't expand, Keyseal says why</h3><p>Activity lists the last expansions and where each went. A miss comes with its reason and the fix, so you aren't left guessing.</p></div>
+        <div class="pic"><picture><source srcset="./assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: the last expansions and where each went, one that missed with the reason and the fix, stale drift count, and this week&#x27;s count by app." loading="lazy" decoding="async"></picture></div>
+        <div class="text"><h3>When something misses or goes stale, Keyseal tells you</h3><p>Activity lists where expansions landed, explains every miss with a one-click fix, and tracks outdated emissions so you know where an old link or number still lives.</p></div>
       </article>
     </div>
   </div>
@@ -141,10 +256,10 @@
       <h2>Your text never leaves your Mac</h2>
       <p class="sub">The only connection Keyseal makes is the update check, and you can turn it off. This is the whole request.</p>
       <ul class="checks">
-        <li>Your snippets are encrypted with AES-256, and the key is kept in your Mac's Keychain.</li>
-        <li>Snippets you mark sensitive ask for Touch ID first.</li>
-        <li>Keyseal pauses while a password field is open.</li>
-        <li>A copy of your vault is kept for each of the last 14 days you changed it.</li>
+        <li>Your snippets and records are encrypted with AES-256, and the key stays in your Mac's Keychain.</li>
+        <li>Snippets you mark sensitive ask for Touch ID first, and Egress Guard warns before they hit AI surfaces.</li>
+        <li>Ambient context (git branch, active URL, terminal command) lives strictly in RAM and is never persisted.</li>
+        <li>Keyseal pauses automatically while a password field is open, and keeps 14 days of encrypted vault snapshots.</li>
       </ul>
       <a class="more" href="stores/">What Keyseal stores, file by file</a>
     </div>
@@ -167,9 +282,9 @@ User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
         <p class="price">$0</p>
         <ul class="checks">
           <li>Keep as many snippets as you like, and choose 10 that expand</li>
-          <li>The whole engine: tab stops, dates, the clipboard, Backspace to undo</li>
-          <li>The encrypted vault, daily snapshots and Touch ID</li>
-          <li>Import and export</li>
+          <li>The whole typing engine: tab stops, dates, clipboard, Backspace undo</li>
+          <li>AES-256 encrypted vault, 14-day snapshots, and Touch ID</li>
+          <li>Import from 7 apps and export anytime</li>
           <li>Every update</li>
         </ul>
         <a class="button plain" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
@@ -178,11 +293,11 @@ User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
         <h3>Pro</h3>
         <p class="price"><span data-pro-price>$39</span><small>once</small></p>
         <ul class="checks">
-          <li>All of your snippets expand</li>
-          <li>Sync between your Macs through a folder you choose</li>
-          <li>Formatted snippets with links and pictures</li>
-          <li>Choice lists, forms, and text from 1Password</li>
-          <li>Snippets that expand only in some apps or sites</li>
+          <li>All of your snippets expand, synced via a folder you choose</li>
+          <li>AI Egress Guard (<code>neverAI</code>, <code>neverWeb</code>) &amp; semantic formatting</li>
+          <li>Ambient Context Bus (<code>&#123;&#123;term.branch}}</code>, browser URL) &amp; Caret Shell (<kbd>⌃⌥P</kbd>)</li>
+          <li>Multi-field Playbooks, <kbd>⌃⌥F</kbd> form fill, and Drift Detection</li>
+          <li>Git-native Project Overlays, choice lists, rich text, and 1Password</li>
           <li>A year of new features, on all of your Macs</li>
         </ul>
         <a class="button" href="buy/">Buy Keyseal Pro</a>
@@ -193,10 +308,11 @@ User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
     <h2 class="next">Questions</h2>
     <div class="faq">
       <details><summary>What happens when my year of new features ends?</summary><p>Nothing stops. Keyseal keeps working with everything you had, and still gets the fixes that keep it working on new versions of macOS. Another year of new features is $19, only if you want it.</p></details>
+      <details><summary>How does AI Egress Guard protect sensitive text?</summary><p>Sensitive snippets, and any snippet tagged with a <code>neverAI</code>, <code>neverWeb</code>, or internal-only rule, are checked against the active app and browser host before expansion. If you trigger one inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, Keyseal intercepts it and lets you insert a redacted version or cancel.</p></details>
+      <details><summary>Does the Ambient Context Bus record my screen or terminal?</summary><p>No. Context frames (such as your current git branch, last terminal command, or active browser URL) are kept strictly in RAM in memory-only structures that are never serialized to disk or sent over the network.</p></details>
       <details><summary>Does it work in password fields?</summary><p>No. Password fields turn on macOS's Secure Input, which hides keys from every app like Keyseal, so nothing expands there. <a href="secure-input/">More about Secure Input</a>.</p></details>
       <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one encrypted file there, and Keyseal itself never connects to the network.</p></details>
-      <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs on the Mac.</p></details>
-      <details><summary>What does Keyseal need?</summary><p>macOS 26 or later, on a Mac with Apple silicon (M1 or later).</p></details>
+      <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs natively on the Mac (macOS 26 or later, Apple silicon).</p></details>
       <details><summary>Can I get my snippets out again?</summary><p>Yes. Export your snippets whenever you like, on Free or Pro. <a href="formats/">File formats</a> shows how each file is laid out.</p></details>
     </div>
   </div>
@@ -208,9 +324,10 @@ User-Agent: Keyseal/1.2.0 Sparkle/2.10.1</pre>
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

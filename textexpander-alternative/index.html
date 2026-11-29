@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A TextExpander alternative you buy once · Keyseal</title>
 <meta name="description" content="How Keyseal compares with TextExpander, where TextExpander is still the better choice, and how to bring your snippets over.">
+<link rel="canonical" href="https://keyseal.app/textexpander-alternative/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="A TextExpander alternative you buy once · Keyseal">
+<meta property="og:description" content="How Keyseal compares with TextExpander, where TextExpander is still the better choice, and how to bring your snippets over.">
+<meta property="og:url" content="https://keyseal.app/textexpander-alternative/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A TextExpander alternative you buy once · Keyseal">
+<meta name="twitter:description" content="How Keyseal compares with TextExpander, where TextExpander is still the better choice, and how to bring your snippets over.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-textexpander-alternative" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -47,8 +63,8 @@
 <h2>Where TextExpander is better</h2>
 <ul>
   <li>It runs on Windows, iPhone, iPad and Android, and syncs between them. Keyseal is for the Mac only.</li>
-  <li>Teams can share snippets. Keyseal keeps each person's snippets on their own Mac.</li>
-  <li>Snippets can run AppleScript and shell scripts. Keyseal doesn't run scripts.</li>
+  <li>Teams can manage shared snippets through a hosted admin console. Keyseal shares team triggers through Git-native Project Overlays instead of a cloud service.</li>
+  <li>Snippets can run arbitrary AppleScript and shell scripts. Keyseal offers deterministic Caret Shell text pipelines instead of arbitrary script execution.</li>
   <li>It runs on macOS 12 and later. Keyseal needs a Mac with Apple silicon and macOS 26 or later.</li>
 </ul>
 </section>
@@ -56,9 +72,9 @@
 <h2>Where Keyseal is different</h2>
 <ul>
   <li><strong>You buy it once.</strong> No subscription and no account. When the year of new features ends, Keyseal keeps working, with every fix for new macOS versions.</li>
-  <li><strong>Your text stays on your Mac.</strong> The only thing Keyseal sends is the update check, and you can turn it off. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
-  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as keys, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets, snippets that include the clipboard, and text sent while an input method is on are pasted, and your clipboard is put back right after.</li>
-  <li><strong>It fills forms from your own details</strong> with ⌃⌥F, in Pro: your name, addresses and phone numbers, chosen by the field's label.</li>
+  <li><strong>Your text stays on your Mac and out of AI chats.</strong> Your vault is encrypted with AES-256, sensitive snippets ask for Touch ID, and Egress Guard (<code>neverAI</code>, <code>neverWeb</code>) intercepts protected snippets before they land in ChatGPT or Claude. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
+  <li><strong>Context, pipelines, and full-form playbooks.</strong> Pull live git branch, terminal command, or active browser URL from RAM; pipe selected text with <kbd>⌃⌥P</kbd> Caret Shell; fill forms with <kbd>⌃⌥F</kbd> or multi-field Playbooks; and catch outdated links with Drift Detection.</li>
+  <li><strong>It types, rather than pasting.</strong> Plain snippets are sent as real keystrokes, in order, so they work in terminals and remote desktops and don't touch your clipboard. Formatted snippets paste cleanly and restore your clipboard right after.</li>
 </ul>
 </section>
 </div>
@@ -79,9 +95,10 @@
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
-    <div>
+    <div class="close-actions">
       <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg">Download Keyseal 1.2.0</a>
-      <p class="fine">macOS 26 or later, Apple silicon</p>
+      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>

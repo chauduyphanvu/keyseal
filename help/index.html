@@ -5,8 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Help · Keyseal</title>
 <meta name="description" content="Setting up Keyseal, moving your snippets from another text expander, and what happens to your data.">
+<link rel="canonical" href="https://keyseal.app/help/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Help · Keyseal">
+<meta property="og:description" content="Setting up Keyseal, moving your snippets from another text expander, and what happens to your data.">
+<meta property="og:url" content="https://keyseal.app/help/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Help · Keyseal">
+<meta name="twitter:description" content="Setting up Keyseal, moving your snippets from another text expander, and what happens to your data.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-help" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
@@ -34,6 +50,7 @@
   <li><a href="#formatted-snippets">Formatted snippets</a></li>
   <li><a href="#folders">Folders</a></li>
   <li><a href="#dates-and-choices">Dates and choices</a></li>
+  <li><a href="#context-pipelines-playbooks">Context, pipelines &amp; playbooks</a></li>
   <li><a href="#sync-between-macs">Sync between Macs</a></li>
   <li><a href="#your-data">Your data</a></li>
   <li><a href="#your-license">Your license</a></li>
@@ -57,6 +74,9 @@
     <tr><th scope="row"><kbd>⌃⌥R</kbd></th><td>Swaps the nearest expansion for its next form, the next match or another record value. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥⌫</kbd></th><td>Later, takes the nearest expansion back out and puts its trigger back. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥F</kbd></th><td>Fills the field from your records. Twice in a row, the whole form. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥P</kbd></th><td>Pipes the selected text through Caret Shell transforms (<code>redact</code>, <code>sort</code>, <code>unique</code>, <code>slug</code>, <code>calc</code>…). <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥E</kbd></th><td>Re-enters the last expanded template's tab stops to revise choices or placeholders. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⏎</kbd></th><td>Resumes a paused multi-field playbook after typing into a yielded field. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌥⇥</kbd></th><td>Puts in the rest of a snippet when it shows at the caret. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⇥</kbd> <kbd>⎋</kbd></th><td>In a snippet's tab stops, ⇥ goes to the next and ⎋ ends them.</td></tr>
     <tr><th scope="row"><kbd>↑↓</kbd></th><td>On a choice list, puts in the next or the previous choice. <span class="pro">Pro</span></td></tr>
@@ -92,6 +112,17 @@
 <h2 id="dates-and-choices">Dates and choices</h2>
 <p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. The Date menu above a snippet's text has the usual ones.</p>
 <p>A tab stop can offer choices: <code>&#123;&#123;1:Hi|Hello|Dear}}</code> puts in Hi, selected. Press ↓ or ↑ for the next or previous choice, Tab or Return to keep it and move on, or type over it. A choice can be empty, as in <code>Vu&#123;&#123;1:|, Jr.}}</code>. Choice List in the Tab Stop menu adds one. Choice lists are part of Pro.</p>
+
+<h2 id="context-pipelines-playbooks">Context, pipelines &amp; playbooks</h2>
+<p>Pro adds six local-first workflow primitives that run without cloud services or arbitrary shell execution:</p>
+<ul>
+  <li><strong>Caret Shell (<kbd>⌃⌥P</kbd>):</strong> Select text in any app and transform it in place with deterministic stages such as <code>redact | extract /id=(\d+)/ | unique | sort -n</code>, <code>sqlIn</code>, <code>mdTable</code>, <code>jsonFmt</code>, <code>cleanURL</code>, <code>calc</code>, or time zones.</li>
+  <li><strong>Ambient Context Bus:</strong> Reference RAM-only desktop context in templates, such as <code>&#123;&#123;term.branch}}</code>, <code>&#123;&#123;term.sha}}</code>, <code>&#123;&#123;term.cmd}}</code>, <code>&#123;&#123;term.exit}}</code>, and <code>&#123;&#123;last.browser.url | cleanurl}}</code>. Context frames are never written to disk.</li>
+  <li><strong>Egress Guard &amp; Semantic Formatting:</strong> Turn on Semantic Formatting to write snippets in Markdown and emit natively per destination. Set an egress rule (<code>neverAI</code>, <code>neverWeb</code>, or internal-only hosts/apps) so sensitive text is intercepted with a one-click Redact option before landing in AI chats or browsers.</li>
+  <li><strong>Multi-Field Playbooks:</strong> Build form workflows under Playbooks in the sidebar that assert the active site, capture field values, fill multiple controls, choose dropdown options, and yield for human input (resume with <kbd>⌃⏎</kbd>).</li>
+  <li><strong>Drift Detection &amp; Live Re-entry (<kbd>⌃⌥E</kbd>):</strong> Activity › Outdated highlights places where an older version of a snippet or record attribute was emitted (tracked via keyed hashes, never text). Press <kbd>⌃⌥E</kbd> after an expansion to jump back into its tab stops.</li>
+  <li><strong>Git Project Overlays:</strong> Place a <code>.keyseal/</code> folder (with <code>manifest.yaml</code> and <code>.ks</code> snippet files) in a repository to mount project-specific triggers with explicit least-privilege capability approval.</li>
+</ul>
 
 <h2 id="sync-between-macs">Sync between Macs</h2>
 <p>With Pro, your Macs keep the same snippets, folders and records through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and reads the others'. Keyseal itself never connects to the network.</p>
