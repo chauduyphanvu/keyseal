@@ -21,23 +21,24 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-press" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-press" data-ground="cobalt" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <h1>Press kit</h1>
@@ -49,8 +50,9 @@
   <tbody>
     <tr><th scope="row">What it is</th><td>A local-first typing engine for the Mac: snippets, ambient context, caret pipelines, multi-field form playbooks, and AI egress sealing, encrypted locally with zero cloud.</td></tr>
     <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features; another year is $19. No subscription and no account.</td></tr>
+    <tr><th scope="row">Latest version</th><td>2.1.0 · <a href="../changelog/">What's new</a></td></tr>
     <tr><th scope="row">Needs</th><td>A Mac with Apple silicon and macOS 26 or later.</td></tr>
-    <tr><th scope="row">Imports from</th><td>TextExpander, Typinator, Espanso, Raycast, Alfred, aText, Apple's Text Replacements and CSV.</td></tr>
+    <tr><th scope="row">Imports from</th><td>TextExpander, Typinator, Espanso, Raycast, Alfred, aText, Keyboard Maestro, Apple's Text Replacements and CSV.</td></tr>
     <tr><th scope="row">Made by</th><td>Ardenfold</td></tr>
     <tr><th scope="row">Contact</th><td><a href="mailto:support@keyseal.app">support@keyseal.app</a></td></tr>
   </tbody>
@@ -60,7 +62,7 @@
 <p>Keyseal is a local-first typing engine for the Mac that expands snippets as real keystrokes, pulls RAM-only context from your terminal and browser, automates multi-field forms, guards sensitive text from AI chats, and is bought once.</p>
 
 <h2>In a paragraph</h2>
-<p>Keyseal is a local-first typing engine for macOS. Give replies, templates, and multi-field playbooks short triggers, and Keyseal types them wherever you write: mail, chat, browsers, terminals, or remote desktops. Snippets are encrypted on your Mac with a key in Keychain, sensitive ones require Touch ID, and Egress Guard stops protected text from leaking into AI chats such as ChatGPT or Claude. Pro adds Caret Shell text pipelines (<kbd>⌃⌥P</kbd>), RAM-only ambient context (git branch, active URL, terminal command), <kbd>⌃⌥F</kbd> form fill, drift detection for outdated emissions, and Git-native Project Overlays. Keyseal is free for 10 active snippets, and Pro is $39 once.</p>
+<p>Keyseal is a local-first typing engine for macOS. Give replies, templates, and multi-field playbooks short triggers, and Keyseal types them wherever you write: mail, chat, browsers, terminals, or remote desktops. Snippets are encrypted on your Mac with a key in Keychain, sensitive ones require Touch ID, and Egress Guard stops protected text from leaking into AI chats such as ChatGPT or Claude. Pro adds Caret Shell text pipelines (<kbd>⌃⌥P</kbd>), RAM-only ambient context (git branch, active URL, terminal command), <kbd>⌃⌥F</kbd> form fill, drift detection for outdated emissions, and Git-native Project Overlays. Version 2.1 adds tools for conversations: sequences that type the next follow-up for each person, replies that fill themselves in from the message being answered, and tripwires that hold a secret before it's pasted into a chat. Keyseal is free for 10 active snippets, and Pro is $39 once.</p>
 
 <h2>The icon</h2>
 <p><img class="icon" src="keyseal-icon.png" width="128" height="128" alt="Keyseal's icon: a seal pressed in red wax on paper."></p>
@@ -70,79 +72,99 @@
 <p>Each in light and dark, at twice its size, with the window's shadow on a clear background. The library in them is made up.</p>
 <div class="shots">
   <figure class="shot">
-    <picture><source srcset="../assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s Snippets window: the library in the sidebar, snippets with their triggers and how often each is used, and a meeting follow-up open in the editor with a choice of greeting and a tab stop for the name." loading="lazy" decoding="async"></picture>
-    <figcaption>The Snippets window · <a href="../assets/shots/snippets-light.png">light</a> · <a href="../assets/shots/snippets-dark.png">dark</a></figcaption>
+    <picture><source srcset="../assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s window on the Replies folder&#x27;s cobalt: the trigger ;mtg in huge letters, its text with a choice of greeting and a tab stop for the name beside it, and a strip of every snippet by folder underneath." loading="lazy" decoding="async"></picture>
+    <figcaption>One snippet at a time · <a href="../assets/shots/snippets-light.png">light</a> · <a href="../assets/shots/snippets-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: the last expansions and where each went, one that missed with the reason and the fix, and this week&#x27;s count by app." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/editor-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/editor-light.png" width="1286" height="806" alt="The same snippet in the editor: its text laid out as clips in lanes for what Keyseal types and what you do, over the text itself with its placeholders as pills." loading="lazy" decoding="async"></picture>
+    <figcaption>The editor · <a href="../assets/shots/editor-light.png">light</a> · <a href="../assets/shots/editor-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/list-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/list-light.png" width="1286" height="806" alt="The library as a list, each trigger in its folder&#x27;s color, beside a bug report open in the editor on the Code folder&#x27;s green." loading="lazy" decoding="async"></picture>
+    <figcaption>The list · <a href="../assets/shots/list-light.png">light</a> · <a href="../assets/shots/list-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/places-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/places-light.png" width="1286" height="806" alt="Places, drawn as a transit map: a line for each folder in its color and a stop for each app and site its snippets go to." loading="lazy" decoding="async"></picture>
+    <figcaption>Places · <a href="../assets/shots/places-light.png">light</a> · <a href="../assets/shots/places-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/keys-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/keys-light.png" width="1286" height="806" alt="Keys: the Mac&#x27;s keyboard, each key shaded by the expansions it had a part in, with the total underneath." loading="lazy" decoding="async"></picture>
+    <figcaption>Keys · <a href="../assets/shots/keys-light.png">light</a> · <a href="../assets/shots/keys-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/playbooks-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/playbooks-light.png" width="1286" height="806" alt="A playbook on violet: six steps that fill a form, drawn as lanes, with each step listed below." loading="lazy" decoding="async"></picture>
+    <figcaption>A playbook · <a href="../assets/shots/playbooks-light.png">light</a> · <a href="../assets/shots/playbooks-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/activity-light.png" width="1286" height="806" alt="Activity, led by the week&#x27;s number, 63: a bar a day in the folders&#x27; colors, where they went, one that missed with its fix, and places with text that&#x27;s since changed." loading="lazy" decoding="async"></picture>
     <figcaption>Activity · <a href="../assets/shots/activity-light.png">light</a> · <a href="../assets/shots/activity-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/records-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/records-light.png" width="1286" height="806" alt="A record named Me in Keyseal: a name, two email addresses, a phone and an address, beside what Control-Option-F would fill in a form." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/records-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/records-light.png" width="1286" height="806" alt="A record named Me: a name, two email addresses, a phone and an address, beside a form filled from them." loading="lazy" decoding="async"></picture>
     <figcaption>A record · <a href="../assets/shots/records-light.png">light</a> · <a href="../assets/shots/records-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/settings-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/settings-light.png" width="806" height="678" alt="Keyseal&#x27;s Privacy &amp; Vault settings: accessibility status, the encrypted vault, the recovery file, how long sensitive snippets stay unlocked, and what Keyseal keeps." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/seal-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/seal-light.png" width="1286" height="806" alt="A payment-details snippet open in the editor, on the Work folder&#x27;s sky blue: its chord, j and k, and its wax seal turned on." loading="lazy" decoding="async"></picture>
+    <figcaption>A chord and a wax seal · <a href="../assets/shots/seal-light.png">light</a> · <a href="../assets/shots/seal-dark.png">dark</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <picture><source srcset="../assets/shots/settings-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/settings-light.png" width="806" height="678" alt="Keyseal&#x27;s Privacy &amp; Vault settings: You&#x27;re protected, accessibility allowed, the encrypted vault, the recovery file, and how long sensitive snippets stay unlocked." loading="lazy" decoding="async"></picture>
     <figcaption>Privacy &amp; Vault · <a href="../assets/shots/settings-light.png">light</a> · <a href="../assets/shots/settings-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/menu-light.png" width="410" height="433" alt="Keyseal&#x27;s menu in the menu bar: Expanding, a search box, and the last three expansions." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/menu-light.png" width="410" height="458" alt="Keyseal&#x27;s menu in the menu bar, in the color of the last snippet&#x27;s folder: it&#x27;s on, the trigger ;sig in huge letters, a field to find a snippet, and the two before it." loading="lazy" decoding="async"></picture>
     <figcaption>The menu bar · <a href="../assets/shots/menu-light.png">light</a> · <a href="../assets/shots/menu-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/form-light.png" width="352" height="238" alt="The panel ⌃⌥F shows: a first name, an email and a phone ready to fill, with two fields left as they are." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/form-light.png" width="352" height="223" alt="The panel ⌃⌥F shows: a first name, an email and a phone ready to fill, with two fields left as they are." loading="lazy" decoding="async"></picture>
     <figcaption>Filling a form · <a href="../assets/shots/form-light.png">light</a> · <a href="../assets/shots/form-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/completion-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/completion-light.png" width="386" height="106" alt="A suggestion beside the caret that finishes a sentence from a snippet, taken with Option-Tab." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/completion-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/completion-light.png" width="360" height="106" alt="A suggestion beside the caret that finishes a sentence from a snippet, taken with Option-Tab." loading="lazy" decoding="async"></picture>
     <figcaption>A completion · <a href="../assets/shots/completion-light.png">light</a> · <a href="../assets/shots/completion-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/landed-light.png" width="342" height="106" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/landed-light.png" width="319" height="106" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture>
     <figcaption>After an expansion · <a href="../assets/shots/landed-light.png">light</a> · <a href="../assets/shots/landed-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/sendguard-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/sendguard-light.png" width="482" height="106" alt="A note at the caret: Acme&#x27;s details are going to globex.com. Press the send key again to send, or Escape." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/sendguard-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/sendguard-light.png" width="544" height="106" alt="A note at the caret: Acme&#x27;s details are going to globex.com. Press the send key again to send, or Escape." loading="lazy" decoding="async"></picture>
     <figcaption>The counterparty check · <a href="../assets/shots/sendguard-light.png">light</a> · <a href="../assets/shots/sendguard-dark.png">dark</a></figcaption>
   </figure>
   <figure class="shot">
-    <picture><source srcset="../assets/shots/run-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/run-light.png" width="522" height="106" alt="A note at the caret: Expense, row 12 of 60 filled. Send it, then Control-Return for the next row." loading="lazy" decoding="async"></picture>
+    <picture><source srcset="../assets/shots/run-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/run-light.png" width="542" height="106" alt="A note at the caret: Expense, row 12 of 60 filled. Send it, then Control-Return for the next row." loading="lazy" decoding="async"></picture>
     <figcaption>A run over a table · <a href="../assets/shots/run-light.png">light</a> · <a href="../assets/shots/run-dark.png">dark</a></figcaption>
-  </figure>
-  <figure class="shot">
-    <picture><source srcset="../assets/shots/seal-dark.png" media="(prefers-color-scheme: dark)"><img src="../assets/shots/seal-light.png" width="1286" height="806" alt="The Snippets window with a payment-details snippet open: its chord, j and k, and its wax seal turned on." loading="lazy" decoding="async"></picture>
-    <figcaption>A chord and a wax seal · <a href="../assets/shots/seal-light.png">light</a> · <a href="../assets/shots/seal-dark.png">dark</a></figcaption>
   </figure>
 </div>
 </div>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
       <li><a href="../changelog/">What's new</a></li>
-      <li><a href="../press/">Press</a></li>
+      <li><a href="../press/" aria-current="page">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
+    <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
       <li><a href="../formats/">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

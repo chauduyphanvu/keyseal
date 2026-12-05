@@ -21,28 +21,50 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-changelog" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-changelog" data-ground="cobalt" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <h1>What's new</h1>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.1.0"><h2>2.1.0</h2>
+<p>Keyseal 2.1 has a new look, opens as an ordinary windowed app, and adds five tools for the conversations you write in. The first time you open it, a note shows where things moved.</p>
+<ul>
+  <li>The bar at the top of the window finds snippets, makes new ones and runs any command. Each folder has a color, and the window takes it whenever one of its snippets is shown. View snippets one at a time or as a list. Places maps the apps and sites each folder's snippets go to, and Keys shows your triggers and chords on your own keyboard.</li>
+  <li>A windowed app: Keyseal has a Dock icon and shows in ⌘Tab. Opening it shows its window. At login it starts quietly in the menu bar, and closing the window leaves it running there. Every command is in Keyseal's menus, and ⌘1 to ⌘7 go to Snippets, Playbooks, Records, Entities, Places, Keys and Activity.</li>
+  <li>Tripwires (Pro): ⌘V is held once when the clipboard holds one of your sealed values or a password manager's copy, in a chat, a mail or a conversation on the web. A secret is checked again at the send key.</li>
+  <li>Threads and reply slots (Pro): <code>&#123;&#123;step}}</code> types the next step of a sequence for this conversation, and <code>&#123;&#123;since}}</code> says how long it's been. <code>&#123;&#123;reply.name}}</code>, <code>.date</code>, <code>.email</code>, <code>.link</code> and more fill from the message you're answering, each as a tab stop.</li>
+  <li>Sent and Update Every Thread (Pro): turn on Sent, and the messages you send are kept, sealed, for a year, so you can find one again with ⌃⌥; and reuse it. Change a snippet, and Update Every Thread… in Activity takes the new text to each conversation that had the old one. You send each one yourself.</li>
+  <li>Snippets inside snippets: <code>&#123;&#123;snippet ;sig}}</code> puts in another snippet's text, up to four deep. Renaming its trigger updates every snippet that uses it.</li>
+  <li>One trigger, its own text per app or site: <code>;sig</code> can type one signature in Mail and another in Slack.</li>
+  <li>Capitalized triggers: <code>Omw</code> types “On my way”, and <code>OMW</code> types it in capitals.</li>
+  <li>Terminals and chat: a multi-line snippet no longer sends at its first line in Slack, Discord, Teams, Messages or a terminal. In a terminal or a remote screen, a snippet with tab stops opens a small form beside the caret, and <code>&#123;&#123;cursor}}</code> works in terminal apps such as Claude Code.</li>
+  <li>Finding: search ignores accents and case, so “dia chi” finds “Địa chỉ”, and a near miss offers the trigger you meant. ⌃⌥; (Pro) lists snippets by name at the caret, starting with the ones you use in the app in front. Same Text, Not Used Lately and Needs a Look gather snippets to tidy.</li>
+  <li>Bringing snippets in: import from Keyboard Maestro, import a list copied from a spreadsheet, or drop files and text on the window. Restore brings back only what you tick.</li>
+  <li>Dates count workdays: <code>&#123;&#123;date +3wd}}</code> skips your region's weekend, and <code>&#123;&#123;date next fri}}</code> lands on a weekday. ⇧⇥ goes back a tab stop.</li>
+  <li>Faster with large libraries: at 16,000 snippets, a key typed in the editor costs a small fraction of what it did, find by name answers in under a millisecond, and saves no longer hold up the window.</li>
+  <li>Safety fixes: wax seals now sign the sealing domain and every character but spacing (older seals still check, with a weaker answer); a sealed value reached through a form, record or entity asks for Touch ID; the sealed helper is denied more of the system; and long snippets arrive whole. A Mac joining sync no longer deletes snippets the other Macs still have.</li>
+  <li>If you added the shell hook for <code>&#123;&#123;term.branch}}</code> and the other terminal values, copy the new one and put it in place of the old one in your shell's startup file: the old hook can run Python files left in the folder you're in. Keyseal says so while a terminal still runs it.</li>
+  <li>Drafts: no more pill on empty fields. ⌃⌥Z brings back a field's drafts, newest first.</li>
+</ul>
+</section>
 <section class="release" id="v2.0.1"><h2>2.0.1</h2>
 <p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
 <ul>
@@ -114,32 +136,32 @@
 </div>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
-      <li><a href="../changelog/">What's new</a></li>
+      <li><a href="../changelog/" aria-current="page">What's new</a></li>
       <li><a href="../press/">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
+    <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
       <li><a href="../formats/">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

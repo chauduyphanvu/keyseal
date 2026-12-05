@@ -21,29 +21,30 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-atext-alternative" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-atext-alternative" data-ground="sky" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Switching</p>
 <h1>Moving from aText</h1>
 <p class="lede">Keyseal is a text expander for the Mac that you buy once. Your snippets stay encrypted on your Mac. Here's how it compares, where aText is still the better choice, and how to bring your snippets over.</p>
-<p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download Keyseal 2.0.1</a> <a class="more" href="../pricing/">See pricing</a></p>
+<p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download Keyseal 2.1.0</a> <a class="more" href="../pricing/">See pricing</a></p>
 </div></header>
 <div class="doc">
 <h2>How they differ</h2>
@@ -66,7 +67,7 @@
   <li>It runs on older macOS: its site lists macOS 10.12 to 15. Keyseal needs a Mac with Apple silicon and macOS 26 or later.</li>
 </ul>
 </section>
-<section class="ours">
+<section class="ours" data-ground="sky">
 <h2>Where Keyseal is different</h2>
 <ul>
   <li><strong>Encrypted locally, with AI Egress Guard.</strong> Your vault is sealed with a key in Keychain, sensitive snippets require Touch ID, and <code>neverAI</code> egress rules stop sensitive text from landing in ChatGPT or Claude. <a href="../stores/">What Keyseal stores</a> lists every file.</li>
@@ -80,54 +81,54 @@
 <h2>Bring your snippets over</h2>
 <ol>
   <li>Save your snippets from aText as a CSV file. <a href="https://www.trankynam.com/atext/doc/legacy">aText's FAQ for version 2</a> shows how. Keyseal can't read aText's own <code>.atext</code> files.</li>
-  <li>In the toolbar of Keyseal's Snippets window, choose Import and Export › From aText… and pick the file.</li>
+  <li>In the ••• menu at the bottom of Keyseal's window, choose Import › From aText… and pick the file.</li>
   <li>Keyseal shows every snippet before anything is added: what it'll type, what changed, and which ones it can't bring over. Choose Import when it looks right.</li>
 </ol>
 <p>The date, the clipboard, the cursor position, fill-in fields and other snippets come over as Keyseal's own placeholders and tab stops. aText's date styles become Keyseal's, and keys other than Return and Tab are typed as written, with a note. Snippets that would press Return or Tab arrive turned off, for you to check.</p>
 
 <p class="fine">aText's prices are from <a href="https://www.trankynam.com/atext/buy">its buy page</a>, the macOS versions it lists from <a href="https://www.trankynam.com/atext/">its home page</a>, and its licenses and file formats from <a href="https://www.trankynam.com/atext/doc/index.html">its FAQ</a> and <a href="https://www.trankynam.com/atext/doc/legacy">its FAQ for version 2</a>, checked on 27 November 2026. aText is a trademark of its owner; Keyseal isn't connected with it.</p>
 </div>
-<section class="band close">
+<section class="close" data-ground="cobalt">
   <div class="wrap">
     <div>
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download Keyseal 2.0.1</a>
-      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download Keyseal 2.1.0</a>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
       <li><a href="../changelog/">What's new</a></li>
       <li><a href="../press/">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
+    <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
       <li><a href="../formats/">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

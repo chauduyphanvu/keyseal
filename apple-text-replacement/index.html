@@ -21,29 +21,30 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-apple-text-replacement" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-apple-text-replacement" data-ground="sky" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Switching</p>
 <h1>Why not Apple's Text Replacement?</h1>
 <p class="lede">macOS has text replacement built in, in System Settings › Keyboard › Text Replacements. It's free, and for a few short phrases it may be all you need. Here's where it stops.</p>
-<p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download Keyseal 2.0.1</a> <a class="more" href="../pricing/">See pricing</a></p>
+<p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download Keyseal 2.1.0</a> <a class="more" href="../pricing/">See pricing</a></p>
 </div></header>
 <div class="doc">
 <div class="sides">
@@ -54,61 +55,61 @@
   <li>It syncs to your iPhone and iPad through iCloud.</li>
 </ul>
 </section>
-<section class="ours">
+<section class="ours" data-ground="sky">
 <h2>Where it stops</h2>
 <ul>
   <li><strong>It isn't in every app.</strong> Apple says text replacements <a href="https://support.apple.com/guide/mac-help/replace-text-punctuation-documents-mac-mh35735/mac">aren't available in all apps</a>, and terminals, web apps, and custom editors often ignore them. Keyseal types plain snippets as real keystrokes, so they work everywhere. <a href="../apps/">Tested apps</a> lists where it's been checked.</li>
   <li><strong>Plain static text only.</strong> No dates, cursor position, clipboard, tab stops, choice lists, live terminal/browser context, Caret Shell pipelines (<kbd>⌃⌥P</kbd>), or multi-field Playbooks. Keyseal has all of these.</li>
   <li><strong>Nothing locks or guards them.</strong> Anyone at your keyboard can trigger any replacement, and nothing stops a sensitive snippet from going into an AI chat. Keyseal encrypts its vault, asks for Touch ID on sensitive snippets, and adds <code>neverAI</code> Egress Guard in Pro.</li>
-  <li><strong>Hard to manage as the list grows.</strong> System Settings has no folders, names, drift tracking, or Try It box. You can <a href="https://support.apple.com/guide/mac-help/back-up-and-share-text-replacements-on-mac-mchl2a7bd795/mac">export them</a> by dragging them to the desktop as a <code>.plist</code> file, or import them straight from Keyseal's toolbar.</li>
+  <li><strong>Hard to manage as the list grows.</strong> System Settings has no folders, names, drift tracking, or Try It box. You can <a href="https://support.apple.com/guide/mac-help/back-up-and-share-text-replacements-on-mac-mchl2a7bd795/mac">export them</a> by dragging them to the desktop as a <code>.plist</code> file, or import them straight into Keyseal.</li>
 </ul>
 </section>
 </div>
 
 <h2>Keep both</h2>
-<p>Your Text Replacements can stay as they are for your iPhone. To use them on your Mac through Keyseal, choose Import and Export › Text Replacements on This Mac in the toolbar of Keyseal's Snippets window. Keyseal shows what it found before anything is added. Keyseal expands a replacement made only of letters after a space or punctuation, so <code>omw</code> doesn't fire inside another word.</p>
+<p>Your Text Replacements can stay as they are for your iPhone. To use them on your Mac through Keyseal, choose Import › Text Replacements on This Mac in the ••• menu at the bottom of Keyseal's window. Keyseal shows what it found before anything is added. Keyseal expands a replacement made only of letters after a space or punctuation, so <code>omw</code> doesn't fire inside another word.</p>
 </div>
-<section class="band close">
+<section class="close" data-ground="cobalt">
   <div class="wrap">
     <div>
       <h2>Try Keyseal free</h2>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download Keyseal 2.0.1</a>
-      <div class="brew on-wax"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download Keyseal 2.1.0</a>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
     </div>
   </div>
 </section>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
       <li><a href="../changelog/">What's new</a></li>
       <li><a href="../press/">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
+    <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
       <li><a href="../formats/">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

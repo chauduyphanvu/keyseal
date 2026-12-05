@@ -21,23 +21,24 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-formats" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-formats" data-ground="vault" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Your data</p>
@@ -46,7 +47,7 @@
 </div></header>
 <div class="doc">
 <h2>Plain exports</h2>
-<p>To take your snippets anywhere else, choose Import and Export › Export… in the toolbar of Keyseal's Snippets window, then JSON or CSV. Sensitive snippets and your records go in only if you say so, since these files aren't encrypted.</p>
+<p>To take your snippets anywhere else, choose Export… in the ••• menu at the bottom of Keyseal's window, then JSON or CSV. Sensitive snippets and your records go in only if you say so, since these files aren't encrypted.</p>
 
 <h3>JSON</h3>
 <p>Everything a snippet holds. The top level has <code>type</code> (always <code>keyseal.snippets</code>), <code>format</code> (1), <code>exported</code> (ISO 8601, UTC), <code>app</code> (the Keyseal that wrote it), <code>snippets</code> and, if you chose them, <code>records</code>. <code>sensitive</code>, <code>forms</code>, <code>bindings</code>, <code>source</code>, <code>folder</code>, <code>rtfd</code> and <code>scopes</code> are left out when they'd be empty or false. Readers should ignore fields they don't know: later versions may add some, never rename them.</p>
@@ -203,7 +204,7 @@ Sam&quot;,&quot;true&quot;,&quot;false&quot;,&quot;&quot;
 <h2>The vault</h2>
 <p><code>vault.keyseal</code>, and each snapshot in <code>Backups</code>, is laid out like a sealed export, with <code>KSV</code> and format 3. Its header names the key by <code>keyID</code>, and its one slot, <code>device</code>, says the key is in your login Keychain, as “Keyseal vault key”. The recovery file holds the same key.</p>
 <p>The contents are Keyseal's own JSON, which may change between versions. Use the plain JSON export to move snippets. Inside, sensitive text and record values are sealed again with the same key, as <code>{"sealed": …}</code> in base64 (nonce, ciphertext, tag). The authenticated data is the snippet's id as 16 bytes, or for a record value the text <code>sigil.record</code> followed by the record's and the value's ids, 16 bytes each.</p>
-<p>A header with a <code>minimumReader</code> higher than a Keyseal knows makes that Keyseal open the vault read-only, so an older version never saves over a newer file. From Keyseal 1.0, format 3 stays as it is: a version that adds something an older one would drop raises <code>minimumReader</code>.</p>
+<p>A header with a <code>minimumReader</code> higher than a Keyseal knows makes that Keyseal open the vault read-only, so an older version never saves over a newer file. From Keyseal 1.0, format 3 stays as it is: a version that adds something an older one would drop raises <code>minimumReader</code>. The exception is what only changes how the library looks, such as a folder's <code>color</code>: an older Keyseal drops it, and a merge puts it back.</p>
 
 <h2>Sync files</h2>
 <p>With sync on, each Mac writes <code>vault.&lt;id&gt;.keyseal</code> to the <code>Keyseal</code> folder in the folder you chose. The id is 16 hex characters, the start of a SHA-256 hash of the Mac's hardware id, so it's the same on every launch and can't be traced back to the Mac. Each Mac writes only its own file and reads the others'. Files with any other name, such as a sync service's conflict copies, are ignored.</p>
@@ -220,32 +221,32 @@ Sam&quot;,&quot;true&quot;,&quot;false&quot;,&quot;&quot;
 </div>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
       <li><a href="../changelog/">What's new</a></li>
       <li><a href="../press/">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
+    <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
-      <li><a href="../formats/">File formats</a></li>
+      <li><a href="../formats/" aria-current="page">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

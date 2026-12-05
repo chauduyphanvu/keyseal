@@ -3,6 +3,36 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.1.0</title>
+            <pubDate>Sat, 05 Dec 2026 16:56:24 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>2.1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Keyseal 2.1 has a new look, opens as an ordinary windowed app, and adds five tools for the conversations you write in. The first time you open it, a note shows where things moved.</p>
+<ul>
+  <li>The bar at the top of the window finds snippets, makes new ones and runs any command. Each folder has a color, and the window takes it whenever one of its snippets is shown. View snippets one at a time or as a list. Places maps the apps and sites each folder's snippets go to, and Keys shows your triggers and chords on your own keyboard.</li>
+  <li>A windowed app: Keyseal has a Dock icon and shows in ⌘Tab. Opening it shows its window. At login it starts quietly in the menu bar, and closing the window leaves it running there. Every command is in Keyseal's menus, and ⌘1 to ⌘7 go to Snippets, Playbooks, Records, Entities, Places, Keys and Activity.</li>
+  <li>Tripwires (Pro): ⌘V is held once when the clipboard holds one of your sealed values or a password manager's copy, in a chat, a mail or a conversation on the web. A secret is checked again at the send key.</li>
+  <li>Threads and reply slots (Pro): <code>&#123;&#123;step}}</code> types the next step of a sequence for this conversation, and <code>&#123;&#123;since}}</code> says how long it's been. <code>&#123;&#123;reply.name}}</code>, <code>.date</code>, <code>.email</code>, <code>.link</code> and more fill from the message you're answering, each as a tab stop.</li>
+  <li>Sent and Update Every Thread (Pro): turn on Sent, and the messages you send are kept, sealed, for a year, so you can find one again with ⌃⌥; and reuse it. Change a snippet, and Update Every Thread… in Activity takes the new text to each conversation that had the old one. You send each one yourself.</li>
+  <li>Snippets inside snippets: <code>&#123;&#123;snippet ;sig}}</code> puts in another snippet's text, up to four deep. Renaming its trigger updates every snippet that uses it.</li>
+  <li>One trigger, its own text per app or site: <code>;sig</code> can type one signature in Mail and another in Slack.</li>
+  <li>Capitalized triggers: <code>Omw</code> types “On my way”, and <code>OMW</code> types it in capitals.</li>
+  <li>Terminals and chat: a multi-line snippet no longer sends at its first line in Slack, Discord, Teams, Messages or a terminal. In a terminal or a remote screen, a snippet with tab stops opens a small form beside the caret, and <code>&#123;&#123;cursor}}</code> works in terminal apps such as Claude Code.</li>
+  <li>Finding: search ignores accents and case, so “dia chi” finds “Địa chỉ”, and a near miss offers the trigger you meant. ⌃⌥; (Pro) lists snippets by name at the caret, starting with the ones you use in the app in front. Same Text, Not Used Lately and Needs a Look gather snippets to tidy.</li>
+  <li>Bringing snippets in: import from Keyboard Maestro, import a list copied from a spreadsheet, or drop files and text on the window. Restore brings back only what you tick.</li>
+  <li>Dates count workdays: <code>&#123;&#123;date +3wd}}</code> skips your region's weekend, and <code>&#123;&#123;date next fri}}</code> lands on a weekday. ⇧⇥ goes back a tab stop.</li>
+  <li>Faster with large libraries: at 16,000 snippets, a key typed in the editor costs a small fraction of what it did, find by name answers in under a millisecond, and saves no longer hold up the window.</li>
+  <li>Safety fixes: wax seals now sign the sealing domain and every character but spacing (older seals still check, with a weaker answer); a sealed value reached through a form, record or entity asks for Touch ID; the sealed helper is denied more of the system; and long snippets arrive whole. A Mac joining sync no longer deletes snippets the other Macs still have.</li>
+  <li>If you added the shell hook for <code>&#123;&#123;term.branch}}</code> and the other terminal values, copy the new one and put it in place of the old one in your shell's startup file: the old hook can run Python files left in the folder you're in. Keyseal says so while a terminal still runs it.</li>
+  <li>Drafts: no more pill on empty fields. ⌃⌥Z brings back a field's drafts, newest first.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg" length="14526587" type="application/octet-stream" sparkle:edSignature="NjGEb1g1EBbd3/EZaz9dcKs280PBnMOBAtKoCCwj88DXwTmgf7CqRapzvYb67PYmt6uz5MCr7LU2ScEv7oANDQ=="/>
+        </item>
+        <item>
             <title>2.0.1</title>
             <pubDate>Sun, 29 Nov 2026 14:20:48 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -48,31 +78,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg" length="5614179" type="application/octet-stream" sparkle:edSignature="QL5d+DCLK0pmxrXwdQe0G4aoLhLnGfVmsLdbS4tRpf0qhLjRhrmFycnZ6d8M47ybpX2QA0bIl7WCZCJ3cU/cBw=="/>
-        </item>
-        <item>
-            <title>1.1.0</title>
-            <pubDate>Sat, 28 Nov 2026 10:06:02 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>4</sparkle:version>
-            <sparkle:shortVersionString>1.1.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
-<ul>
-  <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
-  <li>When a trigger doesn't expand, a short note beside it says why, and the menu bar's Recent list has the same fix buttons as Activity.</li>
-  <li>When a search by name matches more than one snippet, they're listed beside the caret: choose one with ↑ and ↓, then Return (Pro).</li>
-  <li>Return in the menu bar's Find types the snippet into the app you were in. ⌘Return opens it.</li>
-  <li>Services › New Keyseal Snippet makes a snippet from text you've selected in any app, and ⌘K makes one from the clipboard.</li>
-  <li>The keys Keyseal answers in other apps are listed in one place, as your Mac has them set up: from the menu bar, ⌘K, Settings › Expanding and Help.</li>
-  <li>The editor's notes fix what they point at in one click, and Try It runs tab stops, choice lists and searches by name the way other apps do.</li>
-  <li>With several snippets selected, add an app or a site to all of them, or change the start of their triggers, as one step you can undo.</li>
-  <li>Search in ⌘K and the menu bar matches words in any order and puts exact triggers first, and ⌘K moves a selection to any folder.</li>
-  <li>Your first expansions show the keys that act on them, and a snippet you take back twice in a row gets the offer of a trigger that won't fire by accident.</li>
-  <li>With an input method such as Telex turned on, Keyseal says what changes, and offers its own keyboard for typing Vietnamese.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.1.0/Keyseal-1.1.0.dmg" length="5452402" type="application/octet-stream" sparkle:edSignature="G8X5pjcjZg7O/fZC1CNEVqtIIfaOH/zy8nejidfmAOVZvC9zmufrlKCJrmpZ6uxNtv8LBTyDZ6MiAPOlqxiKAA=="/>
         </item>
     </channel>
 </rss>

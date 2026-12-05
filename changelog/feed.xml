@@ -7,6 +7,31 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.1.0</title>
+      <link>https://keyseal.app/changelog/#v2.1.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.1.0</guid>
+      <pubDate>Sat, 05 Dec 2026 16:56:24 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.1 has a new look, opens as an ordinary windowed app, and adds five tools for the conversations you write in. The first time you open it, a note shows where things moved.</p>
+<ul>
+  <li>The bar at the top of the window finds snippets, makes new ones and runs any command. Each folder has a color, and the window takes it whenever one of its snippets is shown. View snippets one at a time or as a list. Places maps the apps and sites each folder's snippets go to, and Keys shows your triggers and chords on your own keyboard.</li>
+  <li>A windowed app: Keyseal has a Dock icon and shows in ⌘Tab. Opening it shows its window. At login it starts quietly in the menu bar, and closing the window leaves it running there. Every command is in Keyseal's menus, and ⌘1 to ⌘7 go to Snippets, Playbooks, Records, Entities, Places, Keys and Activity.</li>
+  <li>Tripwires (Pro): ⌘V is held once when the clipboard holds one of your sealed values or a password manager's copy, in a chat, a mail or a conversation on the web. A secret is checked again at the send key.</li>
+  <li>Threads and reply slots (Pro): <code>&#123;&#123;step}}</code> types the next step of a sequence for this conversation, and <code>&#123;&#123;since}}</code> says how long it's been. <code>&#123;&#123;reply.name}}</code>, <code>.date</code>, <code>.email</code>, <code>.link</code> and more fill from the message you're answering, each as a tab stop.</li>
+  <li>Sent and Update Every Thread (Pro): turn on Sent, and the messages you send are kept, sealed, for a year, so you can find one again with ⌃⌥; and reuse it. Change a snippet, and Update Every Thread… in Activity takes the new text to each conversation that had the old one. You send each one yourself.</li>
+  <li>Snippets inside snippets: <code>&#123;&#123;snippet ;sig}}</code> puts in another snippet's text, up to four deep. Renaming its trigger updates every snippet that uses it.</li>
+  <li>One trigger, its own text per app or site: <code>;sig</code> can type one signature in Mail and another in Slack.</li>
+  <li>Capitalized triggers: <code>Omw</code> types “On my way”, and <code>OMW</code> types it in capitals.</li>
+  <li>Terminals and chat: a multi-line snippet no longer sends at its first line in Slack, Discord, Teams, Messages or a terminal. In a terminal or a remote screen, a snippet with tab stops opens a small form beside the caret, and <code>&#123;&#123;cursor}}</code> works in terminal apps such as Claude Code.</li>
+  <li>Finding: search ignores accents and case, so “dia chi” finds “Địa chỉ”, and a near miss offers the trigger you meant. ⌃⌥; (Pro) lists snippets by name at the caret, starting with the ones you use in the app in front. Same Text, Not Used Lately and Needs a Look gather snippets to tidy.</li>
+  <li>Bringing snippets in: import from Keyboard Maestro, import a list copied from a spreadsheet, or drop files and text on the window. Restore brings back only what you tick.</li>
+  <li>Dates count workdays: <code>&#123;&#123;date +3wd}}</code> skips your region's weekend, and <code>&#123;&#123;date next fri}}</code> lands on a weekday. ⇧⇥ goes back a tab stop.</li>
+  <li>Faster with large libraries: at 16,000 snippets, a key typed in the editor costs a small fraction of what it did, find by name answers in under a millisecond, and saves no longer hold up the window.</li>
+  <li>Safety fixes: wax seals now sign the sealing domain and every character but spacing (older seals still check, with a weaker answer); a sealed value reached through a form, record or entity asks for Touch ID; the sealed helper is denied more of the system; and long snippets arrive whole. A Mac joining sync no longer deletes snippets the other Macs still have.</li>
+  <li>If you added the shell hook for <code>&#123;&#123;term.branch}}</code> and the other terminal values, copy the new one and put it in place of the old one in your shell's startup file: the old hook can run Python files left in the folder you're in. Keyseal says so while a terminal still runs it.</li>
+  <li>Drafts: no more pill on empty fields. ⌃⌥Z brings back a field's drafts, newest first.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.0.1</title>
       <link>https://keyseal.app/changelog/#v2.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.0.1</guid>
@@ -47,7 +72,7 @@
       <title>Keyseal 1.1.0</title>
       <link>https://keyseal.app/changelog/#v1.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
-      <pubDate>Sat, 28 Nov 2026 10:06:02 -0500</pubDate>
+      <pubDate>Sat, 05 Dec 2026 17:52:17 +0000</pubDate>
       <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
 <ul>
   <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
@@ -67,7 +92,7 @@
       <title>Keyseal 1.0.1</title>
       <link>https://keyseal.app/changelog/#v1.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
-      <pubDate>Sat, 28 Nov 2026 04:21:24 +0000</pubDate>
+      <pubDate>Sat, 05 Dec 2026 17:52:17 +0000</pubDate>
       <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
 <ul>
   <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>

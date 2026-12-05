@@ -1,26 +1,42 @@
 // Checks a Keyseal wax seal: an Ed25519 signature, carried in a link's fragment, over the text before it.
-// The same rules as Sources/SigilCore/WaxSeal.swift; Tests/SigilCoreTests/Fixtures/seal-vectors.json holds both to it.
+// The same rules as Sources/KeysealCore/WaxSeal.swift; Tests/KeysealCoreTests/Fixtures/seal-vectors.json holds both to it.
 
-const MARKER = '/verify/#v1.';
+// The verifier's origin: a link to anywhere else isn't a seal. A test holds it to site.json.
+export const SITE = 'https://keyseal.app';
+const MARKER = '/verify/#v';
 
-// The code points that separate words, spelled out so every browser splits as the app does.
-const SEPARATORS = new Set([0x20, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff]);
-for (let c = 0x09; c <= 0x0d; c++) SEPARATORS.add(c);
-for (let c = 0x2000; c <= 0x200d; c++) SEPARATORS.add(c);
+// The code points that separate words, spelled out so every browser splits as the app does. Only the white space mail
+// and chat apps change on their own: any other character counts, seen or not.
+const SEPARATORS = new Set([0x09, 0x0a, 0x0d, 0x20, 0xa0, 0x3000]);
+// Version 1 took more characters for spaces.
+const SEPARATORS1 = new Set([0x20, 0x85, 0xa0, 0x1680, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000, 0xfeff]);
+for (let c = 0x09; c <= 0x0d; c++) SEPARATORS1.add(c);
+for (let c = 0x2000; c <= 0x200d; c++) SEPARATORS1.add(c);
 
-export function canonical(text) {
-  const words = [];
+export function words(text, separators = SEPARATORS) {
+  const found = [];
   let word = '';
   const end = () => {
-    if (word && !word.includes(MARKER)) words.push(word);
+    if (word) found.push(word);
     word = '';
   };
   for (const ch of text.normalize('NFC')) {
-    if (SEPARATORS.has(ch.codePointAt(0))) end();
+    if (separators.has(ch.codePointAt(0))) end();
     else word += ch;
   }
   end();
-  return new TextEncoder().encode('keyseal-seal-v1\n' + words.join(' '));
+  return found;
+}
+
+const who = (link) => (link.domain ? `d.${link.domain}` : `k.${toBase64URL(link.publicKey)}`);
+
+// What is signed: the version, whose seal it is (from version 2), and the words with a single space between them.
+export function signed(list, link) {
+  const text =
+    link.version === 1
+      ? `keyseal-seal-v1\n${list.flatMap((word) => words(word, SEPARATORS1)).join(' ')}`
+      : `keyseal-seal-v${link.version}\n${who(link)}\n${list.join(' ')}`;
+  return new TextEncoder().encode(text);
 }
 
 export function fromBase64URL(s) {
@@ -37,29 +53,42 @@ export function toBase64URL(bytes) {
 
 const DOMAIN = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/;
 
-// The seal link in `text`: { keyID, signature, domain } or { keyID, signature, publicKey }, or null.
-export function findLink(text) {
-  const at = text.indexOf(MARKER);
-  if (at < 0) return null;
-  const token = text.slice(at + MARKER.length).split(/\s/)[0];
-  const i = token.indexOf('.');
-  const j = token.indexOf('.', i + 1);
-  const k = token.indexOf('.', j + 1);
-  if (i < 0 || j < 0 || k < 0) return null;
-  const keyID = token.slice(0, i);
-  const signature = fromBase64URL(token.slice(i + 1, j));
-  const kind = token.slice(j + 1, k);
-  const value = token.slice(k + 1);
+const bare = (word) => (word.startsWith('<') && word.endsWith('>') ? word.slice(1, -1) : word);
+
+// The seal link a word is, all of it: { version, keyID, signature, domain } or { …, publicKey }, or null.
+export function readLink(written) {
+  const word = bare(written);
+  if (!word.startsWith(SITE + MARKER)) return null;
+  const [version, key, sig, kind, ...rest] = word.slice((SITE + MARKER).length).split('.');
+  if (version !== '1' && version !== '2') return null;
+  const signature = fromBase64URL(sig ?? '');
   if (!signature || signature.length !== 64) return null;
+  const value = rest.join('.');
+  const link = { version: Number(version), keyID: key, signature };
   if (kind === 'd') {
     const domain = value.toLowerCase();
-    return DOMAIN.test(domain) ? { keyID, signature, domain } : null;
+    // Version 2 signs the domain as written, so it's written one way.
+    return DOMAIN.test(domain) && (version === '1' || domain === value) ? { ...link, domain } : null;
   }
   if (kind === 'k') {
     const publicKey = fromBase64URL(value);
-    return publicKey && publicKey.length === 32 ? { keyID, signature, publicKey } : null;
+    return publicKey && publicKey.length === 32 ? { ...link, publicKey } : null;
   }
   return null;
+}
+
+// Takes a sealed text apart: { link, words }, 'broken' when it mentions a seal link but not as a sealed text does
+// (once, at the end: nothing may hide around a link), or null when it has no seal.
+export function readSeal(text) {
+  const list = words(text);
+  const mentions = (word) => word.includes(MARKER);
+  if (!list.some(mentions)) return null;
+  const last = list.at(-1);
+  const link = readLink(last);
+  if (!link) return 'broken';
+  // Some mail apps write a link twice, the second time in angle brackets.
+  while (list.length && bare(list.at(-1)) === bare(last)) list.pop();
+  return list.some(mentions) ? 'broken' : { link, words: list };
 }
 
 export async function keyID(publicKey, subtle = crypto.subtle) {
@@ -85,14 +114,23 @@ export function keysInRecords(records) {
   return keys;
 }
 
-export async function verify(text, link, publicKey, subtle = crypto.subtle) {
-  if ((await keyID(publicKey, subtle)) !== link.keyID) return false;
+// 'genuine', 'broken', or 'ambiguous': a version 1 seal over text with characters that version took for spaces (the
+// joiners in emoji and in Persian and Indic text among them), so two different texts could have the same seal.
+export async function verify(seal, publicKey, subtle = crypto.subtle) {
+  const { link } = seal;
+  if ((await keyID(publicKey, subtle)) !== link.keyID) return 'broken';
+  let good = false;
   try {
     const key = await subtle.importKey('raw', publicKey, 'Ed25519', false, ['verify']);
-    return await subtle.verify('Ed25519', key, link.signature, canonical(text));
+    good = await subtle.verify('Ed25519', key, link.signature, signed(seal.words, link));
   } catch {
-    return false;
+    good = false;
   }
+  if (!good) return 'broken';
+  if (link.version === 1 && seal.words.some((word) => [...word].some((ch) => SEPARATORS1.has(ch.codePointAt(0))))) {
+    return 'ambiguous';
+  }
+  return 'genuine';
 }
 
 // The domain's keys, read from DNS over HTTPS. Throws when the lookup itself fails.

@@ -21,23 +21,24 @@
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-help" data-api="https://api.keyseal.app" data-sale-code="BLACKFRIDAY26" data-sale-price="$29" data-sale-ends="2026-12-05T11:59:00Z">
+<body class="page-help" data-ground="sun" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
-<p class="sale" hidden><strong>Black Friday sale.</strong> Keyseal Pro is $29 instead of $39, through 4 December. <a href="../buy/">Buy Keyseal Pro</a></p>
-<header class="wrap top">
-  <a class="mark" href="../"><img src="../assets/seal.svg" alt="" width="26" height="26">Keyseal</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
-    <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg">Download</a>
+    <a href="../help/" aria-current="page">Help</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
   </nav>
-</header>
+</div></header>
 <main id="main">
 <header class="page-head"><div class="wrap">
 <h1>Help</h1>
@@ -52,6 +53,7 @@
   <li><a href="#dates-and-choices">Dates and choices</a></li>
   <li><a href="#context-pipelines-playbooks">Context, pipelines &amp; playbooks</a></li>
   <li><a href="#delivery-chords-seals">Delivery, chords, checks, runs &amp; seals</a></li>
+  <li><a href="#conversations">Conversations</a></li>
   <li><a href="#sync-between-macs">Sync between Macs</a></li>
   <li><a href="#your-data">Your data</a></li>
   <li><a href="#your-license">Your license</a></li>
@@ -79,18 +81,29 @@
     <tr><th scope="row"><kbd>⌃⌥E</kbd></th><td>Re-enters the last expanded template's tab stops to revise choices or placeholders. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⏎</kbd></th><td>Resumes a paused multi-field playbook after typing into a yielded field. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⏎</kbd> <kbd>⎋</kbd></th><td>While a playbook runs over a copied table, ⌃⏎ fills the next row and ⎋ stops the run. Type the playbook's trigger with the table on the clipboard. Send each row yourself. <span class="pro">Pro</span></td></tr>
-    <tr><th scope="row"><kbd>⌘⏎</kbd></th><td>Held once when one party's details are going to another. Press it again to send, or ⎋. ⏎ too in chat apps, where Return sends. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⏎</kbd> <kbd>⌃⌥R</kbd> <kbd>⌃⏎</kbd> <kbd>⎋</kbd></th><td>While Keyseal takes a snippet's new text round the conversations that had the old one: ⏎ types it in the reply box, ⌃⌥R puts it in place of the old text, ⌃⏎ goes on to the next conversation and ⎋ skips this one. Start it with Update Every Thread… in Activity. You send each one yourself. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌘⏎</kbd></th><td>Held once when one party's details are going to another, a sealed value is in the message, or a snippet already went to them. Press it again to send, or ⎋. ⏎ too in chat apps and chats on the web, where Return sends, and ⇧⌘D in Mail. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌘V</kbd></th><td>Held once when the clipboard holds one of your sealed values or a password manager's copy, in a chat, a mail or a conversation on the web. Press it again to paste, or ⎋. Never in a password field. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>j+k+x</kbd></th><td>A snippet's chord, pressed together, types it with no trigger to erase. Each snippet names its own keys, in the Snippets window. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌥⇥</kbd></th><td>Puts in the rest of a snippet when it shows at the caret. <span class="pro">Pro</span></td></tr>
-    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⎋</kbd></th><td>In a snippet's tab stops, ⇥ goes to the next and ⎋ ends them.</td></tr>
-    <tr><th scope="row"><kbd>↑↓</kbd></th><td>On a choice list, puts in the next or the previous choice. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⇧⇥</kbd> <kbd>⎋</kbd></th><td>In a snippet's tab stops, ⇥ goes to the next, ⇧⇥ back to the one before, and ⎋ ends them.</td></tr>
+    <tr><th scope="row"><kbd>↑↓</kbd> <kbd>⏎</kbd></th><td>On a choice list, ↑ and ↓ put in the previous or the next choice, and ⏎ keeps it. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>;</kbd></th><td>Type <kbd>;wifi</kbd> and a space to expand the snippet that “wifi” names. Type <kbd>;</kbd> again for the next match. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥;</kbd></th><td>Lists snippets by the name you type next, beside the caret, with nothing typed into the app. ⏎ or ⇥ types the one picked. ↑ and ↓ pick, ⌫ takes back a letter, ⎋ closes the list. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥=</kbd></th><td>Works out what you type next: a sum, a time in other zones, your free times. Type <code>;;</code> for the same with the Keyseal keyboard. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃;</kbd></th><td>Edits by structure: changes what's inside quotes, brackets or a tag. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥D</kbd></th><td>Adds the next place the selected text occurs, to change them all at once. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥Z</kbd></th><td>Goes back through the drafts of the field you're in. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥B</kbd> <kbd>⌃⌥⇧B</kbd></th><td>Switches to the field's next draft. With ⇧, starts another. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥S</kbd></th><td>Saves the field's draft now. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⌃⌥K</kbd></th><td>Takes the text the ks tool offers at the caret, all of which is shown first. With none on screen, ⌃⌥K shows what's waiting. ⎋ turns it down. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥⇧W</kbd></th><td>Makes a playbook of what you did in the last 90 seconds. <span class="pro">Pro</span></td></tr>
   </tbody>
 </table>
 <p><kbd>;</kbd> is the leader unless you choose another in Settings › Expanding, where offering the rest of a snippet turns on and off too. <kbd>⌃⌥F</kbd> fills from the records under Records in the Snippets window. On Free, the keys marked Pro go through to the app as if Keyseal didn't know them.</p>
 
 <h2 id="languages-and-input-sources">Languages and input sources</h2>
-<p>Snippets can hold text in any language and script. Keyseal types the characters on your keyboard layout with their own keys and sends the rest as text, so a snippet in Japanese, Chinese, Korean or Russian comes out the same on any layout. Triggers can use any letters too: on a Cyrillic layout, a trigger such as <code>спс</code> follows the same rules as a Latin one, and waits for a space.</p>
+<p>Snippets can hold text in any language and script. Keyseal types the characters on your keyboard layout with their own keys and sends the rest as text, so a snippet in Japanese, Chinese, Korean or Russian comes out the same on any layout. Triggers can use any letters too: on a Cyrillic layout, a trigger such as <code>спс</code> follows the same rules as a Latin one, and waits for a space. A trigger written in lowercase that starts with a letter expands in any case, and a capital you type carries over to plain text: <code>omw</code> typed as <code>Omw</code> types “On my way”, and as <code>OMW</code> “ON MY WAY”.</p>
 <p>An input method, such as Japanese, Chinese, Korean or Vietnamese Telex, rewrites the keys you type. While one is on, Keyseal pastes its text instead of typing it, then puts your clipboard back, and sensitive snippets don't expand, since they're never put on the clipboard. Whether a trigger typed while the input method is still composing (the underlined text) expands depends on the input method and the app. If one doesn't, switch to a keyboard layout such as ABC to type triggers.</p>
 
 <h2 id="moving-to-keyseal">Moving to Keyseal</h2>
@@ -101,21 +114,25 @@
   <li><a href="../raycast-alternative/">From Raycast</a></li>
   <li><a href="../alfred-alternative/">From Alfred</a></li>
   <li><a href="../atext-alternative/">From aText</a></li>
+  <li><a href="../keyboard-maestro-alternative/">From Keyboard Maestro</a></li>
   <li><a href="../apple-text-replacement/">Why not Apple's Text Replacement?</a></li>
 </ul>
-<p>From anything else: export your snippets as CSV with a trigger and a text column, then choose Import and Export › From File… in the toolbar of Keyseal's Snippets window. Keyseal shows what it found before anything is added.</p>
-<p>Groups come along as folders: a TextExpander group, an Alfred collection or an Espanso file becomes a folder with its name, and a file with no groups goes into a folder named after it. A CSV can name each snippet's folder in a <code>folder</code> column. Uncheck “Into folders” before importing to keep them out of any.</p>
+<p>From anything else: export your snippets as CSV with a trigger and a text column, then choose Import › From File… in the ••• menu at the bottom of Keyseal's window. Keyseal shows what it found before anything is added.</p>
+<p>Groups come along as folders: a TextExpander group, a Keyboard Maestro macro group, an Alfred collection or an Espanso file becomes a folder with its name, and a file with no groups goes into a folder named after it. A CSV can name each snippet's folder in a <code>folder</code> column. Uncheck “Into folders” before importing to keep them out of any.</p>
 
 <h2 id="formatted-snippets">Formatted snippets</h2>
 <p>For a signature or a reply with bold, links or a logo, choose Formatted in the menu above a snippet's text (it says Plain Text until then). Use the bar under it, or ⌘B, ⌘I and ⌘U, or paste text and pictures in from Mail, a browser or a document. Placeholders such as <code>&#123;&#123;date}}</code> work in formatted text too.</p>
 <p>A formatted snippet is pasted rather than typed, so the app gets the formatting, and Keyseal puts your clipboard back right after. A snippet that includes the clipboard is pasted the same way. An app that takes only plain text gets the text, without the pictures. Pictures on the web aren't fetched when you paste a web page's text in: copy the picture itself and paste that. Formatted snippets can't be sensitive, since sensitive text is never pasted. Formatting is part of Pro.</p>
 
 <h2 id="folders">Folders</h2>
-<p>Each snippet can be in one folder. Make one with + next to Folders in the sidebar, then drag snippets onto it, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in its Folder row. A folder's own right-click menu turns all its snippets on or off at once, renames it, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
+<p>Each snippet can be in one folder. Make one with + at the end of the strip under your snippets, then drag snippets onto its name, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in the folder menu above its trigger. Each folder has a color, and the window takes it whenever one of its snippets is shown. A folder's own right-click menu changes its color, renames it, turns all its snippets on or off at once, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
+<p>Several snippets can share a trigger when each is kept to different apps or sites, so <code>;sig</code> can type one signature in Mail and another in Slack. The one kept to the app in front types, else the one kept to the page's site in a browser, else the one kept nowhere. The editor names the others and where they type. Keeping a snippet to some apps or sites is part of Pro.</p>
 
 <h2 id="dates-and-choices">Dates and choices</h2>
-<p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. The Date menu above a snippet's text has the usual ones.</p>
-<p>A tab stop can offer choices: <code>&#123;&#123;1:Hi|Hello|Dear}}</code> puts in Hi, selected. Press ↓ or ↑ for the next or previous choice, Tab or Return to keep it and move on, or type over it. A choice can be empty, as in <code>Vu&#123;&#123;1:|, Jr.}}</code>. Choice List in the Tab Stop menu adds one. Choice lists are part of Pro.</p>
+<p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>wd</code> for workdays, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. Workdays pass over the weekend, as your region has it: from a Friday, <code>&#123;&#123;date +1wd}}</code> is Monday. Keyseal doesn't know holidays, so they count as workdays. <code>&#123;&#123;date fri}}</code> is the next Friday, never today, and <code>&#123;&#123;date next fri}}</code> the Friday after that. Write a day with its first three letters or in full; it takes a format, as in <code>&#123;&#123;date fri:EEEE d MMM}}</code>, but not an offset. Date, above a snippet's text, puts one in; click it there to change it.</p>
+<p>A tab stop can offer choices: <code>&#123;&#123;1:Hi|Hello|Dear}}</code> puts in Hi, selected. Press ↓ or ↑ for the next or previous choice, Tab or Return to keep it and move on, or type over it. A choice can be empty, as in <code>Vu&#123;&#123;1:|, Jr.}}</code>. Choice, above a snippet's text, adds one; click it there to change the choices. Choice lists are part of Pro.</p>
+<p>In a terminal, a terminal inside VS Code or a similar editor, or a remote screen, tab stops can't be reached once the text is in. There a snippet with tab stops opens a small form beside the caret first: fill it in and press <kbd>⏎</kbd> to type the finished text, or <kbd>⎋</kbd> to leave the trigger as you typed it.</p>
+<p><code>&#123;&#123;snippet ;sig}}</code> puts in the snippet whose trigger is <code>;sig</code>, as its text is when you expand, so a change to it reaches every snippet that puts it in. Its placeholders work as they do on their own. Its tab stops come after those of the text around it, in the order the snippets are put in. Of several <code>&#123;&#123;cursor}}</code> marks, the one in the outermost snippet counts, and of those the first. A snippet put in can put in others, up to four deep. One that's off, or kept to other apps, still goes in. A sensitive one asks for Touch ID and makes the whole text typed, never pasted, so a formatted snippet can't put one in. When snippets put each other in, nothing expands and Keyseal says why beside the cursor. When the trigger names no snippet, <code>&#123;&#123;snippet …}}</code> is typed as you wrote it, and the editor says so under the text. Another snippet, under Insert above a snippet's text, puts one in, and changing a snippet's trigger changes the snippets that put it in.</p>
 
 <h2 id="context-pipelines-playbooks">Context, pipelines &amp; playbooks</h2>
 <p>Pro adds six local-first workflow primitives that run without cloud services or arbitrary shell execution:</p>
@@ -123,7 +140,7 @@
   <li><strong>Caret Shell (<kbd>⌃⌥P</kbd>):</strong> Select text in any app and transform it in place with deterministic stages such as <code>redact | extract /id=(\d+)/ | unique | sort -n</code>, <code>sqlIn</code>, <code>mdTable</code>, <code>jsonFmt</code>, <code>cleanURL</code>, <code>calc</code>, or time zones.</li>
   <li><strong>Ambient Context Bus:</strong> Reference RAM-only desktop context in templates, such as <code>&#123;&#123;term.branch}}</code>, <code>&#123;&#123;term.sha}}</code>, <code>&#123;&#123;term.cmd}}</code>, <code>&#123;&#123;term.exit}}</code>, and <code>&#123;&#123;last.browser.url | cleanurl}}</code>. Context frames are never written to disk.</li>
   <li><strong>Egress Guard &amp; Semantic Formatting:</strong> Turn on Semantic Formatting to write snippets in Markdown and emit natively per destination. Set an egress rule (<code>neverAI</code>, <code>neverWeb</code>, or internal-only hosts/apps) so sensitive text is intercepted with a one-click Redact option before landing in AI chats or browsers.</li>
-  <li><strong>Multi-Field Playbooks:</strong> Build form workflows under Playbooks in the sidebar that assert the active site, capture field values, fill multiple controls, choose dropdown options, and yield for human input (resume with <kbd>⌃⏎</kbd>).</li>
+  <li><strong>Multi-Field Playbooks:</strong> Build form workflows under Playbooks that assert the active site, capture field values, fill multiple controls, choose dropdown options, and yield for human input (resume with <kbd>⌃⏎</kbd>).</li>
   <li><strong>Drift Detection &amp; Live Re-entry (<kbd>⌃⌥E</kbd>):</strong> Activity › Outdated highlights places where an older version of a snippet or record attribute was emitted (tracked via keyed hashes, never text). Press <kbd>⌃⌥E</kbd> after an expansion to jump back into its tab stops.</li>
   <li><strong>Git Project Overlays:</strong> Place a <code>.keyseal/</code> folder (with <code>manifest.yaml</code> and <code>.ks</code> snippet files) in a repository to mount project-specific triggers with explicit least-privilege capability approval.</li>
 </ul>
@@ -142,12 +159,25 @@
   <li>Click in the form and type the playbook's trigger. Keyseal fills the first row and reads each field back.</li>
   <li>Check it and send it yourself. Press <kbd>⌃⏎</kbd> for the next row, or <kbd>⎋</kbd> to stop.</li>
 </ol>
-<p>A row that doesn't fit (a choice the form doesn't offer, a field that already holds something) stops the run at that row and says why. After three rows that went in cleanly, the next row follows by itself once the form comes back empty. Typing the trigger again with the same table copied picks up after the last row you sent. Keyseal keeps only a keyed hash of each row for this, for 30 days. A playbook that pauses for you to write can't run over a table.</p>
+<p>A row that doesn't fit (a choice the form doesn't offer, a field that already holds something) stops the run at that row and says why. After three rows that went in cleanly, the next row follows by itself once the form comes back empty. Typing the trigger again with the same table copied picks up after the last row you sent. Keyseal keeps only a keyed hash of each row for this, for 30 days. A playbook that pauses for you to write can't run over a table. Every row goes to the site the first one went to: on another, the run stops. A cell goes into a one-line field on one line, and what a password manager copied is never used.</p>
 <h3 id="wax-seals">Wax seals <span class="pro">Pro</span></h3>
-<p>Turn on Wax Seal in a snippet's editor and what it types ends with a link to <a href="../verify/">keyseal.app/verify</a>. The reader pastes the text there, link included, and sees whether it's what you sealed. Line breaks and spacing don't count, since mail and chat apps change them; every letter and digit does.</p>
+<p>Turn on Wax Seal in a snippet's editor and what it types ends with a link to <a href="../verify/">keyseal.app/verify</a>. The reader pastes the text there, link included, and sees whether it's what you sealed. Line breaks and spacing don't count, since mail and chat apps change them; every other character does, and the link has to come last. Text that holds a seal's link already goes in without another, and Recent says so.</p>
 <p>To have a seal say “sealed by your-domain.com”, enter the domain in Settings › Privacy › Wax seals and add the TXT record shown there to its DNS, at <code>_keyseal.your-domain.com</code>. With no domain, the seal carries your key and the reader compares its fingerprint, also shown in Settings, with one you gave them some other way. To check a seal yourself, select the text in any app and choose Services › Verify Keyseal Seal. Sensitive and formatted snippets can't be sealed.</p>
 <h3 id="sealed-tap">The sealed tap</h3>
 <p>Settings › Privacy › Sealed tap moves the part of Keyseal that sees your keys into a helper that macOS stops from connecting to the network or writing any file. The helper tells the app only which trigger was typed. Settings shows the helper's own report that both are refused. While it's on, three things that read what you type are off: offering the rest of a snippet, suggested snippets, and the Keyseal keyboard. It is new in 2.0 and off by default; if expansions stop after you turn it on, turn it off and <a href="../feedback/">tell us</a>.</p>
+
+<h2 id="conversations">Conversations</h2>
+<p>New in 2.1, all part of Pro. Keyseal can remember who each expansion went to: the conversation from the page's address (Gmail, Jira, Linear, GitHub, Zendesk, LinkedIn, and Slack and Discord on the web), else the window's title (Slack, Discord, Teams, Messages), else a mail's To, Cc and Bcc. Turn on Settings › Privacy › History, then Remember who each one went to. It's kept with the rest of your history, encrypted on this Mac, and a secret's recipients are kept without their names.</p>
+<h3 id="sequences">Sequences <span class="pro">Pro</span></h3>
+<p>A line that holds only <code>&#123;&#123;step}}</code> divides a snippet into steps. Typing the trigger types the step after the last one this conversation got, so the same <code>;fu</code> is a first follow-up to one person and a second to another. <code>&#123;&#123;since}}</code> says how long it's been since anything went to them. When a long snippet already went to the same people, the send key is held once and Keyseal says so.</p>
+<h3 id="reply-slots">Reply slots <span class="pro">Pro</span></h3>
+<p><code>&#123;&#123;reply.name}}</code>, <code>&#123;&#123;reply.date}}</code>, <code>&#123;&#123;reply.phone}}</code>, <code>&#123;&#123;reply.email}}</code>, <code>&#123;&#123;reply.link}}</code> and <code>&#123;&#123;reply.address}}</code> fill from the message you're answering: its quoted text, else the text above the field. Each goes in as a tab stop, showing the line it came from, so you can change it. A slot can also take a <code>/pattern/</code>, or a description in quotes, which Apple's on-device model answers on your Mac, never in the cloud; a value is kept only if the message has it word for word. Nothing is read in terminals, in password fields, or in a field that held a secret.</p>
+<h3 id="tripwires">Tripwires <span class="pro">Pro</span></h3>
+<p>Turn on Settings › Privacy › Tripwires, and Keyseal keeps keyed fingerprints of your sensitive snippets and sealed record values, never the values. When the clipboard holds one of them, or a password manager's hidden copy, <kbd>⌘V</kbd> in a chat, a mail or a conversation on the web is held once, with the reason. Press it again to paste, or <kbd>⎋</kbd>. A secret you pasted or typed is checked again at the send key. Never in a password field.</p>
+<h3 id="sent">Sent <span class="pro">Pro</span></h3>
+<p>Off unless you turn it on. Add the apps and sites to keep messages from in Settings › Expanding › Learn Repeated Replies In, then turn on Keep messages I send here. A message a send key or an emptied field says went is kept, sealed, on this Mac, for a year. Find one again with <kbd>⌃⌥;</kbd> or the menu bar's Find: it goes in with the name of whoever you're writing to now, and the words that differed between similar messages as tab stops. A message with a sealed value, or anything that looks like a key, is never kept. Turning it off deletes them all.</p>
+<h3 id="update-every-thread">Update every thread <span class="pro">Pro</span></h3>
+<p>When you change a snippet, such as a booking link or a price, Activity › Outdated lists the conversations that had the old text. Choose Update Every Thread… and Keyseal opens each one in turn: <kbd>⏎</kbd> types the new text in the reply box, <kbd>⌃⌥R</kbd> puts it in place of the old text, <kbd>⌃⏎</kbd> goes on to the next conversation and <kbd>⎋</kbd> skips this one. You send each one yourself.</p>
 
 <h2 id="sync-between-macs">Sync between Macs</h2>
 <p>With Pro, your Macs keep the same snippets, folders and records through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and reads the others'. Keyseal itself never connects to the network.</p>
@@ -177,32 +207,32 @@
 </div>
 
 </main>
-<footer class="wrap bottom">
+<footer class="bottom"><div class="wrap">
   <div class="cols">
-    <div><h3>Keyseal</h3><ul>
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
       <li><a href="../pricing/">Pricing</a></li>
       <li><a href="../apps/">Tested apps</a></li>
       <li><a href="../changelog/">What's new</a></li>
       <li><a href="../press/">Press</a></li>
     </ul></div>
-    <div><h3>Help</h3><ul>
-      <li><a href="../help/">Help</a></li>
+    <div data-mark="sun"><h3>Help</h3><ul>
+      <li><a href="../help/" aria-current="page">Help</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
     </ul></div>
-    <div><h3>Your data</h3><ul>
+    <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
       <li><a href="../formats/">File formats</a></li>
       <li><a href="../privacy/">Privacy</a></li>
       <li><a href="../acknowledgements/">Acknowledgements</a></li>
     </ul></div>
-    <div><h3>Buying</h3><ul>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="../terms/">Terms</a></li>
       <li><a href="../refunds/">Refunds</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
-</footer>
+</div></footer>
 </body>
 </html>

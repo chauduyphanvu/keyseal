@@ -43,20 +43,22 @@ function copyButtons() {
 
 // Interactive 4-mode hero demo: Snippets, Context Bus, AI Egress Guard, and Caret Shell.
 const snippetExamples = [
-    { before: "Please send the contract to ", trigger: ";addr", text: "14 Rue Daguerre, 75014 Paris", after: ". Thanks!" },
-    { before: "", trigger: ";mtg", text: "Hi Sam,\n\nThanks for your time today. Here's what we agreed:\n", after: "" },
-    { before: "See you then.\n", trigger: ";sig", text: "Lan Tran\nSupport lead, Northwind", after: "" },
+    { before: "Please send the contract to ", trigger: ";addr", text: "14 Rue Daguerre, 75014 Paris", after: ". Thanks!", ground: "tangerine" },
+    { before: "", trigger: ";mtg", text: "Hi Sam,\n\nThanks for your time today. Here's what we agreed:\n", after: "", ground: "cobalt" },
+    { before: "See you then.\n", trigger: ";sig", text: "Lan Tran\nSupport lead, Northwind", after: "", ground: "tangerine" },
 ];
 
 const contextExample = {
     before: "",
     trigger: ";bug",
+    ground: "jade",
     text: "### Repro\n- Branch: feat/egress-guard (a91f4c2)\n- Command: swift test (exit 1)\n- Page: https://github.com/org/app/issues/418",
     after: "",
 };
 
 const egressExample = {
     trigger: ";handoff",
+    ground: "vault",
     blockedMarker: "[BLOCKED by neverAI: click Insert redacted above]",
     raw: "Release handoff: QA token sk_live_94f2a8c1 · sam.rivera@studio.example",
     redacted: "Release handoff: QA token [REDACTED_SECRET] · [REDACTED_EMAIL]",
@@ -200,6 +202,9 @@ function heroDemo(root) {
     const tablist = root.querySelector('[role="tablist"]');
     const tabs = Array.from(root.querySelectorAll("[data-tab]"));
     const panel = root.querySelector("[data-demo-panel]");
+    const word = root.querySelector("[data-word]");
+    const wheel = root.querySelector("[data-wheel]");
+    const pause = root.querySelector("[data-demo-pause]");
     const state = root.querySelector("[data-demo-state]");
     const typed = root.querySelector(".typed");
     const marked = root.querySelector(".marked");
@@ -215,7 +220,15 @@ function heroDemo(root) {
 
     let activeTab = "snippets";
     let runID = 0;
+    let paused = reduceMotion;
+    let playing = 0;
 
+    // The page's top takes the snippet's color, as the app's window does, and the word is set as large as it fits.
+    const stage = (name, ground, letters = name, room = Math.max(3.4, name.length)) => {
+        document.body.dataset.ground = ground;
+        word.style.setProperty("--n", String(room));
+        word.textContent = letters;
+    };
     const show = (a, m = "") => {
         typed.textContent = a;
         marked.textContent = m;
@@ -224,9 +237,11 @@ function heroDemo(root) {
 
     async function animateExample(e, token) {
         if (reduceMotion) {
+            stage(e.trigger, e.ground);
             show(e.before + e.text + e.after);
             return;
         }
+        stage(e.trigger, e.ground);
         show("");
         await wait(240);
         if (token !== runID) return;
@@ -238,6 +253,7 @@ function heroDemo(root) {
         for (let n = 1; n <= e.trigger.length; n++) {
             if (token !== runID) return;
             show(e.before, e.trigger.slice(0, n));
+            stage(e.trigger, e.ground, e.trigger.slice(0, n));
             await wait(95);
         }
         await wait(550);
@@ -251,15 +267,49 @@ function heroDemo(root) {
         }
     }
 
-    async function loopSnippets(token) {
-        show(snippetExamples[0].before + snippetExamples[0].text + snippetExamples[0].after);
-        if (reduceMotion) return;
-        await wait(2000);
-        for (let i = 1; token === runID; i = (i + 1) % snippetExamples.length) {
-            await animateExample(snippetExamples[i], token);
-            if (token !== runID) return;
+    // The other triggers, to watch by choosing one: the wheel of the app's window.
+    function turn(index) {
+        playing = index;
+        wheel.replaceChildren(...[1, 2].map((step) => {
+            const other = (index + step) % snippetExamples.length;
+            const item = document.createElement("li");
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = snippetExamples[other].trigger;
+            button.addEventListener("click", () => {
+                const focused = wheel.contains(document.activeElement);
+                runID += 1;
+                setPaused(true);
+                turn(other);
+                if (focused) wheel.querySelector("button").focus();
+                animateExample(snippetExamples[other], runID);
+            });
+            item.append(button);
+            return item;
+        }));
+    }
+
+    // Once round by itself, and once more each time it's asked to play.
+    async function loopSnippets(token, from = -1) {
+        if (from < 0) {
+            const first = snippetExamples[0];
+            turn(0);
+            stage(first.trigger, first.ground);
+            show(first.before + first.text + first.after);
+            if (paused) return;
             await wait(2400);
+            if (token !== runID || paused) return;
         }
+        const first = from < 0 ? 1 : from;
+        for (let n = 0; n < snippetExamples.length; n++) {
+            const i = (first + n) % snippetExamples.length;
+            turn(i);
+            await animateExample(snippetExamples[i], token);
+            if (token !== runID || paused) return;
+            await wait(2800);
+            if (token !== runID || paused) return;
+        }
+        setPaused(true);
     }
 
     async function playContext(token) {
@@ -268,6 +318,7 @@ function heroDemo(root) {
 
     async function playEgress(token) {
         egressBanner.hidden = true;
+        stage(egressExample.trigger, egressExample.ground);
         if (reduceMotion) {
             show("Summarize this release note: ", egressExample.trigger);
             egressBanner.hidden = false;
@@ -283,6 +334,7 @@ function heroDemo(root) {
         for (let n = 1; n <= egressExample.trigger.length; n++) {
             if (token !== runID) return;
             show(prefix, egressExample.trigger.slice(0, n));
+            stage(egressExample.trigger, egressExample.ground, egressExample.trigger.slice(0, n));
             await wait(85);
         }
         await wait(350);
@@ -305,40 +357,57 @@ function heroDemo(root) {
         });
         egressBanner.hidden = true;
         pipeBar.hidden = true;
-        state.classList.remove("warn");
+        wheel.replaceChildren();
+        // Only the snippets go round by themselves, so only they have something to pause.
+        pause.hidden = name !== "snippets" || reduceMotion;
 
         if (name === "snippets") {
-            state.textContent = "Expanding";
             label.innerHTML = 'Your turn. Type <kbd>;addr</kbd>, <kbd>;mtg</kbd> or <kbd>;sig</kbd> here.';
             field.value = "";
             field.placeholder = "Please send the contract to ;addr";
             status.textContent = "This box imitates Keyseal. The real app types straight into your Mac apps.";
             loopSnippets(token);
         } else if (name === "context") {
-            state.textContent = "RAM Context Bus";
-            label.innerHTML = 'Type <kbd>;bug</kbd> to inject simulated terminal &amp; browser context.';
+            label.innerHTML = 'Your turn. Type <kbd>;bug</kbd>, with simulated context.';
             field.value = "";
             field.placeholder = "Type ;bug here";
             status.textContent = "Reads active git branch, last command, and browser URL from RAM only.";
             playContext(token);
         } else if (name === "egress") {
-            state.textContent = "chatgpt.com · Guarded";
-            state.classList.add("warn");
-            label.innerHTML = 'Simulated AI chat. Type <kbd>;handoff</kbd> or <kbd>;acct</kbd> to test Egress Guard.';
+            label.innerHTML = 'A simulated AI chat. Type <kbd>;handoff</kbd> or <kbd>;acct</kbd> here.';
             field.value = "";
             field.placeholder = "Ask ChatGPT about ;handoff";
             status.textContent = "Snippets marked sensitive or neverAI are stopped before hitting AI surfaces.";
             playEgress(token);
         } else if (name === "pipe") {
-            state.textContent = "Caret Shell";
+            stage("⌃⌥P", "slab", undefined, 5.4);
             pipeBar.hidden = false;
             show(pipeSample);
-            label.innerHTML = 'Edit the pipeline above (try <code>redact | unique | sort</code> or <code>redact | count</code>) and click Run pipe.';
+            label.innerHTML = 'Change the pipe, perhaps to <code>redact | count</code>, and run it.';
             field.value = pipeSample;
             field.placeholder = "";
             status.textContent = "Pure, deterministic transforms at your cursor, with zero shell execution risk.";
         }
     }
+
+    function setPaused(to) {
+        paused = to;
+        pause.classList.toggle("paused", to);
+        state.textContent = to ? "Play" : "Pause";
+    }
+
+    // Nothing moves under someone who's using it.
+    root.addEventListener("focusin", (e) => {
+        if (e.target.closest(".wheel, .try")) setPaused(true);
+    });
+
+    pause.addEventListener("click", () => {
+        setPaused(!paused);
+        if (!paused) {
+            runID += 1;
+            loopSnippets(runID, (playing + 1) % snippetExamples.length);
+        }
+    });
 
     tabs.forEach((t) => {
         t.addEventListener("click", () => activateTab(t.dataset.tab));
@@ -399,6 +468,12 @@ function heroDemo(root) {
             const hit = snippetExamples.find((e) => head.endsWith(e.trigger));
             if (!hit) return;
             const start = caret - hit.trigger.length;
+            // What the visitor typed stays until they ask for the next.
+            runID += 1;
+            setPaused(true);
+            turn(snippetExamples.indexOf(hit));
+            stage(hit.trigger, hit.ground);
+            show(hit.before + hit.text + hit.after);
             field.value = head.slice(0, start) + hit.text + field.value.slice(caret);
             field.selectionStart = field.selectionEnd = start + hit.text.length;
             status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
