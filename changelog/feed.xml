@@ -76,7 +76,7 @@
       <title>Keyseal 1.2.0</title>
       <link>https://keyseal.app/changelog/#v1.2.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
-      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
       <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
 <ul>
   <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
@@ -92,7 +92,7 @@
       <title>Keyseal 1.1.0</title>
       <link>https://keyseal.app/changelog/#v1.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
-      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
       <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
 <ul>
   <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
@@ -112,7 +112,7 @@
       <title>Keyseal 1.0.1</title>
       <link>https://keyseal.app/changelog/#v1.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
-      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
       <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
 <ul>
   <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>
