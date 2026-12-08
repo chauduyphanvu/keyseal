@@ -36,7 +36,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/" aria-current="page">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.0/Keyseal-2.2.0.dmg">Download</a>
   </nav>
 </div></header>
 <main id="main">
@@ -51,6 +51,8 @@
   <li><a href="#formatted-snippets">Formatted snippets</a></li>
   <li><a href="#folders">Folders</a></li>
   <li><a href="#dates-and-choices">Dates and choices</a></li>
+  <li><a href="#filters">Filters</a></li>
+  <li><a href="#only-sometimes">Only sometimes</a></li>
   <li><a href="#context-pipelines-playbooks">Context, pipelines &amp; playbooks</a></li>
   <li><a href="#delivery-chords-seals">Delivery, chords, checks, runs &amp; seals</a></li>
   <li><a href="#conversations">Conversations</a></li>
@@ -69,7 +71,7 @@
 </ul>
 
 <h2 id="keys-in-other-apps">Keys in other apps</h2>
-<p>Keyseal answers these keys in any app. Choose Keys from the menu bar panel's ••• menu (or open Settings › Expanding) to see the same list as it stands on your Mac, with what's turned off and the way to turn it on.</p>
+<p>Keyseal answers these keys in any app. Choose Keyboard Shortcuts from the menu bar panel's ••• menu (or open Settings › Expanding) to see the same list as it stands on your Mac, with what's turned off and the way to turn it on.</p>
 <table>
   <thead><tr><th scope="col">Keys</th><th scope="col">What they do</th></tr></thead>
   <tbody>
@@ -78,6 +80,7 @@
     <tr><th scope="row"><kbd>⌃⌥⌫</kbd></th><td>Later, takes the nearest expansion back out and puts its trigger back. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥F</kbd></th><td>Fills the field from your records. Twice in a row, the whole form. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥P</kbd></th><td>Pipes the selected text through Caret Shell transforms (<code>redact</code>, <code>sort</code>, <code>unique</code>, <code>slug</code>, <code>calc</code>…). <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥N</kbd></th><td>Saves the selected text as a snippet, with a trigger, without leaving the app. ⏎ saves it, ⌘⏎ saves it and opens it in Keyseal, ⎋ drops it.</td></tr>
     <tr><th scope="row"><kbd>⌃⌥E</kbd></th><td>Re-enters the last expanded template's tab stops to revise choices or placeholders. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⏎</kbd></th><td>Resumes a paused multi-field playbook after typing into a yielded field. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⏎</kbd> <kbd>⎋</kbd></th><td>While a playbook runs over a copied table, ⌃⏎ fills the next row and ⎋ stops the run. Type the playbook's trigger with the table on the clipboard. Send each row yourself. <span class="pro">Pro</span></td></tr>
@@ -90,17 +93,19 @@
     <tr><th scope="row"><kbd>↑↓</kbd> <kbd>⏎</kbd></th><td>On a choice list, ↑ and ↓ put in the previous or the next choice, and ⏎ keeps it. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>;</kbd></th><td>Type <kbd>;wifi</kbd> and a space to expand the snippet that “wifi” names. Type <kbd>;</kbd> again for the next match. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥;</kbd></th><td>Lists snippets by the name you type next, beside the caret, with nothing typed into the app. ⏎ or ⇥ types the one picked. ↑ and ↓ pick, ⌫ takes back a letter, ⎋ closes the list. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⌃⌥V</kbd></th><td>Lists what you copied lately beside the caret, newest first. Type to narrow it; ⏎ or ⇥ pastes the one picked. ↑ and ↓ pick, ⎋ closes the list. Copies are kept in memory only, never a password manager's. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥=</kbd></th><td>Works out what you type next: a sum, a time in other zones, your free times. Type <code>;;</code> for the same with the Keyseal keyboard. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃;</kbd></th><td>Edits by structure: changes what's inside quotes, brackets or a tag. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥D</kbd></th><td>Adds the next place the selected text occurs, to change them all at once. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥Z</kbd></th><td>Goes back through the drafts of the field you're in. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥B</kbd> <kbd>⌃⌥⇧B</kbd></th><td>Switches to the field's next draft. With ⇧, starts another. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥S</kbd></th><td>Saves the field's draft now. <span class="pro">Pro</span></td></tr>
-    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⌃⌥K</kbd></th><td>Takes the text the ks tool offers at the caret, all of which is shown first. With none on screen, ⌃⌥K shows what's waiting. ⎋ turns it down. <span class="pro">Pro</span></td></tr>
+    <tr><th scope="row"><kbd>⇥</kbd> <kbd>⌃⌥K</kbd></th><td>Takes the text the ks tool offers at the caret, all of which is shown first. It shows by itself when you reach a field it's for; with none on screen, ⌃⌥K shows what's waiting. ⎋ turns it down. <span class="pro">Pro</span></td></tr>
     <tr><th scope="row"><kbd>⌃⌥⇧W</kbd></th><td>Makes a playbook of what you did in the last 90 seconds. <span class="pro">Pro</span></td></tr>
   </tbody>
 </table>
 <p><kbd>;</kbd> is the leader unless you choose another in Settings › Expanding, where offering the rest of a snippet turns on and off too. <kbd>⌃⌥F</kbd> fills from the records under Records in the Snippets window. On Free, the keys marked Pro go through to the app as if Keyseal didn't know them.</p>
+<p>When you save a selection with <kbd>⌃⌥N</kbd>, Keyseal offers what in it could be a placeholder: a date within a week of today, a value from your records, the page's address or title, the name of the person you're replying to, or what you copied. Each is a chip: <kbd>⇥</kbd> moves between them and <kbd>Space</kbd> turns one on or off. What's on is saved as its placeholder. Sealed values and ones that look like a secret are never offered.</p>
 
 <h2 id="languages-and-input-sources">Languages and input sources</h2>
 <p>Snippets can hold text in any language and script. Keyseal types the characters on your keyboard layout with their own keys and sends the rest as text, so a snippet in Japanese, Chinese, Korean or Russian comes out the same on any layout. Triggers can use any letters too: on a Cyrillic layout, a trigger such as <code>спс</code> follows the same rules as a Latin one, and waits for a space. A trigger written in lowercase that starts with a letter expands in any case, and a capital you type carries over to plain text: <code>omw</code> typed as <code>Omw</code> types “On my way”, and as <code>OMW</code> “ON MY WAY”.</p>
@@ -117,7 +122,7 @@
   <li><a href="../keyboard-maestro-alternative/">From Keyboard Maestro</a></li>
   <li><a href="../apple-text-replacement/">Why not Apple's Text Replacement?</a></li>
 </ul>
-<p>From anything else: export your snippets as CSV with a trigger and a text column, then choose Import › From File… in the ••• menu at the bottom of Keyseal's window. Keyseal shows what it found before anything is added.</p>
+<p>From anything else: export your snippets as CSV with a trigger and a text column, then choose File › Import › From File… in the menu bar. Keyseal shows what it found before anything is added.</p>
 <p>Groups come along as folders: a TextExpander group, a Keyboard Maestro macro group, an Alfred collection or an Espanso file becomes a folder with its name, and a file with no groups goes into a folder named after it. A CSV can name each snippet's folder in a <code>folder</code> column. Uncheck “Into folders” before importing to keep them out of any.</p>
 
 <h2 id="formatted-snippets">Formatted snippets</h2>
@@ -125,29 +130,60 @@
 <p>A formatted snippet is pasted rather than typed, so the app gets the formatting, and Keyseal puts your clipboard back right after. A snippet that includes the clipboard is pasted the same way. An app that takes only plain text gets the text, without the pictures. Pictures on the web aren't fetched when you paste a web page's text in: copy the picture itself and paste that. Formatted snippets can't be sensitive, since sensitive text is never pasted. Formatting is part of Pro.</p>
 
 <h2 id="folders">Folders</h2>
-<p>Each snippet can be in one folder. Make one with + at the end of the strip under your snippets, then drag snippets onto its name, or use Move to in the bar under several selected snippets, in a snippet's right-click menu, or in the folder menu above its trigger. Each folder has a color, and the window takes it whenever one of its snippets is shown. A folder's own right-click menu changes its color, renames it, turns all its snippets on or off at once, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
+<p>Each snippet can be in one folder. Make one with New Folder in the sidebar, then drag snippets onto its name there, or use Move to in the bar under several selected snippets or in a snippet's right-click menu, or choose its Folder in the snippet's editor. Each folder has a color, and the window takes it whenever one of its snippets is shown. A folder's right-click menu in the sidebar changes its color, renames it, turns all its snippets on or off at once, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
 <p>Several snippets can share a trigger when each is kept to different apps or sites, so <code>;sig</code> can type one signature in Mail and another in Slack. The one kept to the app in front types, else the one kept to the page's site in a browser, else the one kept nowhere. The editor names the others and where they type. Keeping a snippet to some apps or sites is part of Pro.</p>
 
 <h2 id="dates-and-choices">Dates and choices</h2>
 <p><code>&#123;&#123;date}}</code> types today's date. Add days, weeks, months or years after <code>date</code>: <code>&#123;&#123;date +1d}}</code> is tomorrow, <code>&#123;&#123;date -1w}}</code> a week ago, and <code>&#123;&#123;date +1M:yyyy-MM}}</code> next month, in a format of your own. <code>&#123;&#123;time +2h}}</code> is the time in two hours. The letters are <code>y</code>, <code>M</code> for months, <code>w</code>, <code>d</code>, <code>wd</code> for workdays, <code>h</code>, <code>m</code> for minutes, and <code>s</code>. Workdays pass over the weekend, as your region has it: from a Friday, <code>&#123;&#123;date +1wd}}</code> is Monday. Keyseal doesn't know holidays, so they count as workdays. <code>&#123;&#123;date fri}}</code> is the next Friday, never today, and <code>&#123;&#123;date next fri}}</code> the Friday after that. Write a day with its first three letters or in full; it takes a format, as in <code>&#123;&#123;date fri:EEEE d MMM}}</code>, but not an offset. Date, above a snippet's text, puts one in; click it there to change it.</p>
 <p>A tab stop can offer choices: <code>&#123;&#123;1:Hi|Hello|Dear}}</code> puts in Hi, selected. Press ↓ or ↑ for the next or previous choice, Tab or Return to keep it and move on, or type over it. A choice can be empty, as in <code>Vu&#123;&#123;1:|, Jr.}}</code>. Choice, above a snippet's text, adds one; click it there to change the choices. Choice lists are part of Pro.</p>
+<p id="counters"><code>&#123;&#123;counter invoice}}</code> types the next number of a counter called invoice: 1, then 2, and so on. An example says how its numbers look: <code>&#123;&#123;counter invoice:INV-0001}}</code> starts at INV-0001, then types INV-0002, and after INV-9999 goes on to INV-10000. The first example sets how a counter looks; one written another way in another snippet is typed the first way, and the editor says so. A number is used only when the text goes in: an expansion that doesn't happen, or that <kbd>⌫</kbd> takes straight back, uses none, and the preview, Try It, real values and <code>ks expand</code> show the next number without using it. The same counter twice in one snippet types one number. Records lists your counters, and you can change the next number there. Two Macs that expand before sync catches up can type the same number. Counters are part of Pro.</p>
 <p>In a terminal, a terminal inside VS Code or a similar editor, or a remote screen, tab stops can't be reached once the text is in. There a snippet with tab stops opens a small form beside the caret first: fill it in and press <kbd>⏎</kbd> to type the finished text, or <kbd>⎋</kbd> to leave the trigger as you typed it.</p>
 <p><code>&#123;&#123;snippet ;sig}}</code> puts in the snippet whose trigger is <code>;sig</code>, as its text is when you expand, so a change to it reaches every snippet that puts it in. Its placeholders work as they do on their own. Its tab stops come after those of the text around it, in the order the snippets are put in. Of several <code>&#123;&#123;cursor}}</code> marks, the one in the outermost snippet counts, and of those the first. A snippet put in can put in others, up to four deep. One that's off, or kept to other apps, still goes in. A sensitive one asks for Touch ID and makes the whole text typed, never pasted, so a formatted snippet can't put one in. When snippets put each other in, nothing expands and Keyseal says why beside the cursor. When the trigger names no snippet, <code>&#123;&#123;snippet …}}</code> is typed as you wrote it, and the editor says so under the text. Another snippet, under Insert above a snippet's text, puts one in, and changing a snippet's trigger changes the snippets that put it in.</p>
 
+<h2 id="filters">Filters</h2>
+<p>A filter after a bar changes a value before it's typed: <code>&#123;&#123;title | slug}}</code> types the page's title as <code>my-page-title</code>. Filters run left to right, so <code>&#123;&#123;clipboard | lines | sort | join ", "}}</code> puts the clipboard's lines in order on one line. When a filter can't read its text, as <code>calc</code> can't read words, the value becomes a tab stop to fill in. Every filter works in <kbd>⌃⌥P</kbd> too, on the text you select. Filters are part of Pro.</p>
+<ul>
+  <li><strong>Letters and length:</strong> <code>lower</code>, <code>upper</code>, <code>title</code>, <code>sentence</code>, <code>camel</code>, <code>snake</code>, <code>kebab</code>, <code>slug</code> and <code>trim</code>. <code>truncate 40</code> leaves text of 40 characters or fewer alone, and cuts longer text after its last whole word, with … after it. <code>pad 6 0</code> puts zeros on the left until there are six characters; without a character it pads with spaces.</li>
+  <li><strong>Patterns:</strong> <code>extract /\d+/</code> keeps every match, one to a line. <code>replace /-/ /</code> changes every match, here each dash to a space. In the new text, <code>$1</code> is what the pattern's first brackets matched, so <code>replace /(\w+)@(\w+)/$2/</code> leaves the part after each @. A pattern that takes too long fails rather than hold up your typing.</li>
+  <li><strong>Lines:</strong> <code>lines</code>, <code>split ","</code>, <code>join ", "</code>, <code>sort</code> (<code>-n</code> for numbers, <code>-r</code> for the other way), <code>reverse</code>, <code>unique</code> and <code>count</code>. <code>first</code> and <code>last</code> keep one line, and <code>nth 2</code> the second. Empty lines don't count.</li>
+  <li><strong>JSON and tables:</strong> <code>json .items[0].id</code> takes one value out of JSON: a key after each dot, and a place in a list in brackets, counted from 0. Text comes out without its quotes, and a list or an object on one line. <code>jsonfmt</code> lays JSON out, <code>jsonmin</code> puts it on one line, <code>mdtable</code> makes rows into a Markdown table, and <code>sqlin</code> makes lines into a SQL IN list.</li>
+  <li><strong>Links and codes:</strong> <code>urlencode</code> makes text safe in a link, so <code>https://www.google.com/search?q=&#123;&#123;selection | urlencode}}</code> searches for what you selected. <code>urldecode</code> undoes it. <code>base64</code> and <code>unbase64</code> do the same for Base64. <code>cleanurl</code> takes the tracking out of a link, and <code>shellquote</code> quotes text for the terminal.</li>
+  <li><strong>Everything else:</strong> <code>calc</code> works out a sum, <code>tz ET UTC</code> gives a time in other zones, <code>redact</code> hides secrets, email addresses and phone numbers, and <code>wrap quote</code> starts each line with &gt; as a reply does.</li>
+</ul>
+<p><code>default "no ticket"</code> types its text when there's nothing else to type: the value is missing, a filter before it found nothing, or the text is only spaces. So <code>&#123;&#123;clip.ticket | default "no ticket"}}</code> types no ticket rather than leave a tab stop. Filters after it work on its text.</p>
+<p>A tab stop typed again can have filters too. In <code>&#123;&#123;1:Title}} &#123;&#123;1 | slug}}</code>, typing Dark Mode in the stop makes the second place dark-mode when you press <kbd>Tab</kbd> or <kbd>Return</kbd>, as a stop's other places always change. The first place always keeps what you type, so filters go on the places after it. When a filter can't read what you typed, its place stays empty.</p>
+<p id="saved-transforms">Filters that work in <kbd>⌃⌥P</kbd> can be saved as a transform: press <kbd>⌘S</kbd> once they've run, type a name such as jira and press <kbd>⏎</kbd>. Then <code>@jira</code> stands for them, in <kbd>⌃⌥P</kbd> and after a bar in a snippet, as in <code>&#123;&#123;clipboard | @jira}}</code>. Type <code>@</code> in <kbd>⌃⌥P</kbd> to list your saved transforms: ↑ and ↓ pick one, <kbd>⏎</kbd> fills it in, and <kbd>⌘⌫</kbd> pressed twice deletes it. Saving over a name, or deleting one, first says how many snippets use it. A saved transform can't use another. A name nothing is saved as is typed as written, and the editor says so under the text. When no list is showing, ↑ and ↓ bring back the last 20 filters that went in, until Keyseal locks. Saved transforms sync with your snippets, and a JSON export writes them, but importing one never brings them in.</p>
+
+<h2 id="only-sometimes">Only sometimes</h2>
+<p>Text between <code>&#123;&#123;if …}}</code> and <code>&#123;&#123;end}}</code> goes out only when what follows <code>if</code> holds. Text after an <code>&#123;&#123;else}}</code> goes out when it doesn't: <code>&#123;&#123;if app Slack}}Thanks!&#123;&#123;else}}Thank you.&#123;&#123;end}}</code>. Only the text that goes out is typed, with only its tab stops. A section can hold another, up to four deep, and a snippet put in can have sections of its own. Only sometimes, under Insert above a snippet's text, puts one in.</p>
+<ul>
+  <li><code>flag draft</code> holds when the snippet is run with <code>--draft</code>, and <code>arg 1</code> when it's given a first argument.</li>
+  <li>A value, written as its placeholder is, holds when it has text that isn't only spaces: <code>clip.ticket</code>, <code>url</code>, <code>selection</code>, <code>me.email</code> or <code>window "Order ID"</code>. A pattern or filters after it count, so <code>&#123;&#123;if url /#(\d+)/}}</code> holds only when the address has a number after #.</li>
+  <li><code>app Slack</code> holds in the app with that name, or with that bundle ID, as in <code>app com.tinyspeck.slackmacgap</code>. <code>site github.com</code> holds on that site and its subdomains.</li>
+  <li><code>day mon,fri</code> holds on those days, <code>workday</code> on a workday and <code>weekend</code> on the weekend, as your region has them.</li>
+  <li><code>not</code> before any of these turns it around, as in <code>&#123;&#123;if not weekend}}</code>.</li>
+</ul>
+<p>Which text goes out is settled before anything is typed, so a condition can't read a tab stop yet. An <code>&#123;&#123;if}}</code> without its <code>&#123;&#123;end}}</code>, or an <code>&#123;&#123;else}}</code> or <code>&#123;&#123;end}}</code> on its own, makes every one of them in the text typed as written, and the editor says why under the text. A section on the app or the site is part of Pro, and so is one on a value that's part of Pro.</p>
+
 <h2 id="context-pipelines-playbooks">Context, pipelines &amp; playbooks</h2>
-<p>Pro adds six local-first workflow primitives that run without cloud services or arbitrary shell execution:</p>
+<p>Pro adds seven local-first workflow primitives that run without cloud services or arbitrary shell execution:</p>
 <ul>
   <li><strong>Caret Shell (<kbd>⌃⌥P</kbd>):</strong> Select text in any app and transform it in place with deterministic stages such as <code>redact | extract /id=(\d+)/ | unique | sort -n</code>, <code>sqlIn</code>, <code>mdTable</code>, <code>jsonFmt</code>, <code>cleanURL</code>, <code>calc</code>, or time zones.</li>
   <li><strong>Ambient Context Bus:</strong> Reference RAM-only desktop context in templates, such as <code>&#123;&#123;term.branch}}</code>, <code>&#123;&#123;term.sha}}</code>, <code>&#123;&#123;term.cmd}}</code>, <code>&#123;&#123;term.exit}}</code>, and <code>&#123;&#123;last.browser.url | cleanurl}}</code>. Context frames are never written to disk.</li>
   <li><strong>Egress Guard &amp; Semantic Formatting:</strong> Turn on Semantic Formatting to write snippets in Markdown and emit natively per destination. Set an egress rule (<code>neverAI</code>, <code>neverWeb</code>, or internal-only hosts/apps) so sensitive text is intercepted with a one-click Redact option before landing in AI chats or browsers.</li>
   <li><strong>Multi-Field Playbooks:</strong> Build form workflows under Playbooks that assert the active site, capture field values, fill multiple controls, choose dropdown options, and yield for human input (resume with <kbd>⌃⏎</kbd>).</li>
   <li><strong>Drift Detection &amp; Live Re-entry (<kbd>⌃⌥E</kbd>):</strong> Activity › Outdated highlights places where an older version of a snippet or record attribute was emitted (tracked via keyed hashes, never text). Press <kbd>⌃⌥E</kbd> after an expansion to jump back into its tab stops.</li>
+  <li><strong>ks and AI agents:</strong> With Command-line access on (Settings › Expanding › At the Caret), <code>ks stage --wait</code> and an agent's <code>proposal_status</code> learn whether you took what they offered, turned it down, or let it run out. A token from Copy Token That Can Suggest Snippets lets them suggest snippets with <code>ks propose</code> or <code>propose_snippet</code>: each waits in the menu bar panel, where Review… shows all of its text, and nothing is added until you save it. One that presses Return or Tab, reads the screen or puts in a sensitive snippet arrives turned off.</li>
   <li><strong>Git Project Overlays:</strong> Place a <code>.keyseal/</code> folder (with <code>manifest.yaml</code> and <code>.ks</code> snippet files) in a repository to mount project-specific triggers with explicit least-privilege capability approval.</li>
 </ul>
 
 <h2 id="delivery-chords-seals">Delivery, chords, checks, runs and seals</h2>
 <h3 id="delivery">When an app loses keys</h3>
 <p>After each typed expansion Keyseal reads the field back. If characters are missing, doubled or out of order, it types the text again over the damaged copy at a slower pace, and from then on types at that pace in that app. Recent marks the expansion as typed again, or says it didn't arrive. Nothing is repaired if you've typed since, in a password field, in a password manager, or for a sensitive snippet. If the first few characters themselves were lost, Keyseal can't tell where its text begins, so it tells you and leaves the field as it is. Turn the check off in Settings › Expanding › Delivery, where Forget also clears what Keyseal has learned about each app.</p>
+<h3 id="how-it-went">How it went</h3>
+<p>In Activity, the chevron on an expansion shows how it went: which of the snippets sharing its trigger went in and why, the snippets it put in, what each placeholder read and what each filter made of it, which found nothing and became tab stops, whether it was typed or pasted and why, how its line breaks went, and how long anything waited. Keyseal keeps the last 20, in memory only, and forgets them when your Mac locks or Keyseal stops. Sealed values and anything that looks like a secret show as •••.</p>
+<h3 id="real-values">Real values</h3>
+<p>In the Try It field under a snippet's text, choose Real Values and an app or site to see what its trigger would do there with what this Mac knows now: what you copied last, your records and entities, the page, mail and terminal you were in before Keyseal, and words you type after the trigger. It shows which of the snippets sharing the trigger would go in, whether it would be typed or pasted and why, how its line breaks would go, and which placeholders find nothing and would become tab stops. Nothing is typed anywhere. A sensitive snippet asks for Touch ID first, and sealed values show as ••• until Touch ID opens them.</p>
 <h3 id="chords">Chords <span class="pro">Pro</span></h3>
 <p>In a snippet's editor, choose Chord and type two to four keys, such as <kbd>j</kbd><kbd>k</kbd>. Pressing them at the same moment types the snippet; pressing them one after the other types the letters as usual. A snippet can have a chord, a trigger, or both. Keyseal refuses pairs that are often typed in a row, such as <kbd>t</kbd><kbd>h</kbd>, and keys another chord already uses. Typing a chord's first key shows up about three hundredths of a second late, which is how long Keyseal waits for the rest.</p>
 <h3 id="counterparty-check">The counterparty check <span class="pro">Pro</span></h3>
@@ -202,8 +238,8 @@
 </ul>
 
 <h2 id="still-stuck">Still stuck?</h2>
-<p>Write to <a href="mailto:support@keyseal.app">support@keyseal.app</a>. If Keyseal isn't expanding somewhere, add what Copy Diagnostics gives you: it's in Keyseal's Settings under License, and shows you everything it copies. It never holds your snippets or what you type.</p>
-<p>For anything else, from a bug to an idea, <a href="../feedback/">send feedback</a>. Settings › License › Send Feedback opens that page with your versions filled in.</p>
+<p>Write to <a href="mailto:support@keyseal.app">support@keyseal.app</a>. If Keyseal isn't expanding somewhere, add what Copy Diagnostics gives you: it's in Keyseal's Settings under Pro &amp; License, and shows you everything it copies. It never holds your snippets or what you type.</p>
+<p>For anything else, from a bug to an idea, <a href="../feedback/">send feedback</a>. Settings › Pro &amp; License › Send Feedback opens that page with your versions filled in.</p>
 </div>
 
 </main>

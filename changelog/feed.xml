@@ -7,6 +7,26 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.2.0</title>
+      <link>https://keyseal.app/changelog/#v2.2.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.0</guid>
+      <pubDate>Tue, 08 Dec 2026 13:22:28 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.2 has a calmer window with a sidebar, conditions and counters in snippets, your recent copies at the caret, and a way for AI agents to hand you text. ⌘5, ⌘6 and ⌘7 are now Activity, Places and Keys.</p>
+<ul>
+  <li>A new window: a sidebar holds the rooms, your folders with their counts, and the on/off switch. The toolbar holds search, ⌘K and New. ⌘1 to ⌘7 follow the sidebar.</li>
+  <li>Conditions: <code>&#123;&#123;if …}}…&#123;&#123;else}}…&#123;&#123;end}}</code> picks text by a flag, the app, the site, the day, or whether a value is there, before anything is typed.</li>
+  <li>Counters (Pro): <code>&#123;&#123;counter invoice:INV-0001}}</code> types the next number in the example's format. It's used only when the text lands, given back when you take the expansion back, and editable in Records.</li>
+  <li>More filters (Pro): replace, json, urlencode, base64, first, last, nth, truncate, pad and default. A tab stop's later copies take filters too: <code>&#123;&#123;1 | slug}}</code>. ⌃⌥P keeps a history and saves pipelines by name.</li>
+  <li>⌃⌥V (Pro) lists your last 20 copies beside the caret.</li>
+  <li>How It Went: in Activity, each expansion shows why it went the way it did. It's kept in memory only.</li>
+  <li>Replace in Snippets (⌥⌘F) changes text across the library in one undo step. ⌃⌥N saves selected text as a snippet from any app. Pick-a-day tab stops: <code>&#123;&#123;1:date +1wd..+5wd}}</code> steps through days with ↓.</li>
+  <li>AI agents: <code>ks</code> ships inside Keyseal. <code>ks mcp</code> lets Claude Code, Claude Desktop or Cursor read the field and stage text beside your caret. Nothing goes in until you press Tab or ⌃⌥K.</li>
+  <li>Shortcuts: Get Snippet Text, Type Snippet, Find Snippets, New Snippet, Pause and Resume.</li>
+  <li>Tab stops in editors that draw their own text, such as Sublime Text, open the small form beside the caret. In Obsidian they now start on every line of a note.</li>
+  <li>Also: VNI on the Keyseal keyboard. Secure Input names the app holding it. JSON export keeps more, and TextExpander imports convert more codes. Playbooks, entities and records can be undone. The editor is faster with large libraries.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.1.0</title>
       <link>https://keyseal.app/changelog/#v2.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.1.0</guid>
@@ -56,7 +76,7 @@
       <title>Keyseal 1.2.0</title>
       <link>https://keyseal.app/changelog/#v1.2.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
-      <pubDate>Sat, 28 Nov 2026 12:29:38 -0500</pubDate>
+      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
       <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
 <ul>
   <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
@@ -72,7 +92,7 @@
       <title>Keyseal 1.1.0</title>
       <link>https://keyseal.app/changelog/#v1.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
-      <pubDate>Sat, 05 Dec 2026 17:52:17 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
       <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
 <ul>
   <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
@@ -92,7 +112,7 @@
       <title>Keyseal 1.0.1</title>
       <link>https://keyseal.app/changelog/#v1.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
-      <pubDate>Sat, 05 Dec 2026 17:52:17 +0000</pubDate>
+      <pubDate>Tue, 08 Dec 2026 15:23:31 +0000</pubDate>
       <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
 <ul>
   <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>

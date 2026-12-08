@@ -36,7 +36,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.0/Keyseal-2.2.0.dmg">Download</a>
   </nav>
 </div></header>
 <main id="main">
@@ -44,6 +44,22 @@
 <h1>What's new</h1>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.2.0"><h2>2.2.0</h2>
+<p>Keyseal 2.2 has a calmer window with a sidebar, conditions and counters in snippets, your recent copies at the caret, and a way for AI agents to hand you text. ⌘5, ⌘6 and ⌘7 are now Activity, Places and Keys.</p>
+<ul>
+  <li>A new window: a sidebar holds the rooms, your folders with their counts, and the on/off switch. The toolbar holds search, ⌘K and New. ⌘1 to ⌘7 follow the sidebar.</li>
+  <li>Conditions: <code>&#123;&#123;if …}}…&#123;&#123;else}}…&#123;&#123;end}}</code> picks text by a flag, the app, the site, the day, or whether a value is there, before anything is typed.</li>
+  <li>Counters (Pro): <code>&#123;&#123;counter invoice:INV-0001}}</code> types the next number in the example's format. It's used only when the text lands, given back when you take the expansion back, and editable in Records.</li>
+  <li>More filters (Pro): replace, json, urlencode, base64, first, last, nth, truncate, pad and default. A tab stop's later copies take filters too: <code>&#123;&#123;1 | slug}}</code>. ⌃⌥P keeps a history and saves pipelines by name.</li>
+  <li>⌃⌥V (Pro) lists your last 20 copies beside the caret.</li>
+  <li>How It Went: in Activity, each expansion shows why it went the way it did. It's kept in memory only.</li>
+  <li>Replace in Snippets (⌥⌘F) changes text across the library in one undo step. ⌃⌥N saves selected text as a snippet from any app. Pick-a-day tab stops: <code>&#123;&#123;1:date +1wd..+5wd}}</code> steps through days with ↓.</li>
+  <li>AI agents: <code>ks</code> ships inside Keyseal. <code>ks mcp</code> lets Claude Code, Claude Desktop or Cursor read the field and stage text beside your caret. Nothing goes in until you press Tab or ⌃⌥K.</li>
+  <li>Shortcuts: Get Snippet Text, Type Snippet, Find Snippets, New Snippet, Pause and Resume.</li>
+  <li>Tab stops in editors that draw their own text, such as Sublime Text, open the small form beside the caret. In Obsidian they now start on every line of a note.</li>
+  <li>Also: VNI on the Keyseal keyboard. Secure Input names the app holding it. JSON export keeps more, and TextExpander imports convert more codes. Playbooks, entities and records can be undone. The editor is faster with large libraries.</li>
+</ul>
+</section>
 <section class="release" id="v2.1.0"><h2>2.1.0</h2>
 <p>Keyseal 2.1 has a new look, opens as an ordinary windowed app, and adds five tools for the conversations you write in. The first time you open it, a note shows where things moved.</p>
 <ul>

@@ -3,6 +3,31 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.2.0</title>
+            <pubDate>Tue, 08 Dec 2026 13:22:28 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>9</sparkle:version>
+            <sparkle:shortVersionString>2.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Keyseal 2.2 has a calmer window with a sidebar, conditions and counters in snippets, your recent copies at the caret, and a way for AI agents to hand you text. ⌘5, ⌘6 and ⌘7 are now Activity, Places and Keys.</p>
+<ul>
+  <li>A new window: a sidebar holds the rooms, your folders with their counts, and the on/off switch. The toolbar holds search, ⌘K and New. ⌘1 to ⌘7 follow the sidebar.</li>
+  <li>Conditions: <code>&#123;&#123;if …}}…&#123;&#123;else}}…&#123;&#123;end}}</code> picks text by a flag, the app, the site, the day, or whether a value is there, before anything is typed.</li>
+  <li>Counters (Pro): <code>&#123;&#123;counter invoice:INV-0001}}</code> types the next number in the example's format. It's used only when the text lands, given back when you take the expansion back, and editable in Records.</li>
+  <li>More filters (Pro): replace, json, urlencode, base64, first, last, nth, truncate, pad and default. A tab stop's later copies take filters too: <code>&#123;&#123;1 | slug}}</code>. ⌃⌥P keeps a history and saves pipelines by name.</li>
+  <li>⌃⌥V (Pro) lists your last 20 copies beside the caret.</li>
+  <li>How It Went: in Activity, each expansion shows why it went the way it did. It's kept in memory only.</li>
+  <li>Replace in Snippets (⌥⌘F) changes text across the library in one undo step. ⌃⌥N saves selected text as a snippet from any app. Pick-a-day tab stops: <code>&#123;&#123;1:date +1wd..+5wd}}</code> steps through days with ↓.</li>
+  <li>AI agents: <code>ks</code> ships inside Keyseal. <code>ks mcp</code> lets Claude Code, Claude Desktop or Cursor read the field and stage text beside your caret. Nothing goes in until you press Tab or ⌃⌥K.</li>
+  <li>Shortcuts: Get Snippet Text, Type Snippet, Find Snippets, New Snippet, Pause and Resume.</li>
+  <li>Tab stops in editors that draw their own text, such as Sublime Text, open the small form beside the caret. In Obsidian they now start on every line of a note.</li>
+  <li>Also: VNI on the Keyseal keyboard. Secure Input names the app holding it. JSON export keeps more, and TextExpander imports convert more codes. Playbooks, entities and records can be undone. The editor is faster with large libraries.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.0/Keyseal-2.2.0.dmg" length="19509115" type="application/octet-stream" sparkle:edSignature="+NMTT7zCT952sjaKBUCNfCuK00Rf5y5YIFNQ0m0Gnm0Afp/F4Zw4Ff4rF6gs9W+lUAjHFRxVUCCkF10matQiCA=="/>
+        </item>
+        <item>
             <title>2.1.0</title>
             <pubDate>Sat, 05 Dec 2026 16:56:24 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -57,27 +82,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg" length="10507434" type="application/octet-stream" sparkle:edSignature="U1BjPEabYssKhC4JCTcuiVBv1/jwekhs+P/4rtLJXWd4pgzgExk7pobbjqVNEz0NwUw0P7vlQ5iZtou2k7Q0CQ=="/>
-        </item>
-        <item>
-            <title>1.2.0</title>
-            <pubDate>Sat, 28 Nov 2026 12:29:38 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
-<ul>
-  <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
-  <li>Editor: glanceable rule pills, a labeled insert bar for dates, tab stops, and the clipboard, bordered template chips, on-demand preview, and a compact Try it rail at the bottom.</li>
-  <li>Records: a contact-card header with click-to-rename keys, single-line rows with one-click copyable tokens and popover options, and a Form Fill Preview that fits above the fold.</li>
-  <li>Activity &amp; Menu Bar: scannable app-icon timelines, structured miss cards, an elevated 14-day insights panel, and a cleaner menu bar drawer with one-click new snippet creation.</li>
-  <li>Settings &amp; Setup: consolidated from eight panes into five (General, Expanding, Privacy, Sync, License) with status pills and on-demand ⓘ explanations, plus a four-step first-run flow.</li>
-  <li>Caret panels: crisper borders and dividers, higher contrast on dark surfaces, and a Touch ID pill marking sealed values in Form Fill offers.</li>
-  <li>⌃⌥F wakes web accessibility on demand in browsers, scopes form fill to the active form, and reads web labels reliably.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v1.2.0/Keyseal-1.2.0.dmg" length="5614179" type="application/octet-stream" sparkle:edSignature="QL5d+DCLK0pmxrXwdQe0G4aoLhLnGfVmsLdbS4tRpf0qhLjRhrmFycnZ6d8M47ybpX2QA0bIl7WCZCJ3cU/cBw=="/>
         </item>
     </channel>
 </rss>
