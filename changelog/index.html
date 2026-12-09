@@ -36,7 +36,7 @@
     <a class="hide-narrow" href="../apps/">Tested apps</a>
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.0/Keyseal-2.2.0.dmg">Download</a>
+    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg">Download</a>
   </nav>
 </div></header>
 <main id="main">
@@ -44,6 +44,16 @@
 <h1>What's new</h1>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.2.1"><h2>2.2.1</h2>
+<p>Fixes for snippets with a cursor, which could leave the caret or the text wrong outside Try It.</p>
+<ul>
+  <li>The caret lands at <code>&#123;&#123;cursor}}</code> in Obsidian, VS Code, Antigravity and other apps built on Chromium. When Keyseal pasted there, it was left at the end.</li>
+  <li>Text with line breaks goes into Obsidian, Bear, iA Writer, Linear, Zed, the VS Code family and GitHub, GitLab and Jira pages as written. Typed line by line, those editors continued lists (“2. 2. two”) and the caret missed its place.</li>
+  <li>Line breaks no longer send a message early. A web page's message, chat, prompt or comment box gets ⇧⏎, and so do ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Poe and DeepSeek.</li>
+  <li>In terminals such as Ghostty, dashes, curly quotes and other characters typed with ⌥ arrive. Claude Code used to drop them, and the caret ended up early.</li>
+  <li>A key typed right after a trigger lands after the pasted text, not before it.</li>
+</ul>
+</section>
 <section class="release" id="v2.2.0"><h2>2.2.0</h2>
 <p>Keyseal 2.2 has a calmer window with a sidebar, conditions and counters in snippets, your recent copies at the caret, and a way for AI agents to hand you text. ⌘5, ⌘6 and ⌘7 are now Activity, Places and Keys.</p>
 <ul>

@@ -7,6 +7,20 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.2.1</title>
+      <link>https://keyseal.app/changelog/#v2.2.1</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.1</guid>
+      <pubDate>Wed, 09 Dec 2026 17:40:05 -0500</pubDate>
+      <description><![CDATA[<p>Fixes for snippets with a cursor, which could leave the caret or the text wrong outside Try It.</p>
+<ul>
+  <li>The caret lands at <code>&#123;&#123;cursor}}</code> in Obsidian, VS Code, Antigravity and other apps built on Chromium. When Keyseal pasted there, it was left at the end.</li>
+  <li>Text with line breaks goes into Obsidian, Bear, iA Writer, Linear, Zed, the VS Code family and GitHub, GitLab and Jira pages as written. Typed line by line, those editors continued lists (“2. 2. two”) and the caret missed its place.</li>
+  <li>Line breaks no longer send a message early. A web page's message, chat, prompt or comment box gets ⇧⏎, and so do ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Poe and DeepSeek.</li>
+  <li>In terminals such as Ghostty, dashes, curly quotes and other characters typed with ⌥ arrive. Claude Code used to drop them, and the caret ended up early.</li>
+  <li>A key typed right after a trigger lands after the pasted text, not before it.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.2.0</title>
       <link>https://keyseal.app/changelog/#v2.2.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.0</guid>
@@ -55,7 +69,7 @@
       <title>Keyseal 2.0.1</title>
       <link>https://keyseal.app/changelog/#v2.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.0.1</guid>
-      <pubDate>Sun, 29 Nov 2026 14:20:48 -0500</pubDate>
+      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
       <description><![CDATA[<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
 <ul>
   <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
@@ -76,7 +90,7 @@
       <title>Keyseal 1.2.0</title>
       <link>https://keyseal.app/changelog/#v1.2.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
-      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
       <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
 <ul>
   <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
@@ -92,7 +106,7 @@
       <title>Keyseal 1.1.0</title>
       <link>https://keyseal.app/changelog/#v1.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
-      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
       <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
 <ul>
   <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
@@ -112,7 +126,7 @@
       <title>Keyseal 1.0.1</title>
       <link>https://keyseal.app/changelog/#v1.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
-      <pubDate>Tue, 08 Dec 2026 21:25:42 +0000</pubDate>
+      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
       <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
 <ul>
   <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>

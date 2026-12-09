@@ -3,6 +3,25 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.2.1</title>
+            <pubDate>Wed, 09 Dec 2026 17:40:05 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>2.2.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Fixes for snippets with a cursor, which could leave the caret or the text wrong outside Try It.</p>
+<ul>
+  <li>The caret lands at <code>&#123;&#123;cursor}}</code> in Obsidian, VS Code, Antigravity and other apps built on Chromium. When Keyseal pasted there, it was left at the end.</li>
+  <li>Text with line breaks goes into Obsidian, Bear, iA Writer, Linear, Zed, the VS Code family and GitHub, GitLab and Jira pages as written. Typed line by line, those editors continued lists (“2. 2. two”) and the caret missed its place.</li>
+  <li>Line breaks no longer send a message early. A web page's message, chat, prompt or comment box gets ⇧⏎, and so do ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Poe and DeepSeek.</li>
+  <li>In terminals such as Ghostty, dashes, curly quotes and other characters typed with ⌥ arrive. Claude Code used to drop them, and the caret ended up early.</li>
+  <li>A key typed right after a trigger lands after the pasted text, not before it.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg" length="19540288" type="application/octet-stream" sparkle:edSignature="YWa2sjAedacwobLiu9Oz8vR18cz2XL92ckB/6tsJgdXkxpy/QYIxvSfCv/BmnP0nDUi7uXZyreirIq5tYGtNCg=="/>
+        </item>
+        <item>
             <title>2.2.0</title>
             <pubDate>Tue, 08 Dec 2026 13:22:28 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -56,32 +75,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.1.0/Keyseal-2.1.0.dmg" length="14526587" type="application/octet-stream" sparkle:edSignature="NjGEb1g1EBbd3/EZaz9dcKs280PBnMOBAtKoCCwj88DXwTmgf7CqRapzvYb67PYmt6uz5MCr7LU2ScEv7oANDQ=="/>
-        </item>
-        <item>
-            <title>2.0.1</title>
-            <pubDate>Sun, 29 Nov 2026 14:20:48 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>2.0.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
-<ul>
-  <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
-  <li>Chords: give a snippet two to four keys, press them together, and it types with no trigger to erase.</li>
-  <li>Counterparty check: when one client's details are about to go to another, the send key is held once and Keyseal says why. Press it again to send.</li>
-  <li>Runs: type a playbook's trigger with a table on the clipboard, and it fills the form one row at a time. You send each row; ⌃⏎ fills the next.</li>
-  <li>Wax seals: a snippet can sign what it types. The reader checks the text at keyseal.app/verify, against your domain's DNS record or your key's fingerprint.</li>
-  <li>Sealed tap (off by default, new): the keyboard is watched from a helper that can't reach the network or write files, and Keyseal itself sees only which trigger was typed. Turn it on in Settings › Privacy.</li>
-  <li>Caret Shell (⌃⌥P) pipes the selection through transforms such as redact, sort and unique, and an inline calculator (;; or ⌃⌥=) works where you type.</li>
-  <li>Egress guard: a snippet can be kept off AI sites or the web, or typed there with its private parts redacted. Adaptive Markdown types the form each site expects.</li>
-  <li>Playbooks fill several fields from one trigger and pause where you need to write. ⌃⌥E re-enters the last template's tab stops.</li>
-  <li>Entities keep each client's facts together for snippets and checks. Project overlays load a repository's snippets once you approve them.</li>
-  <li>Encrypted shadow drafts (⌃⌥Z), structural editing (⌃;), and an opt-in local socket with the <code>ks</code> command-line tool.</li>
-  <li>Form and playbook fills wait for each field to take its text before moving to the next.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.0.1/Keyseal-2.0.1.dmg" length="10507434" type="application/octet-stream" sparkle:edSignature="U1BjPEabYssKhC4JCTcuiVBv1/jwekhs+P/4rtLJXWd4pgzgExk7pobbjqVNEz0NwUw0P7vlQ5iZtou2k7Q0CQ=="/>
         </item>
     </channel>
 </rss>
