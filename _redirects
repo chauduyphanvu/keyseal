@@ -1,3 +1,3 @@
 # Always use 302 for latest links so updates propagate immediately
-/download/latest https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg 302
+/download/latest https://api.keyseal.app/download 302
 /press-kit /press/keyseal-press-kit.zip 302

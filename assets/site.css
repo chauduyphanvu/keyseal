@@ -466,7 +466,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 .promises li { border-top: 2px solid var(--ink); padding-top: 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
 .promises h3 { font-size: clamp(28px, 2.9vw, 40px); line-height: 1; }
 .promises p { color: var(--soft); }
-.promises .more { margin-top: auto; }
+.promises p + .more { margin-top: auto; }
 
 /* Switching: a line with a stop for each app someone might come from, the last of them Keyseal. */
 .route { --stop: var(--sky); list-style: none; padding: 0; margin-top: clamp(44px, 5vw, 72px); display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); position: relative; }
@@ -512,6 +512,21 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 :where(body:not(.page-index)) .after-plans { max-width: 60em; }
 .next { margin-top: clamp(72px, 9vw, 128px); }
 
+/* Expandable full Pro list & founder accountability note. */
+.more-pro { margin-top: 28px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+.more-pro summary { font: 700 22px/1.2 var(--display); letter-spacing: -0.015em; padding: 20px 48px 20px 0; list-style: none; position: relative; cursor: pointer; }
+.more-pro summary::-webkit-details-marker { display: none; }
+.more-pro summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 11px; height: 11px; margin-top: -9px; border: solid currentColor; border-width: 0 3px 3px 0; transform: rotate(45deg); }
+.more-pro[open] summary::after { transform: rotate(225deg); margin-top: -3px; }
+.more-pro .rows { margin-top: 0; border-top: 1px solid var(--line); }
+.more-pro .rows article:last-child { border-bottom: 0; }
+.founder-note { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 15px; color: var(--soft); max-width: 58ch; }
+.founder-note strong { color: var(--ink); }
+.verify-about { margin-top: 48px; padding: 26px 28px; border-radius: 20px; background: var(--lift); max-width: var(--measure); }
+.verify-about h2 { margin-top: 0; font-size: 26px; }
+.verify-about p { color: var(--soft); margin-top: 10px; }
+.verify-about .cta { margin-top: 18px; }
+
 /* Questions. */
 .faq { max-width: 1000px; margin-top: clamp(30px, 4vw, 48px); border-top: 2px solid var(--ink); }
 .faq details { border-bottom: 1px solid var(--line); margin: 0; max-width: none; }
@@ -538,7 +553,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
     .hero .wrap > div:first-child { padding-top: 0; }
     .word { font-size: clamp(88px, 24vw, 208px); }
     .promises { grid-template-columns: minmax(0, 1fr); }
-    .primitives { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .primitives { grid-template-columns: minmax(0, 1fr); }
     .feature, .feature.half { grid-column: span 3; }
     .feature.window, .feature.wide { grid-column: 1 / -1; }
     .feature.wide { grid-template-columns: minmax(0, 1fr); }

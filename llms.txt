@@ -34,6 +34,11 @@
 - [Press Kit](https://keyseal.app/press/): Facts, descriptions, icons, and light/dark screenshots
 - [Privacy Policy](https://keyseal.app/privacy/) · [Terms](https://keyseal.app/terms/) · [Refunds](https://keyseal.app/refunds/)
 
+## Guides
+- [Mac Text Expander for Terminal, SSH & Remote Desktops](https://keyseal.app/terminal-text-expander/)
+- [AI Egress Guard: Stop Pasting Secrets into ChatGPT & Claude on Mac](https://keyseal.app/ai-egress-guard/)
+- [One-Time-Purchase Mac Text Expander (No Subscription)](https://keyseal.app/one-time-text-expander/)
+
 ## Comparisons
 - [TextExpander Alternative](https://keyseal.app/textexpander-alternative/)
 - [Typinator Alternative](https://keyseal.app/typinator-alternative/)

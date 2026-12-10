@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://keyseal.app/acknowledgements/</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://keyseal.app/ai-egress-guard/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/alfred-alternative/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/apple-text-replacement/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/apps/</loc><lastmod>2026-12-09</lastmod></url>
@@ -13,6 +14,7 @@
   <url><loc>https://keyseal.app/help/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/keyboard-maestro-alternative/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://keyseal.app/one-time-text-expander/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/permissions/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/press/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/pricing/</loc><lastmod>2026-12-09</lastmod></url>
@@ -23,8 +25,9 @@
   <url><loc>https://keyseal.app/secure-input/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://keyseal.app/stores/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://keyseal.app/support/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://keyseal.app/terminal-text-expander/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/terms/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://keyseal.app/textexpander-alternative/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://keyseal.app/typinator-alternative/</loc><lastmod>2026-12-09</lastmod></url>
-  <url><loc>https://keyseal.app/verify/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://keyseal.app/verify/</loc><lastmod>2026-12-09</lastmod></url>
 </urlset>

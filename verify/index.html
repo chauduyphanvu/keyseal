@@ -34,7 +34,7 @@
   <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
-    <a class="hide-narrow" href="../apps/">Tested apps</a>
+    
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
     <a class="button small" href="../download/">Download</a>
@@ -60,6 +60,15 @@
 <p>A link with <code>#v1</code> in it was made by Keyseal 2.0.1 or earlier. Those seals signed the text but not the domain, so for one that names a domain this page says that the text is unchanged and which domain publishes the key, not who sealed it. A few scripts and emoji hold characters that those seals didn't sign; for a text with one of them, ask the sender to seal it again.</p>
 <h2 id="what-this-page-sends">What this page sends</h2>
 <p>The text you paste is checked in your browser and goes nowhere. For a seal that names a domain, the page asks Cloudflare's public DNS resolver for that domain's <code>_keyseal</code> record. That request holds the domain's name and nothing else.</p>
+
+<section class="verify-about">
+  <h2>Signed locally with Keyseal for Mac</h2>
+  <p>Keyseal is a private, local-first typing engine for macOS. Wax seals let freelancers, founders, and finance teams sign bank details or contract terms straight from a snippet, with zero cloud accounts and offline verification.</p>
+  <p class="cta">
+    <a class="button small" href="../">Explore Keyseal</a>
+    <a class="more" href="../download/">Download free for Mac</a>
+  </p>
+</section>
 </div>
 <script type="module" src="../assets/verify.js"></script>
 

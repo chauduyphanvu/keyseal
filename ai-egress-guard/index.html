@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard</title>
+<meta name="description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<link rel="canonical" href="https://keyseal.app/ai-egress-guard/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard">
+<meta property="og:description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<meta property="og:url" content="https://keyseal.app/ai-egress-guard/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard">
+<meta name="twitter:description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-ai-egress-guard" data-ground="vault" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    
+    <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
+    <a href="../help/">Help</a>
+    <a class="button small" href="../download/">Download</a>
+  </nav>
+</div></header>
+<main id="main">
+<header class="page-head"><div class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>Stop leaking secrets into AI chats on your Mac</h1>
+<p class="lede">One muscle-memory trigger or careless <kbd>⌘V</kbd> is all it takes to paste a client rate, internal URL, or production token into ChatGPT or Claude. Keyseal's AI Egress Guard intercepts sensitive text locally before it lands—with zero cloud proxy.</p>
+<p class="cta"><a class="button" href="../download/">Download Keyseal 2.2.1</a> <a class="more" href="../pricing/">See pricing</a></p>
+</div></header>
+<div class="doc">
+<h2>How accidental leaks actually happen</h2>
+<p>Nobody intends to paste a secret into an LLM prompt. Leaks happen through everyday speed: firing a snippet out of habit inside a browser tab, copying a log block containing an email or <code>sk_live_</code> token, or pasting a client's details into the wrong Slack or email thread.</p>
+
+<h2>Four local layers that stop leaks before Send</h2>
+<ul>
+  <li><strong>Egress Guard rules (<code>neverAI</code>, <code>neverWeb</code>, internal-only):</strong> Before any protected snippet expands, Keyseal checks the active app and browser host. Inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, expansion is intercepted and you get a one-click <strong>Insert redacted</strong> option or cancel.</li>
+  <li><strong>Touch ID for sensitive snippets (Free):</strong> Mark bank accounts, Wi-Fi keys, or private details as sensitive. They stay encrypted inside your AES-256 vault (key in macOS Keychain) and refuse to expand anywhere without Touch ID.</li>
+  <li><strong>Clipboard Tripwires (Pro):</strong> When your clipboard holds one of your sealed secrets or a copy from a password manager, pressing <kbd>⌘V</kbd> in chat, mail, or web conversations is held once with the reason. Press <kbd>⌘V</kbd> again only if you genuinely meant to paste it.</li>
+  <li><strong>Counterparty Check (Pro):</strong> Keyseal knows which client a rate or account belongs to. If you're about to send Acme's details to a different client's domain, Keyseal holds the send key once and tells you why.</li>
+</ul>
+
+<h2>Redact logs in place with Caret Shell</h2>
+<p>Need to paste a stack trace or log sample into Claude without exposing customer emails or tokens? Select the text in any editor or terminal, press <kbd>⌃⌥P</kbd>, and run <code>redact</code> (or chain <code>redact | unique | sort</code>). Everything transforms locally in memory—nothing touches a remote API.</p>
+
+<h2>Privacy you can verify</h2>
+<p>Unlike browser extensions or enterprise DLP proxies that inspect every page in the cloud, Keyseal runs 100% locally on your Mac. Turn on <strong>Sealed Tap</strong> in Settings › Privacy and the helper process reading keystrokes runs inside a macOS sandbox blocked from network access and file writes. Read <a href="../stores/">What Keyseal stores</a> and <a href="../permissions/">Permissions</a> for the exact file list and single optional daily update check.</p>
+</div>
+<section class="close" data-ground="cobalt">
+  <div class="wrap">
+    <div>
+      <h2>Try Keyseal free</h2>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
+    </div>
+    <div class="close-actions">
+      <a class="button" href="../download/">Download Keyseal 2.2.1</a>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~20 MB)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="bottom"><div class="wrap">
+  <div class="cols">
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
+      <li><a href="../pricing/">Pricing</a></li>
+      <li><a href="../apps/">Tested apps</a></li>
+      <li><a href="../changelog/">What's new</a></li>
+      <li><a href="../press/">Press</a></li>
+    </ul></div>
+    <div data-mark="sun"><h3>Help</h3><ul>
+      <li><a href="../help/">Help</a></li>
+      <li><a href="../feedback/">Send feedback</a></li>
+      <li><a href="../resend/">Resend my license</a></li>
+      <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="vault"><h3>Your data</h3><ul>
+      <li><a href="../stores/">What Keyseal stores</a></li>
+      <li><a href="../formats/">File formats</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="../acknowledgements/">Acknowledgements</a></li>
+    </ul></div>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
+      <li><a href="../terms/">Terms</a></li>
+      <li><a href="../refunds/">Refunds</a></li>
+      <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</div></footer>
+</body>
+</html>

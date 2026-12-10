@@ -34,7 +34,7 @@
   <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
   <nav aria-label="Site">
     <a href="../pricing/">Pricing</a>
-    <a class="hide-narrow" href="../apps/">Tested apps</a>
+    
     <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
     <a href="../help/">Help</a>
     <a class="button small" href="../download/">Download</a>
@@ -56,6 +56,14 @@
 </ul>
 <p>Keyseal holds the keys you type in memory, a few at a time, to spot a trigger. It never writes them down and never sends them anywhere. <a href="../stores/">What Keyseal stores</a> lists everything it keeps.</p>
 <p>The first time you open Keyseal, its setup explains this before macOS asks. Click Continue, turn Keyseal on in the list, and setup moves on by itself once Keyseal can see your typing.</p>
+
+<h2>How Keyseal limits what sees your keys</h2>
+<ul>
+  <li><strong>Zero cloud, zero telemetry:</strong> Keyseal has no account, no analytics, and makes only one optional network request a day (<code>GET keyseal.app/appcast.xml</code> to check for updates, inspectable in Little Snitch or Lulu).</li>
+  <li><strong>Optional Sealed Tap:</strong> Turn on <em>Sealed Tap</em> in Settings › Privacy and the helper process that watches your keyboard runs inside a macOS sandbox blocked from network access and file writes. The main app learns only which trigger matched, never the surrounding keystrokes.</li>
+  <li><strong>Password fields are off-limits:</strong> macOS activates <a href="../secure-input/">Secure Input</a> in password fields, hiding keystrokes from Keyseal at the operating system level.</li>
+  <li><strong>Independent &amp; inspectable:</strong> Keyseal is built and notarized independently by Ardenfold, with every release published at <a href="https://github.com/chauduyphanvu/keyseal/releases">github.com/chauduyphanvu/keyseal</a> and every local file documented on <a href="../stores/">What Keyseal stores</a>.</li>
+</ul>
 
 <h2>When access stops working</h2>
 <p>macOS ties the permission to one copy of the app. Sometimes, after an app is replaced, macOS keeps an entry for the old copy: the switch looks on, but the new copy is turned away. Keyseal notices in two ways and tells you:</p>

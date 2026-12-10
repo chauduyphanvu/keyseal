@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>A Mac text expander that works in Terminal, SSH &amp; remote desktops · Keyseal</title>
+<meta name="description" content="Why clipboard-based text expanders break in Terminal, Ghostty, iTerm2, SSH, and remote desktops—and how Keyseal types real keystrokes with delivery read-back and RAM-only git context.">
+<link rel="canonical" href="https://keyseal.app/terminal-text-expander/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="A Mac text expander that works in Terminal, SSH &amp; remote desktops · Keyseal">
+<meta property="og:description" content="Why clipboard-based text expanders break in Terminal, Ghostty, iTerm2, SSH, and remote desktops—and how Keyseal types real keystrokes with delivery read-back and RAM-only git context.">
+<meta property="og:url" content="https://keyseal.app/terminal-text-expander/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Mac text expander that works in Terminal, SSH &amp; remote desktops · Keyseal">
+<meta name="twitter:description" content="Why clipboard-based text expanders break in Terminal, Ghostty, iTerm2, SSH, and remote desktops—and how Keyseal types real keystrokes with delivery read-back and RAM-only git context.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-terminal-text-expander" data-ground="jade" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    
+    <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
+    <a href="../help/">Help</a>
+    <a class="button small" href="../download/">Download</a>
+  </nav>
+</div></header>
+<main id="main">
+<header class="page-head"><div class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>A Mac text expander that works in Terminal &amp; SSH</h1>
+<p class="lede">Most Mac expanders paste your snippet through the clipboard. In terminals, SSH sessions, tmux panes, and remote desktops, pasting clobbers your clipboard, breaks bracketed paste, or drops characters. Keyseal types plain snippets as real keystrokes.</p>
+<p class="cta"><a class="button" href="../download/">Download Keyseal 2.2.1</a> <a class="more" href="../pricing/">See pricing</a></p>
+</div></header>
+<div class="doc">
+<h2>Why clipboard expanders break in terminals</h2>
+<ul>
+  <li><strong>They overwrite what you copied.</strong> Copy a commit SHA, expand a command trigger, and your clipboard is gone—or restored a beat too late for the app to read.</li>
+  <li><strong>Pasting fails across SSH and remote desktops.</strong> Remote VMs, Citrix, VNC, and nested tmux sessions regularly choke on rapid simulated <kbd>⌘V</kbd> pastes or mangled newlines.</li>
+  <li><strong>Fast typing scrambles output.</strong> When an app drops key events under load, most expanders keep firing blindly, leaving half-typed flags or missing characters in your command.</li>
+</ul>
+
+<h2>How Keyseal handles terminals differently</h2>
+<ul>
+  <li><strong>Real keystrokes, in order.</strong> Plain snippets are synthesized as ordered key events without touching your clipboard. Formatted snippets paste cleanly and restore your clipboard immediately.</li>
+  <li><strong>Delivery that checks itself (Free).</strong> After every expansion, Keyseal reads the field back where the app exposes it. When a slow app or remote desktop drops keys, Keyseal retries more slowly and remembers that pace for that app automatically—no manual typing-delay sliders.</li>
+  <li><strong>Fill-in forms for terminal prompts.</strong> When a snippet has tab stops inside a terminal that can't select ranges, Keyseal opens a compact fill-in form right beside your caret and types the finished result once you press Return.</li>
+  <li><strong>RAM-only terminal &amp; git context (Pro).</strong> Drop your current <code>&#123;&#123;term.branch}}</code>, <code>&#123;&#123;term.sha}}</code>, <code>&#123;&#123;term.cmd}}</code>, and <code>&#123;&#123;term.exit}}</code> directly into PR descriptions, bug reports, or commit messages. Context frames stay strictly in RAM and are never written to disk.</li>
+  <li><strong>Deterministic Caret Shell pipes (Pro).</strong> Select log lines or IDs anywhere and press <kbd>⌃⌥P</kbd> to run inline transforms like <code>redact | unique | sort</code>, <code>sqlIn</code>, <code>jsonFmt</code>, or <code>extract /id=(\d+)/</code> without opening a subshell or executing arbitrary scripts.</li>
+</ul>
+
+<h2>Compare with what you use today</h2>
+<p>Already keeping snippets in another tool? Import them in seconds and preview every conversion before anything is added:</p>
+<ul>
+  <li><a href="../espanso-alternative/">Moving from Espanso</a> — native Mac window, AES-256 vault, and real keystrokes even past 100 characters.</li>
+  <li><a href="../raycast-alternative/">Moving from Raycast</a> — dedicated typing engine with delivery read-back, Touch ID, and zero cloud sync subscription.</li>
+  <li><a href="../apple-text-replacement/">Why not Apple's Text Replacement?</a> — Apple's built-in replacements don't expand reliably in terminals or custom editors.</li>
+</ul>
+<p class="note">Keyseal is free for 10 active snippets (including the full real-keystroke engine and delivery checks). Pro is $39 once, with 14 days of Pro free on every Mac and no credit card required.</p>
+</div>
+<section class="close" data-ground="cobalt">
+  <div class="wrap">
+    <div>
+      <h2>Try Keyseal free</h2>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
+    </div>
+    <div class="close-actions">
+      <a class="button" href="../download/">Download Keyseal 2.2.1</a>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~20 MB)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="bottom"><div class="wrap">
+  <div class="cols">
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
+      <li><a href="../pricing/">Pricing</a></li>
+      <li><a href="../apps/">Tested apps</a></li>
+      <li><a href="../changelog/">What's new</a></li>
+      <li><a href="../press/">Press</a></li>
+    </ul></div>
+    <div data-mark="sun"><h3>Help</h3><ul>
+      <li><a href="../help/">Help</a></li>
+      <li><a href="../feedback/">Send feedback</a></li>
+      <li><a href="../resend/">Resend my license</a></li>
+      <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="vault"><h3>Your data</h3><ul>
+      <li><a href="../stores/">What Keyseal stores</a></li>
+      <li><a href="../formats/">File formats</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="../acknowledgements/">Acknowledgements</a></li>
+    </ul></div>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
+      <li><a href="../terms/">Terms</a></li>
+      <li><a href="../refunds/">Refunds</a></li>
+      <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</div></footer>
+</body>
+</html>
