@@ -1,0 +1,45 @@
+# Keyseal
+
+> Keyseal is a local-first typing engine and text expander for macOS. Expand snippets as real keystrokes, pull RAM-only context from your terminal and browser, transform selected text with deterministic Caret Shell pipelines, automate multi-field forms, and guard sensitive text from reaching AI chats. Everything is encrypted locally with AES-256-GCM and a key in macOS Keychain — zero cloud, no account, one-time purchase.
+
+## Product Facts
+- Current version: 2.2.1
+- Platform: macOS 26 or later (Apple silicon)
+- Pricing: Free for 10 active snippets (full typing engine, AES-256 vault, Touch ID, delivery checks). Pro is $39 once (no subscription), includes 1 year of new features on all of your Macs and ongoing macOS compatibility fixes; optional renewal is $19/year.
+- Trial: 14 days of Pro on every Mac, counted from first expansion, no credit card required.
+- Refunds: 30-day full refund, no reason needed.
+- Privacy: Zero cloud, no account, no analytics or trackers. Optional once-a-day update check (`GET https://keyseal.app/appcast.xml`).
+- Download: https://keyseal.app/download/ (direct 302 redirect: https://api.keyseal.app/download)
+- Homebrew: `brew install --cask chauduyphanvu/keyseal/keyseal`
+- Support: support@keyseal.app
+
+## Core Capabilities
+- **Typing Engine (Free):** Real keystroke expansion (works in terminals, SSH, remote desktops without clobbering the clipboard), delivery read-back that slows down for lossy apps, tab stops, dates with workdays, Backspace undo, AES-256 vault, 14-day encrypted snapshots, Touch ID for sensitive snippets, optional sandboxed Sealed Tap helper.
+- **AI Egress Guard & Semantic Formatting (Pro):** Rules (`neverAI`, `neverWeb`, internal-only) intercept sensitive text before ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok with one-click redaction.
+- **Ambient Context Bus (Pro):** RAM-only variables (`{{term.branch}}`, `{{term.sha}}`, `{{term.cmd}}`, active browser URL, IDE file) never persisted to disk.
+- **Caret Shell Pipelines (Pro):** `⌃⌥P` transforms selected text in place (`redact`, `extract`, `unique`, `sort`, `sqlIn`, `mdTable`, `jsonFmt`, `cleanURL`, `calc`, time zones) with no arbitrary shell execution.
+- **Multi-Field Playbooks & Form Fill (Pro):** `⌃⌥F` fills forms from records; Playbooks orchestrate multi-field forms and table runs row by row.
+- **Conversations, Chords & Wax Seals (Pro):** Sequences, reply slots, clipboard tripwires, counterparty checks, chorded triggers, cryptographic wax seals (`https://keyseal.app/verify/`), encrypted folder sync, and Git-native `.keyseal/` Project Overlays.
+
+## Key Pages
+- [Home](https://keyseal.app/): Product overview and interactive browser demo
+- [Download](https://keyseal.app/download/): Installer download, setup steps, Homebrew command, and mobile link reminder
+- [Pricing](https://keyseal.app/pricing/): Free vs. Pro line-by-line comparison and FAQ
+- [Help & Documentation](https://keyseal.app/help/): Setup, keyboard shortcuts, placeholders, filters, playbooks, and troubleshooting
+- [Support](https://keyseal.app/support/): Support contacts, diagnostics export, license recovery, and billing help
+- [Changelog](https://keyseal.app/changelog/): Full release history ([RSS](https://keyseal.app/changelog/feed.xml))
+- [What Keyseal Stores](https://keyseal.app/stores/): Every local file, retention window, and the single network request
+- [File Formats](https://keyseal.app/formats/): Export and vault format specifications
+- [Tested Apps](https://keyseal.app/apps/): Compatibility matrix with automated and manual test results
+- [Press Kit](https://keyseal.app/press/): Facts, descriptions, icons, and light/dark screenshots
+- [Privacy Policy](https://keyseal.app/privacy/) · [Terms](https://keyseal.app/terms/) · [Refunds](https://keyseal.app/refunds/)
+
+## Comparisons
+- [TextExpander Alternative](https://keyseal.app/textexpander-alternative/)
+- [Typinator Alternative](https://keyseal.app/typinator-alternative/)
+- [Espanso Alternative](https://keyseal.app/espanso-alternative/)
+- [Raycast Alternative](https://keyseal.app/raycast-alternative/)
+- [Alfred Alternative](https://keyseal.app/alfred-alternative/)
+- [aText Alternative](https://keyseal.app/atext-alternative/)
+- [Keyboard Maestro Alternative](https://keyseal.app/keyboard-maestro-alternative/)
+- [Apple Text Replacement](https://keyseal.app/apple-text-replacement/)

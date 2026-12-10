@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Keyseal Changelog</title>
+    <link>https://keyseal.app/changelog/</link>
+    <atom:link href="https://keyseal.app/changelog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
+    <language>en-us</language>
+    <item>
+      <title>Keyseal 2.2.1</title>
+      <link>https://keyseal.app/changelog/#v2.2.1</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.1</guid>
+      <pubDate>Wed, 09 Dec 2026 17:40:05 -0500</pubDate>
+      <description><![CDATA[<p>Fixes for snippets with a cursor, which could leave the caret or the text wrong outside Try It.</p>
+<ul>
+  <li>The caret lands at <code>&#123;&#123;cursor}}</code> in Obsidian, VS Code, Antigravity and other apps built on Chromium. When Keyseal pasted there, it was left at the end.</li>
+  <li>Text with line breaks goes into Obsidian, Bear, iA Writer, Linear, Zed, the VS Code family and GitHub, GitLab and Jira pages as written. Typed line by line, those editors continued lists (“2. 2. two”) and the caret missed its place.</li>
+  <li>Line breaks no longer send a message early. A web page's message, chat, prompt or comment box gets ⇧⏎, and so do ChatGPT, Claude, Gemini, Perplexity, Copilot, Grok, Poe and DeepSeek.</li>
+  <li>In terminals such as Ghostty, dashes, curly quotes and other characters typed with ⌥ arrive. Claude Code used to drop them, and the caret ended up early.</li>
+  <li>A key typed right after a trigger lands after the pasted text, not before it.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 2.2.0</title>
+      <link>https://keyseal.app/changelog/#v2.2.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.0</guid>
+      <pubDate>Tue, 08 Dec 2026 13:22:28 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.2 has a calmer window with a sidebar, conditions and counters in snippets, your recent copies at the caret, and a way for AI agents to hand you text. ⌘5, ⌘6 and ⌘7 are now Activity, Places and Keys.</p>
+<ul>
+  <li>A new window: a sidebar holds the rooms, your folders with their counts, and the on/off switch. The toolbar holds search, ⌘K and New. ⌘1 to ⌘7 follow the sidebar.</li>
+  <li>Conditions: <code>&#123;&#123;if …}}…&#123;&#123;else}}…&#123;&#123;end}}</code> picks text by a flag, the app, the site, the day, or whether a value is there, before anything is typed.</li>
+  <li>Counters (Pro): <code>&#123;&#123;counter invoice:INV-0001}}</code> types the next number in the example's format. It's used only when the text lands, given back when you take the expansion back, and editable in Records.</li>
+  <li>More filters (Pro): replace, json, urlencode, base64, first, last, nth, truncate, pad and default. A tab stop's later copies take filters too: <code>&#123;&#123;1 | slug}}</code>. ⌃⌥P keeps a history and saves pipelines by name.</li>
+  <li>⌃⌥V (Pro) lists your last 20 copies beside the caret.</li>
+  <li>How It Went: in Activity, each expansion shows why it went the way it did. It's kept in memory only.</li>
+  <li>Replace in Snippets (⌥⌘F) changes text across the library in one undo step. ⌃⌥N saves selected text as a snippet from any app. Pick-a-day tab stops: <code>&#123;&#123;1:date +1wd..+5wd}}</code> steps through days with ↓.</li>
+  <li>AI agents: <code>ks</code> ships inside Keyseal. <code>ks mcp</code> lets Claude Code, Claude Desktop or Cursor read the field and stage text beside your caret. Nothing goes in until you press Tab or ⌃⌥K.</li>
+  <li>Shortcuts: Get Snippet Text, Type Snippet, Find Snippets, New Snippet, Pause and Resume.</li>
+  <li>Tab stops in editors that draw their own text, such as Sublime Text, open the small form beside the caret. In Obsidian they now start on every line of a note.</li>
+  <li>Also: VNI on the Keyseal keyboard. Secure Input names the app holding it. JSON export keeps more, and TextExpander imports convert more codes. Playbooks, entities and records can be undone. The editor is faster with large libraries.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 2.1.0</title>
+      <link>https://keyseal.app/changelog/#v2.1.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.1.0</guid>
+      <pubDate>Sat, 05 Dec 2026 16:56:24 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.1 has a new look, opens as an ordinary windowed app, and adds five tools for the conversations you write in. The first time you open it, a note shows where things moved.</p>
+<ul>
+  <li>The bar at the top of the window finds snippets, makes new ones and runs any command. Each folder has a color, and the window takes it whenever one of its snippets is shown. View snippets one at a time or as a list. Places maps the apps and sites each folder's snippets go to, and Keys shows your triggers and chords on your own keyboard.</li>
+  <li>A windowed app: Keyseal has a Dock icon and shows in ⌘Tab. Opening it shows its window. At login it starts quietly in the menu bar, and closing the window leaves it running there. Every command is in Keyseal's menus, and ⌘1 to ⌘7 go to Snippets, Playbooks, Records, Entities, Places, Keys and Activity.</li>
+  <li>Tripwires (Pro): ⌘V is held once when the clipboard holds one of your sealed values or a password manager's copy, in a chat, a mail or a conversation on the web. A secret is checked again at the send key.</li>
+  <li>Threads and reply slots (Pro): <code>&#123;&#123;step}}</code> types the next step of a sequence for this conversation, and <code>&#123;&#123;since}}</code> says how long it's been. <code>&#123;&#123;reply.name}}</code>, <code>.date</code>, <code>.email</code>, <code>.link</code> and more fill from the message you're answering, each as a tab stop.</li>
+  <li>Sent and Update Every Thread (Pro): turn on Sent, and the messages you send are kept, sealed, for a year, so you can find one again with ⌃⌥; and reuse it. Change a snippet, and Update Every Thread… in Activity takes the new text to each conversation that had the old one. You send each one yourself.</li>
+  <li>Snippets inside snippets: <code>&#123;&#123;snippet ;sig}}</code> puts in another snippet's text, up to four deep. Renaming its trigger updates every snippet that uses it.</li>
+  <li>One trigger, its own text per app or site: <code>;sig</code> can type one signature in Mail and another in Slack.</li>
+  <li>Capitalized triggers: <code>Omw</code> types “On my way”, and <code>OMW</code> types it in capitals.</li>
+  <li>Terminals and chat: a multi-line snippet no longer sends at its first line in Slack, Discord, Teams, Messages or a terminal. In a terminal or a remote screen, a snippet with tab stops opens a small form beside the caret, and <code>&#123;&#123;cursor}}</code> works in terminal apps such as Claude Code.</li>
+  <li>Finding: search ignores accents and case, so “dia chi” finds “Địa chỉ”, and a near miss offers the trigger you meant. ⌃⌥; (Pro) lists snippets by name at the caret, starting with the ones you use in the app in front. Same Text, Not Used Lately and Needs a Look gather snippets to tidy.</li>
+  <li>Bringing snippets in: import from Keyboard Maestro, import a list copied from a spreadsheet, or drop files and text on the window. Restore brings back only what you tick.</li>
+  <li>Dates count workdays: <code>&#123;&#123;date +3wd}}</code> skips your region's weekend, and <code>&#123;&#123;date next fri}}</code> lands on a weekday. ⇧⇥ goes back a tab stop.</li>
+  <li>Faster with large libraries: at 16,000 snippets, a key typed in the editor costs a small fraction of what it did, find by name answers in under a millisecond, and saves no longer hold up the window.</li>
+  <li>Safety fixes: wax seals now sign the sealing domain and every character but spacing (older seals still check, with a weaker answer); a sealed value reached through a form, record or entity asks for Touch ID; the sealed helper is denied more of the system; and long snippets arrive whole. A Mac joining sync no longer deletes snippets the other Macs still have.</li>
+  <li>If you added the shell hook for <code>&#123;&#123;term.branch}}</code> and the other terminal values, copy the new one and put it in place of the old one in your shell's startup file: the old hook can run Python files left in the folder you're in. Keyseal says so while a terminal still runs it.</li>
+  <li>Drafts: no more pill on empty fields. ⌃⌥Z brings back a field's drafts, newest first.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 2.0.1</title>
+      <link>https://keyseal.app/changelog/#v2.0.1</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.0.1</guid>
+      <pubDate>Sun, 29 Nov 2026 14:17:15 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
+<ul>
+  <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
+  <li>Chords: give a snippet two to four keys, press them together, and it types with no trigger to erase.</li>
+  <li>Counterparty check: when one client's details are about to go to another, the send key is held once and Keyseal says why. Press it again to send.</li>
+  <li>Runs: type a playbook's trigger with a table on the clipboard, and it fills the form one row at a time. You send each row; ⌃⏎ fills the next.</li>
+  <li>Wax seals: a snippet can sign what it types. The reader checks the text at keyseal.app/verify, against your domain's DNS record or your key's fingerprint.</li>
+  <li>Sealed tap (off by default, new): the keyboard is watched from a helper that can't reach the network or write files, and Keyseal itself sees only which trigger was typed. Turn it on in Settings › Privacy.</li>
+  <li>Caret Shell (⌃⌥P) pipes the selection through transforms such as redact, sort and unique, and an inline calculator (;; or ⌃⌥=) works where you type.</li>
+  <li>Egress guard: a snippet can be kept off AI sites or the web, or typed there with its private parts redacted. Adaptive Markdown types the form each site expects.</li>
+  <li>Playbooks fill several fields from one trigger and pause where you need to write. ⌃⌥E re-enters the last template's tab stops.</li>
+  <li>Entities keep each client's facts together for snippets and checks. Project overlays load a repository's snippets once you approve them.</li>
+  <li>Encrypted shadow drafts (⌃⌥Z), structural editing (⌃;), and an opt-in local socket with the <code>ks</code> command-line tool.</li>
+  <li>Form and playbook fills wait for each field to take its text before moving to the next.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.2.0</title>
+      <link>https://keyseal.app/changelog/#v1.2.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
+      <pubDate>Sat, 28 Nov 2026 12:25:38 -0500</pubDate>
+      <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
+<ul>
+  <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
+  <li>Editor: glanceable rule pills, a labeled insert bar for dates, tab stops, and the clipboard, bordered template chips, on-demand preview, and a compact Try it rail at the bottom.</li>
+  <li>Records: a contact-card header with click-to-rename keys, single-line rows with one-click copyable tokens and popover options, and a Form Fill Preview that fits above the fold.</li>
+  <li>Activity &amp; Menu Bar: scannable app-icon timelines, structured miss cards, an elevated 14-day insights panel, and a cleaner menu bar drawer with one-click new snippet creation.</li>
+  <li>Settings &amp; Setup: consolidated from eight panes into five (General, Expanding, Privacy, Sync, License) with status pills and on-demand ⓘ explanations, plus a four-step first-run flow.</li>
+  <li>Caret panels: crisper borders and dividers, higher contrast on dark surfaces, and a Touch ID pill marking sealed values in Form Fill offers.</li>
+  <li>⌃⌥F wakes web accessibility on demand in browsers, scopes form fill to the active form, and reads web labels reliably.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.1.0</title>
+      <link>https://keyseal.app/changelog/#v1.1.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
+      <pubDate>Sat, 28 Nov 2026 08:52:43 -0500</pubDate>
+      <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
+<ul>
+  <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
+  <li>When a trigger doesn't expand, a short note beside it says why, and the menu bar's Recent list has the same fix buttons as Activity.</li>
+  <li>When a search by name matches more than one snippet, they're listed beside the caret: choose one with ↑ and ↓, then Return (Pro).</li>
+  <li>Return in the menu bar's Find types the snippet into the app you were in. ⌘Return opens it.</li>
+  <li>Services › New Keyseal Snippet makes a snippet from text you've selected in any app, and ⌘K makes one from the clipboard.</li>
+  <li>The keys Keyseal answers in other apps are listed in one place, as your Mac has them set up: from the menu bar, ⌘K, Settings › Expanding and Help.</li>
+  <li>The editor's notes fix what they point at in one click, and Try It runs tab stops, choice lists and searches by name the way other apps do.</li>
+  <li>With several snippets selected, add an app or a site to all of them, or change the start of their triggers, as one step you can undo.</li>
+  <li>Search in ⌘K and the menu bar matches words in any order and puts exact triggers first, and ⌘K moves a selection to any folder.</li>
+  <li>Your first expansions show the keys that act on them, and a snippet you take back twice in a row gets the offer of a trigger that won't fire by accident.</li>
+  <li>With an input method such as Telex turned on, Keyseal says what changes, and offers its own keyboard for typing Vietnamese.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.0.1</title>
+      <link>https://keyseal.app/changelog/#v1.0.1</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
+      <pubDate>Fri, 27 Nov 2026 22:36:03 -0500</pubDate>
+      <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
+<ul>
+  <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>
+  <li>A sensitive snippet goes in after Touch ID only where you typed its trigger, and a click on the Touch ID sheet no longer cancels it.</li>
+  <li>Expansions work in virtual machines, and ⌃⌥R and ⌃⌥⌫ work straight after a trigger ended with Return or Tab through the Keyseal keyboard.</li>
+  <li>A vault that didn't open because the Keychain didn't answer has Try Again, and restoring a snapshot tries it first.</li>
+  <li>Sync no longer holds up quitting while it waits on a cloud folder, and a join that fails leaves sync running where it was.</li>
+  <li>Importing reads files without freezing the window, shows a snippet's forms before you import it, and turns off what would press Return or read the screen until you've checked it. Files that hung the app no longer do.</li>
+  <li>What you typed before a password field is forgotten when the field opens, nothing is learned in terminals, and the history keeps only web addresses.</li>
+  <li>The Keyseal keyboard is replaced when the installed copy isn't signed as Keyseal's.</li>
+</ul>]]></description>
+    </item>
+    <item>
+      <title>Keyseal 1.0.0</title>
+      <link>https://keyseal.app/changelog/#v1.0.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.0</guid>
+      <pubDate>Fri, 27 Nov 2026 16:47:07 -0500</pubDate>
+      <description><![CDATA[<p>The first release of Keyseal. It needs macOS 26 or later on a Mac with Apple silicon. Every Mac gets 14 days of Pro to try, and Keyseal stays free for the 10 snippets you choose after that.</p>
+<ul>
+  <li>Type a trigger and Keyseal types a plain snippet as keys, so it works in terminals and remote desktops too. Press Backspace right after to take it back.</li>
+  <li>Your snippets are encrypted on your Mac, with 14 days of snapshots. Sensitive snippets ask for Touch ID, and nothing expands while a password field is open.</li>
+  <li>Snippets can hold dates (tomorrow's or next month's too), the clipboard, the cursor position and tab stops.</li>
+  <li>Bring your snippets from TextExpander, Typinator, Espanso, Raycast, Alfred, aText or Apple's text replacements, or from any CSV.</li>
+  <li>Pro adds sync between your Macs through a folder you choose, formatted snippets with links and pictures, choice lists, forms, and expanding only in some apps or sites.</li>
+</ul>]]></description>
+    </item>
+  </channel>
+</rss>

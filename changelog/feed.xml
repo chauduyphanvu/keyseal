@@ -69,7 +69,7 @@
       <title>Keyseal 2.0.1</title>
       <link>https://keyseal.app/changelog/#v2.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.0.1</guid>
-      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
+      <pubDate>Sun, 29 Nov 2026 14:17:15 -0500</pubDate>
       <description><![CDATA[<p>Keyseal 2.0 turns the expander into a set of tools at the caret, and adds checks that what it types arrived and went to the right person.</p>
 <ul>
   <li>Delivery: Keyseal checks that each typed expansion arrived. In an app that loses keys, it types the text again more slowly and keeps that pace for the app.</li>
@@ -90,7 +90,7 @@
       <title>Keyseal 1.2.0</title>
       <link>https://keyseal.app/changelog/#v1.2.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.2.0</guid>
-      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
+      <pubDate>Sat, 28 Nov 2026 12:25:38 -0500</pubDate>
       <description><![CDATA[<p>A calmer, clearer interface across every window and caret panel, and ⌃⌥F form fill that works out of the box in web browsers.</p>
 <ul>
   <li>Snippets: full names without truncation, human-readable previews, a docked status tray that never clips sidebar items, and inline + buttons for Folders and Records.</li>
@@ -106,7 +106,7 @@
       <title>Keyseal 1.1.0</title>
       <link>https://keyseal.app/changelog/#v1.1.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.1.0</guid>
-      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
+      <pubDate>Sat, 28 Nov 2026 08:52:43 -0500</pubDate>
       <description><![CDATA[<p>Easier from the first minute: setup brings in what's already on your Mac, Keyseal says why when a trigger doesn't expand, and every key it answers is in one place.</p>
 <ul>
   <li>Setup finds your text replacements and the text expanders on this Mac, imports them without leaving setup, and asks what @email should type. Opening Keyseal again during setup brings setup forward.</li>
@@ -126,7 +126,7 @@
       <title>Keyseal 1.0.1</title>
       <link>https://keyseal.app/changelog/#v1.0.1</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v1.0.1</guid>
-      <pubDate>Wed, 09 Dec 2026 22:21:47 +0000</pubDate>
+      <pubDate>Fri, 27 Nov 2026 22:36:03 -0500</pubDate>
       <description><![CDATA[<p>Fixes and hardening after the first release, and less work on every key you type.</p>
 <ul>
   <li>Keyseal does less for each key: with a very large library, matching a trigger takes well under half the time it did.</li>

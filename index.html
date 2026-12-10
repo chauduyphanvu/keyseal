@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Keyseal: your Mac&#x27;s private typing engine</title>
 <meta name="description" content="Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.">
 <link rel="canonical" href="https://keyseal.app/">
@@ -31,9 +32,15 @@
   "description": "Expand snippets, pull live context from your terminal and browser, fill multi-field forms, pipe selected text at your cursor, and stop sensitive text from reaching AI chats. Encrypted on your Mac, with zero cloud.",
   "url": "https://keyseal.app/",
   "softwareVersion": "2.2.1",
-  "operatingSystem": "macOS 26.0 or later (Apple silicon)",
+  "operatingSystem": "macOS 26 or later (Apple silicon)",
   "applicationCategory": "UtilitiesApplication",
   "image": "https://keyseal.app/assets/og-card.png",
+  "screenshot": [
+    "https://keyseal.app/assets/shots/snippets-light.png",
+    "https://keyseal.app/assets/shots/editor-light.png",
+    "https://keyseal.app/assets/shots/playbooks-light.png",
+    "https://keyseal.app/assets/shots/activity-light.png"
+  ],
   "publisher": {
     "@type": "Organization",
     "name": "Ardenfold"
@@ -52,7 +59,7 @@
       "priceCurrency": "USD"
     }
   ],
-  "downloadUrl": "https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg"
+  "downloadUrl": "https://keyseal.app/download/"
 }
 </script>
 <script src="./assets/site.js" defer></script>
@@ -67,7 +74,7 @@
     <a class="hide-narrow" href="./apps/">Tested apps</a>
     <a class="hide-narrow" href="./stores/">What Keyseal stores</a>
     <a href="./help/">Help</a>
-    <a class="button small" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg">Download</a>
+    <a class="button small" href="./download/">Download</a>
   </nav>
 </div></header>
 <main id="main">
@@ -77,9 +84,9 @@
       <p class="eyebrow">Local-first typing engine for the Mac</p>
       <h1><span>Type less.</span> <span>Automate forms.</span> <span>Guard secrets.</span></h1>
       <p class="lede">Expand snippets, pull live context from your terminal and browser, fill whole forms, transform selected text at your cursor, and stop sensitive text from reaching AI chats. Everything stays encrypted on your Mac, with zero cloud.</p>
-      <p class="cta"><a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg">Download Keyseal 2.2.1</a> <a class="more" href="pricing/">See pricing</a></p>
+      <p class="cta"><a class="button" href="download/">Download Keyseal 2.2.1</a> <a class="more" href="pricing/">See pricing</a> <a class="more mobile-only" href="download/#email-link">Email me the Mac link</a></p>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
-      <p class="fine">Free for the 10 snippets you use most, with 14 days of Pro on every Mac. Native Swift (~6 MB) for macOS 26 or later on Apple silicon.</p>
+      <p class="fine">Free for 10 active snippets · 14-day Pro trial, no credit card · Pro is <span data-pro-price>$39</span> once, no subscription. macOS 26 or later, Apple silicon · Native Swift (~20 MB).</p>
     </div>
     <div class="stage">
       <div class="strip">
@@ -131,7 +138,7 @@
       <li><strong>One request a day</strong><span>The update check, and you can turn it off.</span></li>
     </ul>
     <figure class="hero-shot">
-      <picture><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s window on the Replies folder&#x27;s cobalt: a sidebar with the rooms, folders and on/off switch on the left, the trigger ;mtg in huge letters in the middle, and its text with a choice of greeting and a tab stop for the name beside it." loading="lazy" decoding="async"></picture>
+      <picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/snippets-dark-1x.webp 1x, ./assets/shots/snippets-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/snippets-light-1x.webp 1x, ./assets/shots/snippets-light.webp 2x"><source srcset="./assets/shots/snippets-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/snippets-light.png" width="1286" height="806" alt="Keyseal&#x27;s window on the Replies folder&#x27;s cobalt: a sidebar with the rooms, folders and on/off switch on the left, the trigger ;mtg in huge letters in the middle, and its text with a choice of greeting and a tab stop for the name beside it." loading="lazy" decoding="async"></picture>
       <figcaption>A meeting follow-up behind <span class="trigger">;mtg</span>: pick the greeting, Tab to the name, and finish where the cursor lands.</figcaption>
     </figure>
   </div>
@@ -257,15 +264,15 @@
     </div>
     <div class="features">
       <article class="feature half">
-        <div class="pic"><picture><source srcset="./assets/shots/sendguard-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/sendguard-light.png" width="630" height="116" alt="A note at the caret: Acme&#x27;s details are going to globex.com. Press the send key again to send, or Escape." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/sendguard-dark-1x.webp 1x, ./assets/shots/sendguard-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/sendguard-light-1x.webp 1x, ./assets/shots/sendguard-light.webp 2x"><source srcset="./assets/shots/sendguard-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/sendguard-light.png" width="630" height="116" alt="A note at the caret: Acme&#x27;s details are going to globex.com. Press the send key again to send, or Escape." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>Held once, with the reason</h3><p>The send key waits only when the details in the field belong to someone other than the person you're writing to.</p></div>
       </article>
       <article class="feature half">
-        <div class="pic"><picture><source srcset="./assets/shots/run-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/run-light.png" width="558" height="116" alt="A note at the caret: Expense, with a progress bar at 12 of 60, Control-Return for the next row, and Escape to stop." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/run-dark-1x.webp 1x, ./assets/shots/run-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/run-light-1x.webp 1x, ./assets/shots/run-light.webp 2x"><source srcset="./assets/shots/run-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/run-light.png" width="558" height="116" alt="A note at the caret: Expense, with a progress bar at 12 of 60, Control-Return for the next row, and Escape to stop." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>A table, one row at a time</h3><p>Keyseal fills and checks; you look and send. It never presses a site's Submit for you.</p></div>
       </article>
       <article class="feature wide">
-        <div class="pic"><picture><source srcset="./assets/shots/seal-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/seal-light.png" width="1286" height="806" alt="A payment-details snippet open in the editor, on the Work folder&#x27;s sky blue: its rules, its chord j and k, and its wax seal turned on, signed with a link to verify." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/seal-dark-1x.webp 1x, ./assets/shots/seal-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/seal-light-1x.webp 1x, ./assets/shots/seal-light.webp 2x"><source srcset="./assets/shots/seal-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/seal-light.png" width="1286" height="806" alt="A payment-details snippet open in the editor, on the Work folder&#x27;s sky blue: its rules, its chord j and k, and its wax seal turned on, signed with a link to verify." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>A chord and a seal on one snippet</h3><p>Both are an option in the editor. A sensitive snippet is never sealed, since a signature would let a guess be checked.</p></div>
       </article>
     </div>
@@ -328,27 +335,27 @@
     <p class="sub">The whole typing engine and vault safety are free. Pro adds scale, context, pipelines, and form automation.</p>
     <div class="features">
       <article class="feature">
-        <div class="pic"><picture><source srcset="./assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/landed-light.png" width="464" height="116" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/landed-dark-1x.webp 1x, ./assets/shots/landed-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/landed-light-1x.webp 1x, ./assets/shots/landed-light.webp 2x"><source srcset="./assets/shots/landed-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/landed-light.png" width="464" height="116" alt="The note beside an expansion that just went in: Backspace undoes it, and Control-Option-R swaps in its next form." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>Take it back with Backspace</h3><p>Fired by mistake? Press Backspace right after an expansion to take it back, or <kbd>⌃⌥E</kbd> to re-enter its tab stops.</p></div>
       </article>
       <article class="feature">
-        <div class="pic"><picture><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="412" height="509" alt="Keyseal&#x27;s menu in the menu bar: a field to find a snippet, the on/off switch, a row for what needs you, the last expanded trigger ;sig on a tangerine card, and the two expansions before it." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/menu-dark-1x.webp 1x, ./assets/shots/menu-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/menu-light-1x.webp 1x, ./assets/shots/menu-light.webp 2x"><source srcset="./assets/shots/menu-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/menu-light.png" width="412" height="509" alt="Keyseal&#x27;s menu in the menu bar: a field to find a snippet, the on/off switch, a row for what needs you, the last expanded trigger ;sig on a tangerine card, and the two expansions before it." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>See what just went in</h3><p>The menu bar shows whether Keyseal is live, lets you find and type any snippet, and lists recent expansions by app.</p></div>
       </article>
       <article class="feature">
-        <div class="pic"><picture><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="352" height="223" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill, with Touch ID guarding sensitive fields." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/form-dark-1x.webp 1x, ./assets/shots/form-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/form-light-1x.webp 1x, ./assets/shots/form-light.webp 2x"><source srcset="./assets/shots/form-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/form-light.png" width="352" height="223" alt="The panel Control-Option-F shows: a first name, an email and a phone ready to fill, with Touch ID guarding sensitive fields." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>Fill a form from your records <span class="pro">Pro</span></h3><p><kbd>⌃⌥F</kbd> fills your name, addresses and phone numbers by field label, skipping passwords and guarding sealed fields with Touch ID.</p></div>
       </article>
       <article class="feature wide">
-        <div class="pic"><picture><source srcset="./assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: what needs you first, each with its fix, then each expansion and where it went, beside the week&#x27;s number, 63, with a bar a day and where they went." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/activity-dark-1x.webp 1x, ./assets/shots/activity-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/activity-light-1x.webp 1x, ./assets/shots/activity-light.webp 2x"><source srcset="./assets/shots/activity-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/activity-light.png" width="1286" height="806" alt="Keyseal&#x27;s Activity: what needs you first, each with its fix, then each expansion and where it went, beside the week&#x27;s number, 63, with a bar a day and where they went." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>When something misses or goes stale, Keyseal tells you</h3><p>Activity lists where expansions landed, explains every miss with a one-click fix, and tracks outdated emissions so you know where an old link or number still lives.</p></div>
       </article>
       <article class="feature half window">
-        <div class="pic"><picture><source srcset="./assets/shots/places-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/places-light.png" width="1286" height="806" alt="Keyseal&#x27;s Places: a row for each app and site, a column for each folder, and a dot where that folder&#x27;s snippets go, larger the more they&#x27;re used." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/places-dark-1x.webp 1x, ./assets/shots/places-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/places-light-1x.webp 1x, ./assets/shots/places-light.webp 2x"><source srcset="./assets/shots/places-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/places-light.png" width="1286" height="806" alt="Keyseal&#x27;s Places: a row for each app and site, a column for each folder, and a dot where that folder&#x27;s snippets go, larger the more they&#x27;re used." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>Every place at a glance</h3><p>A row for each app and site, a column for each folder. Keyseal saves where a snippet went, never what it typed.</p></div>
       </article>
       <article class="feature half window">
-        <div class="pic"><picture><source srcset="./assets/shots/keys-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/keys-light.png" width="1286" height="806" alt="Keyseal&#x27;s Keys: the Mac&#x27;s keyboard, each key shaded by the expansions it had a part in, under the headings Heat Map, Explore, Chords, Free Triggers and Shortcuts." loading="lazy" decoding="async"></picture></div>
+        <div class="pic"><picture><source type="image/webp" media="(prefers-color-scheme: dark)" srcset="./assets/shots/keys-dark-1x.webp 1x, ./assets/shots/keys-dark.webp 2x"><source type="image/webp" srcset="./assets/shots/keys-light-1x.webp 1x, ./assets/shots/keys-light.webp 2x"><source srcset="./assets/shots/keys-dark.png" media="(prefers-color-scheme: dark)"><img src="./assets/shots/keys-light.png" width="1286" height="806" alt="Keyseal&#x27;s Keys: the Mac&#x27;s keyboard, each key shaded by the expansions it had a part in, under the headings Heat Map, Explore, Chords, Free Triggers and Shortcuts." loading="lazy" decoding="async"></picture></div>
         <div class="text"><h3>Your triggers on your own keyboard</h3><p>See which keys your triggers use, the chords you have, and the short triggers still free, on the layout your Mac has.</p></div>
       </article>
     </div>
@@ -394,7 +401,7 @@ User-Agent: Keyseal/2.2.1 Sparkle/2.10.1</pre>
           <li>Import from 8 apps and export anytime</li>
           <li>Every update</li>
         </ul>
-        <a class="button plain" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg">Download Keyseal 2.2.1</a>
+        <a class="button plain" href="download/">Download Keyseal 2.2.1</a>
       </div>
       <div class="plan" data-ground="slab">
         <h3>Pro</h3>
@@ -412,7 +419,7 @@ User-Agent: Keyseal/2.2.1 Sparkle/2.10.1</pre>
         <a class="button" href="buy/">Buy Keyseal Pro</a>
       </div>
     </div>
-    <p class="after-plans">Ask within 30 days for your money back, no reason needed. Students and teachers get half off. <a href="pricing/">Compare Free and Pro line by line</a></p>
+    <p class="after-plans">Ask within 30 days for your money back, no reason needed. Licenses verify offline on your Mac. Students and teachers get half off. <a href="pricing/">Compare Free and Pro line by line</a></p>
 
     <h2 class="next">Questions</h2>
     <div class="faq">
@@ -432,12 +439,12 @@ User-Agent: Keyseal/2.2.1 Sparkle/2.10.1</pre>
   <div class="wrap">
     <div>
       <h2>Try Keyseal free</h2>
-      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac.</p>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.1/Keyseal-2.2.1.dmg">Download Keyseal 2.2.1</a>
+      <a class="button" href="./download/">Download Keyseal 2.2.1</a>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
-      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~6 MB)</p>
+      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~20 MB)</p>
     </div>
   </div>
 </section>
@@ -466,6 +473,7 @@ User-Agent: Keyseal/2.2.1 Sparkle/2.10.1</pre>
     <div data-mark="unfiled"><h3>Buying</h3><ul>
       <li><a href="./terms/">Terms</a></li>
       <li><a href="./refunds/">Refunds</a></li>
+      <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
     </ul></div>
   </div>
   <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>

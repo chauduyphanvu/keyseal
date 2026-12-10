@@ -1,9 +1,14 @@
-// The site's one script: the interactive four-mode hero demo, Homebrew copy button, resend and feedback forms,
-// Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
+// The site's one script: the interactive four-mode hero demo, Homebrew copy button, sticky header, download page,
+// help search, resend/remind/feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
 "use strict";
 
 const api = document.body.dataset.api;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isMacDesktop =
+    /Mac/i.test(navigator.platform || navigator.userAgent) &&
+    !/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) &&
+    !(navigator.maxTouchPoints > 1);
+if (!isMacDesktop) document.documentElement.dataset.platform = "non-mac";
 
 // A sale, from site.json: until it ends, its price stands beside the regular one and its code goes to the checkout.
 // It ends by the visitor's clock, so the site needs no republish. A code from a mail, or a renewal, takes its place.
@@ -601,6 +606,24 @@ function checkout(root) {
             }
         },
     });
+    if (!discountCode && typeof Paddle.PricePreview === "function") {
+        const priceId = renew ? root.dataset.renewalPrice : root.dataset.price;
+        Paddle.PricePreview({ items: [{ priceId, quantity: 1 }] })
+            .then((preview) => {
+                const formatted = preview?.data?.details?.lineItems?.[0]?.formattedTotals?.total;
+                if (!formatted) return;
+                if (renew) {
+                    button.textContent = `Renew for ${formatted}`;
+                    const what = root.querySelector(".buy-what");
+                    if (what && root.dataset.renewalPriceText) {
+                        what.textContent = root.dataset.renewText.replace(root.dataset.renewalPriceText, formatted);
+                    }
+                } else {
+                    root.querySelectorAll("[data-pro-price]").forEach((el) => { el.textContent = formatted; });
+                }
+            })
+            .catch(() => { /* Keep default USD price. */ });
+    }
     button.addEventListener("click", () => {
         Paddle.Checkout.open({
             items: [{ priceId: renew ? root.dataset.renewalPrice : root.dataset.price, quantity: 1 }],
@@ -657,9 +680,142 @@ function license(root) {
     ask();
 }
 
+// Compact sticky header once scrolled past the hero or page head.
+function stickyHeader() {
+    const header = document.querySelector("header.top");
+    const sentinel = document.querySelector(".hero, .page-head");
+    if (!header || !sentinel || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+        ([entry]) => {
+            header.classList.toggle("is-stuck", !entry.isIntersecting);
+        },
+        { threshold: 0 },
+    );
+    observer.observe(sentinel);
+}
+
+// Download page: auto-start the signed disk image on macOS desktop; prioritize email reminder on phones/non-Mac.
+function downloadPage(root) {
+    const dmg = root.dataset.dmg;
+    const status = root.querySelector("[data-download-status]");
+    const direct = root.querySelector("[data-download-direct]");
+    if (!isMacDesktop) {
+        const mac = root.querySelector(".download-mac");
+        if (mac) root.append(mac);
+        if (status) status.textContent = "You're not on a Mac right now — use the form above to email yourself the link, or download the .dmg below.";
+        return;
+    }
+    if (!dmg || dmg === "#" || location.hash === "#email-link") return;
+    if (status) status.textContent = "Your download should start automatically. Didn't start? Click the button below.";
+    const link = document.createElement("a");
+    link.href = dmg;
+    link.rel = "noopener";
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    if (direct) direct.textContent = "Download again";
+}
+
+// Client-side search filter for the Help page (sections + keyboard shortcut table rows).
+function helpSearch(box) {
+    const input = box.querySelector('input[type="search"]');
+    const status = box.querySelector(".help-search-status");
+    const doc = box.closest(".doc");
+    if (!input || !doc) return;
+
+    const sections = [];
+    let current = null;
+    for (const child of Array.from(doc.children)) {
+        if (child === box) continue;
+        if (child.tagName === "H2") {
+            current = { heading: child, nodes: [child], rows: [] };
+            sections.push(current);
+        } else if (current) {
+            current.nodes.push(child);
+            if (child.tagName === "TABLE") {
+                current.rows.push(...Array.from(child.querySelectorAll("tbody tr")));
+            }
+        }
+    }
+
+    const filter = () => {
+        const q = input.value.trim().toLowerCase();
+        if (!q) {
+            sections.forEach((s) => {
+                s.nodes.forEach((n) => { n.hidden = false; });
+                s.rows.forEach((r) => { r.hidden = false; });
+            });
+            status.textContent = "";
+            return;
+        }
+        const terms = q.split(/\s+/).filter(Boolean);
+        const matches = (text) => terms.every((t) => text.includes(t));
+        let shownSections = 0;
+        let shownRows = 0;
+        for (const s of sections) {
+            if (s.rows.length > 0) {
+                const headingMatches = matches(s.heading.textContent.toLowerCase());
+                let matchedRows = 0;
+                for (const row of s.rows) {
+                    const ok = headingMatches || matches(row.textContent.toLowerCase());
+                    row.hidden = !ok;
+                    if (ok) matchedRows += 1;
+                }
+                const otherText = s.nodes
+                    .filter((n) => n.tagName !== "TABLE")
+                    .map((n) => n.textContent.toLowerCase())
+                    .join(" ");
+                const show = matchedRows > 0 || matches(otherText);
+                s.nodes.forEach((n) => {
+                    if (n.tagName === "TABLE") n.hidden = matchedRows === 0;
+                    else n.hidden = !show;
+                });
+                if (show) shownSections += 1;
+                shownRows += matchedRows;
+            } else {
+                const text = s.nodes.map((n) => n.textContent.toLowerCase()).join(" ");
+                const show = matches(text);
+                s.nodes.forEach((n) => { n.hidden = !show; });
+                if (show) shownSections += 1;
+            }
+        }
+        if (shownSections === 0) {
+            status.textContent = `No help topics matched “${input.value.trim()}”. Try another term or write to support.`;
+        } else {
+            const parts = [`${shownSections} ${shownSections === 1 ? "section" : "sections"}`];
+            if (shownRows > 0) parts.push(`${shownRows} ${shownRows === 1 ? "shortcut" : "shortcuts"}`);
+            status.textContent = `Showing ${parts.join(" · ")}.`;
+        }
+    };
+
+    input.addEventListener("input", filter);
+    if (input.value) filter();
+
+    const revealAnchor = (id) => {
+        if (!id || !input.value.trim()) return;
+        const target = document.getElementById(id);
+        if (target && target.hidden) {
+            input.value = "";
+            filter();
+            target.scrollIntoView();
+        }
+    };
+    document.querySelectorAll('.from a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", () => {
+            const id = link.getAttribute("href").slice(1);
+            revealAnchor(id);
+        });
+    });
+    window.addEventListener("hashchange", () => revealAnchor(location.hash.slice(1)));
+}
+
 if (saleOn) sale();
 copyButtons();
+stickyHeader();
 document.querySelectorAll("[data-demo]").forEach(heroDemo);
+document.querySelectorAll("[data-download-page]").forEach(downloadPage);
+document.querySelectorAll("[data-help-search]").forEach(helpSearch);
 document.querySelectorAll("form.feedback").forEach(sentWith);
 document.querySelectorAll("form[data-endpoint]").forEach(postForm);
 document.querySelectorAll(".buy").forEach(checkout);

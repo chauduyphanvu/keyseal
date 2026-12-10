@@ -85,7 +85,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 84px; }
 body {
     margin: 0;
     background: var(--ground);
@@ -110,7 +110,7 @@ a:hover { text-decoration-thickness: 2px; }
 ::selection { background: var(--ink); color: var(--ground); }
 
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 12px; background: var(--lift); padding: 6px 10px; z-index: 2; }
+.skip:focus { left: 16px; top: 12px; background: var(--lift); padding: 6px 10px; z-index: 30; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Bands run the full width; what's inside them, and every document, sits in one measure. */
@@ -191,8 +191,12 @@ button:disabled { opacity: 0.5; cursor: default; }
 [data-pro-price] s { color: var(--soft); font-weight: 600; font-size: 0.6em; letter-spacing: 0; }
 button [data-pro-price] s { color: inherit; opacity: 0.8; font-size: 0.85em; }
 
-/* Header: the mark, four places to go, and the download. The page you're on has the app's bar over it. */
+/* Header: the mark, four places to go, and the download. Sticks cleanly once scrolled past the hero. */
+.top { position: sticky; top: 0; z-index: 20; }
+.top.is-stuck { border-bottom: 1px solid var(--line); }
+.top.is-stuck .wrap { padding-block: 11px; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; padding-block: 18px; }
+@media (prefers-reduced-motion: no-preference) { .top .wrap { transition: padding-block 0.16s ease-out; } }
 .mark { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 800; font-size: 25px; letter-spacing: -0.03em; }
 .mark .cut { fill: var(--ground); transition: inherit; }
 .top nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
@@ -232,10 +236,33 @@ pre { font-size: 13px; line-height: 1.55; white-space: pre-wrap; background: var
 details { margin-top: 14px; }
 summary { cursor: pointer; font-weight: 700; }
 .release { border-top: 2px solid var(--ink); margin-top: 56px; padding-top: 18px; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); column-gap: 24px; }
-.release h2 { margin-top: 0; font-size: clamp(38px, 4.4vw, 60px); grid-row: span 12; }
-.release > :not(h2) { grid-column: 2; }
-.release > h2 + * { margin-top: 6px; }
+.release-head { grid-row: span 12; }
+.release h2 { margin-top: 0; font-size: clamp(38px, 4.4vw, 60px); }
+.release-date { display: block; margin-top: 8px; font-size: 15px; font-weight: 600; color: var(--soft); }
+.release > :not(.release-head) { grid-column: 2; }
+.release > .release-head + * { margin-top: 6px; }
 .doc > .release:first-child { margin-top: 0; }
+
+/* Download page: Mac instructions first in DOM; JS moves mobile section to top on phones/non-Macs. */
+.download-page { display: flex; flex-direction: column; gap: 56px; }
+.download-page h2 { margin-top: 0; }
+.download-mobile { padding: 28px 30px; border-radius: 24px; background: var(--lift); max-width: 720px; }
+.mobile-only { display: none; }
+html[data-platform="non-mac"] .mobile-only { display: inline; }
+
+/* Help search box. */
+.help-search { margin-bottom: 36px; max-width: var(--measure); }
+.help-search input[type="search"] {
+    width: 100%;
+    font: inherit;
+    color: var(--ink);
+    background: var(--lift);
+    border: 2px solid var(--soft);
+    border-radius: 14px;
+    padding: 13px 16px;
+}
+.help-search input[type="search"]:focus { border-color: var(--ink); outline: 2px solid var(--ink); outline-offset: 0; }
+.help-search-status { min-height: 1.4em; margin-top: 8px; }
 
 /* A table is rows, as the app's list is. */
 table { border-collapse: separate; border-spacing: 0; width: 100%; margin-top: 28px; font-size: 16px; background: var(--lift); border-radius: 18px; overflow: hidden; }
@@ -545,7 +572,9 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
     .rows article p:last-child { grid-column: 1; }
     .cost, .plan { padding: 26px 22px 28px; }
     .release { grid-template-columns: minmax(0, 1fr); }
-    .release > :not(h2) { grid-column: 1; }
+    .release > :not(.release-head) { grid-column: 1; }
+    .release-head { grid-row: auto; margin-bottom: 8px; }
+    .download-mobile { padding: 22px 20px; }
     th, td { padding: 11px 12px; overflow-wrap: anywhere; }
     .doc table td, .doc table th { font-size: 14px; }
     .doc table td:first-child code, .doc table th:first-child code { white-space: normal; overflow-wrap: break-word; }
@@ -564,7 +593,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 
 /* Without script there's the snippet, and none of the demo's controls. */
 @media (scripting: none) {
-    .try, .strip, .wheel { display: none; }
+    .try, .strip, .wheel, .help-search { display: none; }
     .demo-stage { border-radius: 20px; }
 }
 /* With the system's own colors the bars aren't drawn, so the chosen tab is underlined. */
@@ -572,7 +601,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
     .bars i { forced-color-adjust: none; background: CanvasText; }
     .mark .cut { fill: Canvas; }
     .demo-tabs [aria-selected="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
-    .plan, .primitive, .feature, .sides section, .cost, .demo-stage, .try, .request { border: 1px solid CanvasText; }
+    .plan, .primitive, .feature, .sides section, .cost, .demo-stage, .try, .request, .download-mobile { border: 1px solid CanvasText; }
 }
 /* Paper has no grounds: a printer leaves backgrounds out, and what was light on them with it. */
 @media print {
@@ -588,7 +617,8 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
         --quiet-fill: #fff;
         color-scheme: light;
     }
-    .sale, .top nav, .strip, .wheel, .try, .egress-banner, .pipe-bar, .close, .bottom .cols { display: none; }
+    .top { position: static; border-bottom: 0; }
+    .sale, .top nav, .strip, .wheel, .try, .egress-banner, .pipe-bar, .help-search, .close, .bottom .cols { display: none; }
     .button, button { color: #000; background: #fff; border-color: #000; }
     .plan, .primitive, .feature, .sides section, .cost, .request, table { border: 1px solid #999; }
 }
