@@ -1,5 +1,5 @@
 // The site's one script: the interactive four-mode hero demo, Homebrew copy button, sticky header, download page,
-// help search, resend/remind/feedback forms, Paddle's checkout, and the thank-you page's license. No analytics, nothing stored.
+// help search, resend/remind/feedback forms, Paddle's checkout, thank-you page, and cookieless path-only visit ping.
 "use strict";
 
 const api = document.body.dataset.api;
@@ -810,6 +810,32 @@ function helpSearch(box) {
     window.addEventListener("hashchange", () => revealAnchor(location.hash.slice(1)));
 }
 
+// Zero-cookie, zero-PII daily page-view ping (honors Do Not Track; skipped on 404s, prerenders, and non-production origins).
+function trackVisit() {
+    const site = document.body.dataset.site;
+    if (!api || api === "#" || !site || site === "#" || location.origin !== site) return;
+    if (document.body.classList.contains("page-404")) return;
+    if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+    let path = location.pathname.replace(/\/index\.html$/i, "/");
+    if (!path.startsWith("/")) path = "/" + path;
+    if (path !== "/" && !path.endsWith("/")) path += "/";
+    const send = () => {
+        // text/plain avoids a CORS OPTIONS preflight while still sending the JSON body and Origin header.
+        fetch(`${api}/visit`, {
+            method: "POST",
+            credentials: "omit",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({ path }),
+            keepalive: true,
+        }).catch(() => {});
+    };
+    if (document.prerendering) {
+        document.addEventListener("prerenderingchange", send, { once: true });
+    } else {
+        send();
+    }
+}
+
 if (saleOn) sale();
 copyButtons();
 stickyHeader();
@@ -820,3 +846,4 @@ document.querySelectorAll("form.feedback").forEach(sentWith);
 document.querySelectorAll("form[data-endpoint]").forEach(postForm);
 document.querySelectorAll(".buy").forEach(checkout);
 document.querySelectorAll(".license").forEach(license);
+trackVisit();

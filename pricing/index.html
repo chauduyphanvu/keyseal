@@ -27,7 +27,7 @@
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-pricing" data-ground="cobalt" data-api="https://api.keyseal.app">
+<body class="page-pricing" data-ground="cobalt" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap">
@@ -58,7 +58,7 @@
       <li>Import from 8 apps and export anytime</li>
       <li>Every update</li>
     </ul>
-    <a class="button plain" href="../download/">Download Keyseal 2.2.1</a>
+    <a class="button plain" href="../download/">Download Keyseal 2.2.2</a>
   </div>
   <div class="plan" data-ground="slab">
     <h3>Pro</h3>
@@ -105,7 +105,7 @@
   <details><summary>Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?</summary><p>If you only need a handful of static phrases in Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when clipboard pasting fails in Terminal, SSH, or remote desktops; when you want snippets encrypted with Touch ID instead of plaintext YAML; when you want live git/browser context and <code>⌃⌥P</code> inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your day.</p></details>
   <details><summary>Is the $19/year feature renewal a hidden subscription?</summary><p>No. Nothing locks, expires, or nags after year one. Your license is cryptographically signed and verified offline on your Mac—even if our server disappeared tomorrow, Keyseal keeps working forever with every feature released during your year, plus ongoing macOS compatibility fixes. You only pay $19 if a future year's new features are worth it to you.</p></details>
   <details><summary>Why should I trust an indie app with macOS Accessibility permission?</summary><p>You should be cautious with any Accessibility app. Keyseal has no account, no trackers, and only one optional daily update check (<code>GET keyseal.app/appcast.xml</code>). Turn on <strong>Sealed Tap</strong> in Settings and the helper reading keys runs in a macOS sandbox blocked from network and disk writes—passing only matched trigger IDs to the main app. Password fields trigger macOS Secure Input, hiding keys at the OS level. See <a href="../permissions/">Permissions</a> and <a href="../stores/">What Keyseal stores</a>.</p></details>
-  <details><summary>What does Keyseal need?</summary><p>macOS 26 or later, on a Mac with Apple silicon (M1 or later).</p></details>
+  <details><summary>What does Keyseal need?</summary><p>macOS 15 or later, on a Mac with Apple silicon (M1 or later).</p></details>
   <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and Keyseal itself never connects to the network. Your other Macs join with your recovery file.</p></details>
   <details><summary>How do Git Project Overlays work for teams?</summary><p>Commit a <code>.keyseal/</code> folder containing <code>manifest.yaml</code> and <code>.ks</code> snippets into a repository. When a teammate works inside that repo, Keyseal asks for explicit least-privilege approval before mounting those triggers, so teams share workflows over Git with zero cloud accounts.</p></details>
   <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs on the Mac.</p></details>
@@ -125,9 +125,9 @@
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="../download/">Download Keyseal 2.2.1</a>
+      <a class="button" href="../download/">Download Keyseal 2.2.2</a>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
-      <p class="fine">macOS 26 or later, Apple silicon · Native Swift (~20 MB)</p>
+      <p class="fine">macOS 15 or later, Apple silicon · Native Swift (~20 MB)</p>
     </div>
   </div>
 </section>

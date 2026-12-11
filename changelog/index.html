@@ -27,7 +27,7 @@
 
 <script src="../assets/site.js" defer></script>
 </head>
-<body class="page-changelog" data-ground="cobalt" data-api="https://api.keyseal.app">
+<body class="page-changelog" data-ground="cobalt" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top"><div class="wrap">
@@ -46,6 +46,16 @@
 <p class="lede">Every Keyseal release, newest first. <a href="feed.xml">Subscribe via RSS</a>.</p>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.2.2"><div class="release-head"><h2>2.2.2</h2><time class="release-date" datetime="2026-12-10">10 December 2026</time></div>
+<p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
+<ul>
+  <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>
+  <li>First-run setup is now three steps instead of four: the recovery file prompt waits until you've saved snippets, records, or playbooks of your own instead of asking before you type your first trigger.</li>
+  <li>New vaults start with five snippets—including a meeting follow-up with choice stops (<code>;mtg</code>), a live-context bug report (<code>;bug</code>), and an AI-guarded sample (<code>;secret</code>)—so you can try tab stops, ambient context, and <code>neverAI</code> right away.</li>
+  <li>When the 14-day Pro trial ends, Keyseal shows a one-time local summary of your expansions, apps, and Pro features used, with a direct path to keep 10 Free snippets or unlock Pro.</li>
+  <li>Pressing Return inside setup's Try It box confirms choice stops instead of closing the window, and installing a Pro license clears any pending trial-end notification.</li>
+</ul>
+</section>
 <section class="release" id="v2.2.1"><div class="release-head"><h2>2.2.1</h2><time class="release-date" datetime="2026-12-09">9 December 2026</time></div>
 <p>Fixes for snippets with a cursor, which could leave the caret or the text wrong outside Try It.</p>
 <ul>
