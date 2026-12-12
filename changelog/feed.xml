@@ -7,6 +7,19 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.2.3</title>
+      <link>https://keyseal.app/changelog/#v2.2.3</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.3</guid>
+      <pubDate>Fri, 11 Dec 2026 19:39:13 -0500</pubDate>
+      <description><![CDATA[<p>Much faster expansion in terminals and AI coding TUIs, with instant clipboard restoration and tighter clipboard privacy.</p>
+<ul>
+  <li>Long and multi-line snippets (64 bytes or more, or three or more lines) now go into Ghostty, Terminal, iTerm2, Kitty, WezTerm, Warp, and the integrated terminals in VS Code, Cursor, Windsurf, and Antigravity in one atomic bracketed paste instead of key by key—cutting long-prompt delivery from seconds to a few milliseconds in TUIs like Claude Code and <code>agy</code>.</li>
+  <li>Snippets with <code>&#123;&#123;cursor}}</code> near the end paste the long prefix at once and place the caret accurately, while short commands stay typed with zero clipboard churn and sensitive snippets still never touch the clipboard.</li>
+  <li>Your previous clipboard comes back right after the terminal reads the paste instead of waiting a fixed delay, and repeated pastes without a new copy skip re-reading large clipboard payloads over IPC.</li>
+  <li>Concealed, transient, auto-generated, and 1Password clipboard items are never cached in memory, and locking Keyseal or sleeping your Mac clears any cached clipboard snapshot immediately.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.2.2</title>
       <link>https://keyseal.app/changelog/#v2.2.2</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.2</guid>

@@ -3,7 +3,7 @@
 > Keyseal is a local-first typing engine and text expander for macOS. Expand snippets as real keystrokes, pull RAM-only context from your terminal and browser, transform selected text with deterministic Caret Shell pipelines, automate multi-field forms, and guard sensitive text from reaching AI chats. Everything is encrypted locally with AES-256-GCM and a key in macOS Keychain — zero cloud, no account, one-time purchase.
 
 ## Product Facts
-- Current version: 2.2.2
+- Current version: 2.2.3
 - Platform: macOS 15 or later (Apple silicon)
 - Pricing: Free for 10 active snippets (full typing engine, AES-256 vault, Touch ID, delivery checks). Pro is $39 once (no subscription), includes 1 year of new features on all of your Macs and ongoing macOS compatibility fixes; optional renewal is $19/year.
 - Trial: 14 days of Pro on every Mac, counted from first expansion, no credit card required.

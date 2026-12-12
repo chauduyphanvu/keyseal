@@ -3,6 +3,24 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.2.3</title>
+            <pubDate>Fri, 11 Dec 2026 19:39:13 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>2.2.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Much faster expansion in terminals and AI coding TUIs, with instant clipboard restoration and tighter clipboard privacy.</p>
+<ul>
+  <li>Long and multi-line snippets (64 bytes or more, or three or more lines) now go into Ghostty, Terminal, iTerm2, Kitty, WezTerm, Warp, and the integrated terminals in VS Code, Cursor, Windsurf, and Antigravity in one atomic bracketed paste instead of key by key—cutting long-prompt delivery from seconds to a few milliseconds in TUIs like Claude Code and <code>agy</code>.</li>
+  <li>Snippets with <code>&#123;&#123;cursor}}</code> near the end paste the long prefix at once and place the caret accurately, while short commands stay typed with zero clipboard churn and sensitive snippets still never touch the clipboard.</li>
+  <li>Your previous clipboard comes back right after the terminal reads the paste instead of waiting a fixed delay, and repeated pastes without a new copy skip re-reading large clipboard payloads over IPC.</li>
+  <li>Concealed, transient, auto-generated, and 1Password clipboard items are never cached in memory, and locking Keyseal or sleeping your Mac clears any cached clipboard snapshot immediately.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.3/Keyseal-2.2.3.dmg" length="19647070" type="application/octet-stream" sparkle:edSignature="ty1I73ffZPWhXOZ9z9sSxBOzu7QnrVZl8jJizFI6vVQxWOqgKGkn4zb5iUfuRowwAfMZVGD0/Y72/A1Smij/CA=="/>
+        </item>
+        <item>
             <title>2.2.2</title>
             <pubDate>Thu, 10 Dec 2026 22:33:56 -0500</pubDate>
             <link>https://keyseal.app</link>
