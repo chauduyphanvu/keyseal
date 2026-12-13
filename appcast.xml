@@ -3,6 +3,24 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.2.4</title>
+            <pubDate>Sun, 13 Dec 2026 17:26:13 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>2.2.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Reliable Tab Stops across long snippets, web and Electron editors, smart punctuation fields, and Fill-In fallback.</p>
+<ul>
+  <li>Long and multi-line snippets with tab stops now open and step through stops reliably instead of leaving the caret at the end—including in Chrome, Electron apps, Obsidian, Notion, and other rich web editors where the field updates asynchronously after pasting.</li>
+  <li>Tab stops stay aligned in editors that rewrite whitespace or punctuation on insert: non-breaking spaces, collapsed newlines in contenteditable fields, and macOS Smart Quotes, Smart Dashes, and Smart Ellipses no longer cause live stops or linked mirrors to drop out.</li>
+  <li>When an app blocks live accessibility selection or uses a proxy input (such as Monaco, xterm, rich HTML composers, or formatted paste targets), Keyseal cleanly opens the Fill-In sheet instead of bypassing stops or leaving raw placeholders behind.</li>
+  <li>Triggers completed with a word delimiter or Return preserve trailing text, duplicate mirrors wait safely for slow renderers, <code>&#123;&#123;cursor}}</code> stops land accurately at the end of a stop, and password fields remain strictly excluded.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.4/Keyseal-2.2.4.dmg" length="19767959" type="application/octet-stream" sparkle:edSignature="gMQSyt2HYu06+t8/6gxiMOuwqz15xD6T5CA4eeN0qkIgmVr/f4ZbPdxWBeO0yBIBUFgzqaJ0xwgNxW3UzbUhAA=="/>
+        </item>
+        <item>
             <title>2.2.3</title>
             <pubDate>Fri, 11 Dec 2026 19:39:13 -0500</pubDate>
             <link>https://keyseal.app</link>

@@ -46,6 +46,15 @@
 <p class="lede">Every Keyseal release, newest first. <a href="feed.xml">Subscribe via RSS</a>.</p>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.2.4"><div class="release-head"><h2>2.2.4</h2><time class="release-date" datetime="2026-12-13">13 December 2026</time></div>
+<p>Reliable Tab Stops across long snippets, web and Electron editors, smart punctuation fields, and Fill-In fallback.</p>
+<ul>
+  <li>Long and multi-line snippets with tab stops now open and step through stops reliably instead of leaving the caret at the end—including in Chrome, Electron apps, Obsidian, Notion, and other rich web editors where the field updates asynchronously after pasting.</li>
+  <li>Tab stops stay aligned in editors that rewrite whitespace or punctuation on insert: non-breaking spaces, collapsed newlines in contenteditable fields, and macOS Smart Quotes, Smart Dashes, and Smart Ellipses no longer cause live stops or linked mirrors to drop out.</li>
+  <li>When an app blocks live accessibility selection or uses a proxy input (such as Monaco, xterm, rich HTML composers, or formatted paste targets), Keyseal cleanly opens the Fill-In sheet instead of bypassing stops or leaving raw placeholders behind.</li>
+  <li>Triggers completed with a word delimiter or Return preserve trailing text, duplicate mirrors wait safely for slow renderers, <code>&#123;&#123;cursor}}</code> stops land accurately at the end of a stop, and password fields remain strictly excluded.</li>
+</ul>
+</section>
 <section class="release" id="v2.2.3"><div class="release-head"><h2>2.2.3</h2><time class="release-date" datetime="2026-12-11">11 December 2026</time></div>
 <p>Much faster expansion in terminals and AI coding TUIs, with instant clipboard restoration and tighter clipboard privacy.</p>
 <ul>
