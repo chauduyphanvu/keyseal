@@ -46,6 +46,15 @@
 <p class="lede">Every Keyseal release, newest first. <a href="feed.xml">Subscribe via RSS</a>.</p>
 </div></header>
 <div class="doc">
+<section class="release" id="v2.2.5"><div class="release-head"><h2>2.2.5</h2><time class="release-date" datetime="2026-12-14">14 December 2026</time></div>
+<p>Live trigger suggestions beside your caret as you type, plus fuzzy, diacritic-folded, multi-word, and typo-tolerant snippet recall.</p>
+<ul>
+  <li>Live trigger suggestions (Pro): pause briefly after typing your leader (<code>;me</code>) or a symbol prefix your snippets use (<code>@em</code>, <code>!!ad</code>) to see matching triggers beside the caret with matched characters highlighted. Keep typing to narrow live, press Tab or move with ↑↓ and press Return to insert without a trailing space, press Return untouched to send a normal newline in chat, or press Esc to keep typing your exact trigger uninterrupted. Toggle it anytime in Settings › Expanding › Matching.</li>
+  <li>Fuzzy, diacritic-folded, and acronym recall: find snippets by name even when you skip accents (<code>;deja</code> finds “Café déjà vu”), type initials or cross-word letters (<code>;gpr</code> finds “GitHub Pull Request”), or narrow with multiple words in ⌃⌥; (<code>wifi g</code> finds “Guest Wi-Fi”).</li>
+  <li>Typo rescue without surprises: near-miss queries like <code>;emial</code> never silently auto-expand—instead, Keyseal shows a “Closest matches” list beside the caret (and a “Did you mean…?” hint in Try It) so you stay in control.</li>
+  <li>Built for large libraries: exact and fuzzy lookups stay sub-millisecond with 16,000+ snippets, and edit-distance typo rescue runs off the keyboard tap thread so typing never stalls.</li>
+</ul>
+</section>
 <section class="release" id="v2.2.4"><div class="release-head"><h2>2.2.4</h2><time class="release-date" datetime="2026-12-13">13 December 2026</time></div>
 <p>Reliable Tab Stops across long snippets, web and Electron editors, smart punctuation fields, and Fill-In fallback.</p>
 <ul>
@@ -64,7 +73,7 @@
   <li>Concealed, transient, auto-generated, and 1Password clipboard items are never cached in memory, and locking Keyseal or sleeping your Mac clears any cached clipboard snapshot immediately.</li>
 </ul>
 </section>
-<section class="release" id="v2.2.2"><div class="release-head"><h2>2.2.2</h2><time class="release-date" datetime="2026-12-10">10 December 2026</time></div>
+<section class="release" id="v2.2.2"><div class="release-head"><h2>2.2.2</h2></div>
 <p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
 <ul>
   <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>

@@ -3,6 +3,24 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.2.5</title>
+            <pubDate>Mon, 14 Dec 2026 15:47:02 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>2.2.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Live trigger suggestions beside your caret as you type, plus fuzzy, diacritic-folded, multi-word, and typo-tolerant snippet recall.</p>
+<ul>
+  <li>Live trigger suggestions (Pro): pause briefly after typing your leader (<code>;me</code>) or a symbol prefix your snippets use (<code>@em</code>, <code>!!ad</code>) to see matching triggers beside the caret with matched characters highlighted. Keep typing to narrow live, press Tab or move with ↑↓ and press Return to insert without a trailing space, press Return untouched to send a normal newline in chat, or press Esc to keep typing your exact trigger uninterrupted. Toggle it anytime in Settings › Expanding › Matching.</li>
+  <li>Fuzzy, diacritic-folded, and acronym recall: find snippets by name even when you skip accents (<code>;deja</code> finds “Café déjà vu”), type initials or cross-word letters (<code>;gpr</code> finds “GitHub Pull Request”), or narrow with multiple words in ⌃⌥; (<code>wifi g</code> finds “Guest Wi-Fi”).</li>
+  <li>Typo rescue without surprises: near-miss queries like <code>;emial</code> never silently auto-expand—instead, Keyseal shows a “Closest matches” list beside the caret (and a “Did you mean…?” hint in Try It) so you stay in control.</li>
+  <li>Built for large libraries: exact and fuzzy lookups stay sub-millisecond with 16,000+ snippets, and edit-distance typo rescue runs off the keyboard tap thread so typing never stalls.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.5/Keyseal-2.2.5.dmg" length="19934266" type="application/octet-stream" sparkle:edSignature="f/7jMKKQfrOYtZR6Fag/GsmwKvgscwNIdpCrk4ZHr5EFj63slU+LIpxgFRQDmsZWFfKfeH2rOFl5/ZeIviVwBA=="/>
+        </item>
+        <item>
             <title>2.2.4</title>
             <pubDate>Sun, 13 Dec 2026 17:26:13 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -37,25 +55,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.3/Keyseal-2.2.3.dmg" length="19647070" type="application/octet-stream" sparkle:edSignature="ty1I73ffZPWhXOZ9z9sSxBOzu7QnrVZl8jJizFI6vVQxWOqgKGkn4zb5iUfuRowwAfMZVGD0/Y72/A1Smij/CA=="/>
-        </item>
-        <item>
-            <title>2.2.2</title>
-            <pubDate>Thu, 10 Dec 2026 22:33:56 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>11</sparkle:version>
-            <sparkle:shortVersionString>2.2.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
-<ul>
-  <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>
-  <li>First-run setup is now three steps instead of four: the recovery file prompt waits until you've saved snippets, records, or playbooks of your own instead of asking before you type your first trigger.</li>
-  <li>New vaults start with five snippets—including a meeting follow-up with choice stops (<code>;mtg</code>), a live-context bug report (<code>;bug</code>), and an AI-guarded sample (<code>;secret</code>)—so you can try tab stops, ambient context, and <code>neverAI</code> right away.</li>
-  <li>When the 14-day Pro trial ends, Keyseal shows a one-time local summary of your expansions, apps, and Pro features used, with a direct path to keep 10 Free snippets or unlock Pro.</li>
-  <li>Pressing Return inside setup's Try It box confirms choice stops instead of closing the window, and installing a Pro license clears any pending trial-end notification.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.2/Keyseal-2.2.2.dmg" length="19567282" type="application/octet-stream" sparkle:edSignature="3rsF3q8uI6T3zajD+kvn9ROL0n594ZtZlaITKinWw3u0XXg5E46Sx31qT4BKwb/dgGRByDZ3BX6O3tY9rkFuDg=="/>
         </item>
         <item>
             <title>2.2.1</title>
