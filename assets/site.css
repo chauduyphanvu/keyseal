@@ -312,13 +312,17 @@ textarea:focus, input[type="email"]:focus, .pipe-bar input:focus { border-color:
 .status { min-height: 1.5em; margin-top: 12px; font-weight: 600; }
 .status.error { color: var(--alert); }
 .cf-turnstile { margin-top: 12px; }
+.buy-grid { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 28px 44px; align-items: start; max-width: 980px; }
 .buy-box { max-width: 30rem; }
 .buy-box p { margin: 0; max-width: none; }
 .buy-box .buy-code { margin-bottom: 14px; }
 .buy-box button { width: 100%; font-size: 24px; padding: 20px 26px; border-radius: 18px; }
 .buy-box .status:empty { display: none; }
 .buy-box .status { margin-top: 14px; }
-.buy-box + .note { margin-top: 26px; }
+.buy-box + .note, .buy-grid + .note { margin-top: 26px; }
+.buy-summary { padding: 26px 28px; border-radius: 24px; background: var(--lift); }
+.buy-summary h2 { margin-top: 0; font-size: 24px; }
+.buy-summary .checks { margin-top: 16px; font-size: 16px; padding-left: 0; }
 .license .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 
 /* Screenshots: taken at 2×, shown at their own size or narrower. The shadow is in the picture. */
@@ -397,8 +401,24 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 .try { padding: 13px 22px 14px; border-top: 2px solid var(--ground); background: var(--lift); border-radius: 0 0 20px 20px; }
 .try label { display: block; min-height: 1.6em; font: 700 18px/1.4 var(--display); letter-spacing: -0.01em; }
 .try kbd { font: 700 0.95em/1.3 var(--display); }
-.try textarea { display: block; max-width: none; margin-top: 10px; resize: none; background: transparent; padding: 9px 14px; }
+.try-wrap { position: relative; margin-top: 10px; }
+.try textarea { display: block; max-width: none; margin-top: 0; resize: none; background: transparent; padding: 9px 14px; }
 .try-status { font-size: 14px; color: var(--soft); margin-top: 8px; min-height: 1.5em; }
+.suggest-pop { margin-top: 8px; border-radius: 14px; background: var(--ground); border: 2px solid var(--ink); overflow: hidden; }
+.suggest-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--soft); }
+.suggest-head strong { font: 700 13px/1.2 var(--display); color: var(--ink); letter-spacing: -0.01em; }
+.suggest-list { list-style: none; padding: 4px; margin: 0; display: grid; gap: 2px; max-width: none; }
+.suggest-list li { margin-top: 0; }
+.suggest-item { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; text-align: left; background: transparent; color: var(--ink); border: 0; border-radius: 9px; padding: 7px 10px; font: 14.5px/1.3 var(--sans); cursor: pointer; user-select: none; }
+.suggest-item:hover { background: var(--lift); }
+.suggest-item[aria-selected="true"] { background: var(--ink); color: var(--ground); }
+.suggest-trigger { font-family: var(--mono); font-weight: 700; font-size: 14px; white-space: nowrap; }
+.suggest-name { color: var(--soft); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest-item[aria-selected="true"] .suggest-name { color: inherit; opacity: 0.85; }
+.suggest-item mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; font-weight: 800; }
+.suggest-box { margin-top: 28px; padding: 22px 24px; border-radius: 22px; background: var(--lift); max-width: var(--measure); }
+.suggest-box label { display: block; font: 700 18px/1.4 var(--display); letter-spacing: -0.01em; }
+.suggest-box textarea { max-width: none; margin-top: 0; resize: none; background: var(--ground); }
 
 /* The strip: what the demo can show, as the app's strip shows every snippet, a bar each. */
 .strip { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 4px 20px; margin-bottom: 6px; position: relative; z-index: 1; }
@@ -425,8 +445,8 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 .hero-shot figcaption { text-align: center; color: var(--soft); max-width: 60ch; margin: 4px auto 0; }
 
 /* Tiles: each thing Keyseal does in the color of the snippet that does it. */
-.primitives { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
-.primitive { border-radius: 28px; padding: 28px 28px 32px; display: flex; flex-direction: column; container-type: inline-size; min-height: 400px; }
+.primitives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
+.primitive { border-radius: 28px; padding: 28px 28px 32px; display: flex; flex-direction: column; container-type: inline-size; min-height: 340px; }
 .primitive .sign { font: 800 min(60px, calc(100cqi / (var(--n) * 0.56)))/1 var(--display); letter-spacing: -0.025em; white-space: nowrap; min-height: 66px; display: flex; align-items: center; gap: 8px; margin-bottom: auto; padding-bottom: 40px; font-variant-ligatures: no-common-ligatures; }
 .sign kbd { font-size: 31px; line-height: 1.5; padding: 0 0.42em 0.04em; border-radius: 13px; border-bottom-width: 4px; }
 .primitive h3 { font-size: 27px; }
@@ -549,7 +569,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
     .try label { min-height: 3em; }
 }
 @media (max-width: 1000px) {
-    .hero .wrap, .privacy .wrap, .cost { grid-template-columns: minmax(0, 1fr); }
+    .hero .wrap, .privacy .wrap, .cost, .buy-grid { grid-template-columns: minmax(0, 1fr); }
     .hero .wrap > div:first-child { padding-top: 0; }
     .word { font-size: clamp(88px, 24vw, 208px); }
     .promises { grid-template-columns: minmax(0, 1fr); }
@@ -608,7 +628,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 
 /* Without script there's the snippet, and none of the demo's controls. */
 @media (scripting: none) {
-    .try, .strip, .wheel, .help-search { display: none; }
+    .try, .strip, .wheel, .help-search, .suggest-box { display: none; }
     .demo-stage { border-radius: 20px; }
 }
 /* With the system's own colors the bars aren't drawn, so the chosen tab is underlined. */
@@ -616,7 +636,8 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
     .bars i { forced-color-adjust: none; background: CanvasText; }
     .mark .cut { fill: Canvas; }
     .demo-tabs [aria-selected="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
-    .plan, .primitive, .feature, .sides section, .cost, .demo-stage, .try, .request, .download-mobile { border: 1px solid CanvasText; }
+    .suggest-item[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .plan, .primitive, .feature, .sides section, .cost, .demo-stage, .try, .request, .download-mobile, .buy-summary, .suggest-box { border: 1px solid CanvasText; }
 }
 /* Paper has no grounds: a printer leaves backgrounds out, and what was light on them with it. */
 @media print {
@@ -633,7 +654,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
         color-scheme: light;
     }
     .top { position: static; border-bottom: 0; }
-    .sale, .top nav, .strip, .wheel, .try, .egress-banner, .pipe-bar, .help-search, .close, .bottom .cols { display: none; }
+    .sale, .top nav, .strip, .wheel, .try, .egress-banner, .pipe-bar, .help-search, .suggest-box, .close, .bottom .cols { display: none; }
     .button, button { color: #000; background: #fff; border-color: #000; }
-    .plan, .primitive, .feature, .sides section, .cost, .request, table { border: 1px solid #999; }
+    .plan, .primitive, .feature, .sides section, .cost, .request, .buy-summary, table { border: 1px solid #999; }
 }

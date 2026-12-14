@@ -46,12 +46,134 @@ function copyButtons() {
     });
 }
 
-// Interactive 4-mode hero demo: Snippets, Context Bus, AI Egress Guard, and Caret Shell.
+// Interactive 4-mode hero demo: Snippets (with live suggestions & fuzzy typo rescue), Context Bus, AI Egress Guard, and Caret Shell.
 const snippetExamples = [
-    { before: "Please send the contract to ", trigger: ";addr", text: "14 Rue Daguerre, 75014 Paris", after: ". Thanks!", ground: "tangerine" },
-    { before: "", trigger: ";mtg", text: "Hi Sam,\n\nThanks for your time today. Here's what we agreed:\n", after: "", ground: "cobalt" },
-    { before: "See you then.\n", trigger: ";sig", text: "Lan Tran\nSupport lead, Northwind", after: "", ground: "tangerine" },
+    { before: "Please send the contract to ", trigger: ";addr", title: "Office address", text: "14 Rue Daguerre, 75014 Paris", after: ". Thanks!", ground: "tangerine" },
+    { before: "", trigger: ";mtg", title: "Meeting follow-up", text: "Hi Sam,\n\nThanks for your time today. Here's what we agreed:\n", after: "", ground: "cobalt" },
+    { before: "See you then.\n", trigger: ";sig", title: "Email signature", text: "Lan Tran\nSupport lead, Northwind", after: "", ground: "tangerine" },
 ];
+
+const demoCatalog = [
+    ...snippetExamples,
+    { before: "", trigger: ";email", title: "Work email", text: "lan.tran@northwind.example", after: "", ground: "cobalt" },
+    { before: "", trigger: ";deja", title: "Café déjà vu", text: "Let's meet at Café déjà vu at 3pm.", after: "", ground: "tangerine" },
+    { before: "", trigger: ";gpr", title: "GitHub Pull Request", text: "## Summary\n- \n\n## Test plan\n- [ ] ", after: "", ground: "jade" },
+    { before: "", trigger: ";wifi", title: "Guest Wi-Fi", text: "Northwind-Guest · pw: cedar-42", after: "", ground: "cobalt" },
+];
+
+function foldDiacritics(s) {
+    return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}
+
+function damerauDistance(a, b) {
+    const m = a.length, n = b.length;
+    if (Math.abs(m - n) > 2) return 3;
+    const d = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+    for (let i = 0; i <= m; i++) d[i][0] = i;
+    for (let j = 0; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+            const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+            d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+            if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+                d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+            }
+        }
+    }
+    return d[m][n];
+}
+
+function subseqIndices(needle, hay) {
+    const out = [];
+    let ni = 0;
+    for (let hi = 0; hi < hay.length && ni < needle.length; hi++) {
+        if (hay[hi] === needle[ni]) {
+            out.push(hi);
+            ni++;
+        }
+    }
+    return ni === needle.length ? out : null;
+}
+
+function matchCatalog(token) {
+    if (!token.startsWith(";")) return { mode: "none", items: [] };
+    const raw = token.slice(1);
+    const q = foldDiacritics(raw);
+    if (q.length < 2) return { mode: "none", items: [] };
+    const direct = [];
+    for (const item of demoCatalog) {
+        const trig = foldDiacritics(item.trigger);
+        const trigBody = trig.slice(1);
+        const title = foldDiacritics(item.title);
+        if (trigBody.startsWith(q)) {
+            const hits = [0, ...Array.from({ length: q.length }, (_, i) => i + 1)];
+            direct.push({ score: 100 - trigBody.length, item, triggerHits: hits, titleHits: [] });
+            continue;
+        }
+        const titlePos = title.indexOf(q);
+        if (titlePos >= 0) {
+            const hits = Array.from({ length: q.length }, (_, i) => titlePos + i);
+            direct.push({ score: 70 - titlePos, item, triggerHits: [0], titleHits: hits });
+            continue;
+        }
+        const trigSub = subseqIndices(q, trigBody);
+        if (trigSub) {
+            direct.push({ score: 50, item, triggerHits: [0, ...trigSub.map((i) => i + 1)], titleHits: [] });
+            continue;
+        }
+        const titleSub = subseqIndices(q, title);
+        if (titleSub) {
+            direct.push({ score: 40, item, triggerHits: [0], titleHits: titleSub });
+        }
+    }
+    if (direct.length > 0) {
+        direct.sort((a, b) => b.score - a.score);
+        return { mode: "live", items: direct.slice(0, 4) };
+    }
+    if (q.length >= 3) {
+        const fuzzy = [];
+        for (const item of demoCatalog) {
+            const trigBody = foldDiacritics(item.trigger.slice(1));
+            const maxD = q.length >= 5 ? 2 : 1;
+            const d = damerauDistance(q, trigBody);
+            if (d <= maxD) fuzzy.push({ dist: d, item, triggerHits: [0], titleHits: [] });
+        }
+        if (fuzzy.length > 0) {
+            fuzzy.sort((a, b) => a.dist - b.dist);
+            return { mode: "typo", items: fuzzy.slice(0, 3) };
+        }
+    }
+    return { mode: "none", items: [] };
+}
+
+function renderHighlighted(text, indices) {
+    const frag = document.createDocumentFragment();
+    const set = new Set(indices);
+    let buf = "";
+    let marked = false;
+    const flush = () => {
+        if (!buf) return;
+        if (marked) {
+            const m = document.createElement("mark");
+            m.textContent = buf;
+            frag.append(m);
+        } else {
+            frag.append(document.createTextNode(buf));
+        }
+        buf = "";
+    };
+    const chars = Array.from(text);
+    for (let i = 0; i < chars.length; i++) {
+        const hit = set.has(i);
+        if (hit !== marked) {
+            flush();
+            marked = hit;
+        }
+        buf += chars[i];
+    }
+    flush();
+    return frag;
+}
 
 const contextExample = {
     before: "",
@@ -222,11 +344,169 @@ function heroDemo(root) {
     const label = root.querySelector("[data-try-label]");
     const field = root.querySelector("textarea");
     const status = root.querySelector(".try-status");
+    const suggestPop = root.querySelector("[data-suggest-pop]");
+    const suggestTitle = root.querySelector("[data-suggest-title]");
+    const suggestHint = root.querySelector("[data-suggest-hint]");
+    const suggestList = root.querySelector("[data-suggest-list]");
 
     let activeTab = "snippets";
     let runID = 0;
     let paused = reduceMotion;
     let playing = 0;
+    let suggestions = [];
+    let suggestIndex = 0;
+    let suggestMoved = false;
+    let suggestTokenStart = -1;
+    let suggestMode = "none";
+    let dismissedAt = null;
+    let blurTimer = 0;
+    const defaultSnippetsStatus = "This box imitates Keyseal. The real app types straight into your Mac apps.";
+
+    if (field && suggestList) {
+        if (!suggestList.id) suggestList.id = "hero-suggest-list";
+        field.setAttribute("role", "combobox");
+        field.setAttribute("aria-autocomplete", "list");
+        field.setAttribute("aria-controls", suggestList.id);
+        field.setAttribute("aria-expanded", "false");
+    }
+
+    function hideSuggestions() {
+        clearTimeout(blurTimer);
+        blurTimer = 0;
+        const wasTypo = suggestMode === "typo";
+        suggestions = [];
+        suggestIndex = 0;
+        suggestMoved = false;
+        suggestTokenStart = -1;
+        suggestMode = "none";
+        if (suggestPop) suggestPop.hidden = true;
+        if (suggestList) suggestList.replaceChildren();
+        if (field) {
+            field.setAttribute("aria-expanded", "false");
+            field.removeAttribute("aria-activedescendant");
+        }
+        if (wasTypo && activeTab === "snippets") status.textContent = defaultSnippetsStatus;
+    }
+
+    function applySnippet(hit, start, caret, reason = "exact") {
+        if (field.selectionStart !== field.selectionEnd) return;
+        const currentCaret = field.selectionStart;
+        const head = field.value.slice(0, currentCaret);
+        let replaceStart = start;
+        let replaceEnd = caret;
+        if (
+            replaceStart < 0 ||
+            replaceEnd !== currentCaret ||
+            replaceStart > replaceEnd ||
+            !/^;[^\s]*$/.test(field.value.slice(replaceStart, replaceEnd))
+        ) {
+            const m = /(?:^|\s)(;[^\s]*)$/.exec(head);
+            if (!m) {
+                hideSuggestions();
+                return;
+            }
+            replaceStart = currentCaret - m[1].length;
+            replaceEnd = currentCaret;
+        }
+        runID += 1;
+        setPaused(true);
+        const showcaseIdx = snippetExamples.findIndex((e) => e.trigger === hit.trigger);
+        if (showcaseIdx >= 0) turn(showcaseIdx);
+        stage(hit.trigger, hit.ground);
+        show(hit.before + hit.text + hit.after);
+        field.value = field.value.slice(0, replaceStart) + hit.text + field.value.slice(replaceEnd);
+        field.selectionStart = field.selectionEnd = replaceStart + hit.text.length;
+        suggestMode = "none";
+        hideSuggestions();
+        dismissedAt = null;
+        if (reason === "typo") {
+            status.textContent = `Typo rescued with ${hit.trigger} — inserted ${hit.text.length} characters without misfiring.`;
+        } else if (reason === "suggest") {
+            status.textContent = `Picked ${hit.trigger} from live suggestions — no trailing space added.`;
+        } else {
+            status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
+        }
+    }
+
+    function renderSuggestions() {
+        if (!suggestPop || !suggestList) return;
+        if (suggestions.length === 0) {
+            hideSuggestions();
+            return;
+        }
+        suggestTitle.textContent = suggestMode === "typo" ? "Closest matches" : "Live suggestions";
+        suggestHint.textContent = suggestMode === "typo"
+            ? "Typo rescue · Tab to insert"
+            : "Tab to insert · ↑↓ · Esc";
+        suggestPop.dataset.mode = suggestMode;
+        const activeId = `${suggestList.id}-opt-${suggestIndex}`;
+        suggestList.replaceChildren(...suggestions.map((entry, idx) => {
+            const li = document.createElement("li");
+            li.id = `${suggestList.id}-opt-${idx}`;
+            li.className = "suggest-item";
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", String(idx === suggestIndex));
+            const trigSpan = document.createElement("span");
+            trigSpan.className = "suggest-trigger";
+            trigSpan.append(renderHighlighted(entry.item.trigger, entry.triggerHits));
+            const titleSpan = document.createElement("span");
+            titleSpan.className = "suggest-name";
+            titleSpan.append(renderHighlighted(entry.item.title, entry.titleHits));
+            li.append(trigSpan, titleSpan);
+            li.addEventListener("mousedown", (e) => {
+                e.preventDefault();
+                clearTimeout(blurTimer);
+            });
+            li.addEventListener("click", () => {
+                clearTimeout(blurTimer);
+                applySnippet(entry.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+                field.focus();
+            });
+            return li;
+        }));
+        suggestPop.hidden = false;
+        field.setAttribute("aria-expanded", "true");
+        field.setAttribute("aria-activedescendant", activeId);
+    }
+
+    function updateSuggestions() {
+        clearTimeout(blurTimer);
+        if (activeTab !== "snippets" || !suggestPop || field.selectionStart !== field.selectionEnd) {
+            hideSuggestions();
+            return;
+        }
+        const caret = field.selectionStart;
+        const head = field.value.slice(0, caret);
+        const match = /(?:^|\s)(;[^\s]*)$/.exec(head);
+        if (!match) {
+            dismissedAt = null;
+            hideSuggestions();
+            return;
+        }
+        const token = match[1];
+        const tokenStart = caret - token.length;
+        if (dismissedAt === tokenStart) {
+            hideSuggestions();
+            return;
+        }
+        const prevMode = suggestMode;
+        const result = matchCatalog(token);
+        if (result.items.length === 0) {
+            hideSuggestions();
+            return;
+        }
+        suggestions = result.items;
+        suggestMode = result.mode;
+        suggestTokenStart = tokenStart;
+        suggestIndex = 0;
+        suggestMoved = false;
+        renderSuggestions();
+        if (result.mode === "typo") {
+            status.textContent = `No exact match for ${token} — showing closest matches so typos never auto-expand.`;
+        } else if (prevMode === "typo") {
+            status.textContent = defaultSnippetsStatus;
+        }
+    }
 
     // The page's top takes the snippet's color, as the app's window does, and the word is set as large as it fits.
     const stage = (name, ground, letters = name, room = Math.max(3.4, name.length)) => {
@@ -362,15 +642,17 @@ function heroDemo(root) {
         });
         egressBanner.hidden = true;
         pipeBar.hidden = true;
+        hideSuggestions();
+        dismissedAt = null;
         wheel.replaceChildren();
         // Only the snippets go round by themselves, so only they have something to pause.
         pause.hidden = name !== "snippets" || reduceMotion;
 
         if (name === "snippets") {
-            label.innerHTML = 'Your turn. Type <kbd>;addr</kbd>, <kbd>;mtg</kbd> or <kbd>;sig</kbd> here.';
+            label.innerHTML = 'Your turn. Type <kbd>;addr</kbd>, partial <kbd>;me</kbd>, or typo <kbd>;emial</kbd>.';
             field.value = "";
-            field.placeholder = "Please send the contract to ;addr";
-            status.textContent = "This box imitates Keyseal. The real app types straight into your Mac apps.";
+            field.placeholder = "Try ;addr, ;me, or ;emial";
+            status.textContent = defaultSnippetsStatus;
             loopSnippets(token);
         } else if (name === "context") {
             label.innerHTML = 'Your turn. Type <kbd>;bug</kbd>, with simulated context.';
@@ -465,23 +747,78 @@ function heroDemo(root) {
         }
     });
 
+    field.addEventListener("keydown", (e) => {
+        if (activeTab !== "snippets" || suggestions.length === 0) return;
+        if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "ArrowDown") {
+            e.preventDefault();
+            suggestIndex = (suggestIndex + 1) % suggestions.length;
+            suggestMoved = true;
+            renderSuggestions();
+        } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            suggestIndex = (suggestIndex - 1 + suggestions.length) % suggestions.length;
+            suggestMoved = true;
+            renderSuggestions();
+        } else if (e.key === "Tab" && !e.shiftKey) {
+            e.preventDefault();
+            const chosen = suggestions[suggestIndex];
+            if (chosen) applySnippet(chosen.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+        } else if (e.key === "Enter") {
+            if (suggestMoved) {
+                e.preventDefault();
+                const chosen = suggestions[suggestIndex];
+                if (chosen) applySnippet(chosen.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+            } else {
+                suggestMode = "none";
+                hideSuggestions();
+                status.textContent = "Untouched Return stays chat-safe and passes through as a normal newline.";
+            }
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            dismissedAt = suggestTokenStart;
+            suggestMode = "none";
+            hideSuggestions();
+            status.textContent = "Dismissed suggestions for this word — keep typing uninterrupted.";
+        }
+    });
+
+    field.addEventListener("focus", () => {
+        clearTimeout(blurTimer);
+    });
+
+    field.addEventListener("blur", () => {
+        clearTimeout(blurTimer);
+        blurTimer = setTimeout(() => {
+            if (document.activeElement !== field) hideSuggestions();
+        }, 180);
+    });
+
+    field.addEventListener("click", updateSuggestions);
+    field.addEventListener("keyup", (e) => {
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) updateSuggestions();
+    });
+
     field.addEventListener("input", () => {
+        clearTimeout(blurTimer);
+        if (field.selectionStart !== field.selectionEnd) {
+            hideSuggestions();
+            return;
+        }
         const caret = field.selectionStart;
         const head = field.value.slice(0, caret);
 
         if (activeTab === "snippets") {
-            const hit = snippetExamples.find((e) => head.endsWith(e.trigger));
-            if (!hit) return;
-            const start = caret - hit.trigger.length;
-            // What the visitor typed stays until they ask for the next.
-            runID += 1;
-            setPaused(true);
-            turn(snippetExamples.indexOf(hit));
-            stage(hit.trigger, hit.ground);
-            show(hit.before + hit.text + hit.after);
-            field.value = head.slice(0, start) + hit.text + field.value.slice(caret);
-            field.selectionStart = field.selectionEnd = start + hit.text.length;
-            status.textContent = `You typed ${hit.trigger.length} keys. Keyseal typed ${hit.text.length} characters.`;
+            const tokMatch = /(?:^|\s)(;[^\s]*)$/.exec(head);
+            if (tokMatch) {
+                const token = tokMatch[1];
+                const hit = demoCatalog.find((e) => e.trigger === token);
+                if (hit) {
+                    applySnippet(hit, caret - token.length, caret, "exact");
+                    return;
+                }
+            }
+            updateSuggestions();
         } else if (activeTab === "context") {
             if (!head.endsWith(contextExample.trigger)) return;
             const start = caret - contextExample.trigger.length;
@@ -582,6 +919,16 @@ function checkout(root) {
         root.querySelector(".buy-title").textContent = "Renew Keyseal Pro";
         root.querySelector(".buy-what").textContent = root.dataset.renewText;
         button.textContent = root.dataset.renewButton;
+        const summaryHeading = root.querySelector(".buy-summary h2");
+        const summaryList = root.querySelector(".buy-summary .checks");
+        if (summaryHeading) summaryHeading.textContent = "What your renewal includes";
+        if (summaryList) {
+            summaryList.innerHTML =
+                "<li><strong>One-time renewal</strong> — no recurring subscription or auto-renewal.</li>" +
+                "<li><strong>Emailed replacement license</strong> — keeps your license number and arrives at your purchase email.</li>" +
+                "<li><strong>Another year of new features</strong> — keep everything forever after, plus ongoing macOS compatibility fixes.</li>" +
+                "<li><strong>30-day refund</strong> — ask anytime within 30 days, no reason needed.</li>";
+        }
         // Only a license this site sold, and not refunded, can be renewed: asked before anyone pays.
         button.disabled = true;
         fetch(`${api}/renewal?license=${encodeURIComponent(renew)}`)
@@ -836,10 +1183,187 @@ function trackVisit() {
     }
 }
 
+// Standalone live trigger suggestions & typo-rescue playground for the fuzzy recall guide.
+function suggestDemo(root) {
+    const field = root.querySelector("textarea");
+    const status = root.querySelector(".try-status");
+    const suggestPop = root.querySelector("[data-suggest-pop]");
+    const suggestTitle = root.querySelector("[data-suggest-title]");
+    const suggestHint = root.querySelector("[data-suggest-hint]");
+    const suggestList = root.querySelector("[data-suggest-list]");
+    if (!field || !suggestPop || !suggestList) return;
+
+    const defaultStatus = status ? status.textContent : "";
+    let suggestions = [];
+    let suggestIndex = 0;
+    let suggestMoved = false;
+    let suggestTokenStart = -1;
+    let suggestMode = "none";
+    let dismissedAt = null;
+    let blurTimer = 0;
+
+    if (!suggestList.id) suggestList.id = "guide-suggest-list";
+    field.setAttribute("role", "combobox");
+    field.setAttribute("aria-autocomplete", "list");
+    field.setAttribute("aria-controls", suggestList.id);
+    field.setAttribute("aria-expanded", "false");
+
+    const setStatus = (msg) => { if (status) status.textContent = msg; };
+
+    function hide() {
+        clearTimeout(blurTimer);
+        blurTimer = 0;
+        const wasTypo = suggestMode === "typo";
+        suggestions = [];
+        suggestIndex = 0;
+        suggestMoved = false;
+        suggestTokenStart = -1;
+        suggestMode = "none";
+        suggestPop.hidden = true;
+        suggestList.replaceChildren();
+        field.setAttribute("aria-expanded", "false");
+        field.removeAttribute("aria-activedescendant");
+        if (wasTypo) setStatus(defaultStatus);
+    }
+
+    function apply(hit, start, caret, reason) {
+        if (field.selectionStart !== field.selectionEnd) return;
+        const currentCaret = field.selectionStart;
+        const head = field.value.slice(0, currentCaret);
+        let replaceStart = start;
+        let replaceEnd = caret;
+        if (
+            replaceStart < 0 ||
+            replaceEnd !== currentCaret ||
+            replaceStart > replaceEnd ||
+            !/^;[^\s]*$/.test(field.value.slice(replaceStart, replaceEnd))
+        ) {
+            const m = /(?:^|\s)(;[^\s]*)$/.exec(head);
+            if (!m) { hide(); return; }
+            replaceStart = currentCaret - m[1].length;
+            replaceEnd = currentCaret;
+        }
+        field.value = field.value.slice(0, replaceStart) + hit.text + field.value.slice(replaceEnd);
+        field.selectionStart = field.selectionEnd = replaceStart + hit.text.length;
+        suggestMode = "none";
+        hide();
+        dismissedAt = null;
+        if (reason === "typo") setStatus(`Typo rescued with ${hit.trigger} — inserted without misfiring.`);
+        else if (reason === "suggest") setStatus(`Picked ${hit.trigger} from live suggestions — no trailing space added.`);
+        else setStatus(`Expanded ${hit.trigger} (${hit.text.length} characters).`);
+    }
+
+    function render() {
+        if (suggestions.length === 0) { hide(); return; }
+        suggestTitle.textContent = suggestMode === "typo" ? "Closest matches" : "Live suggestions";
+        suggestHint.textContent = suggestMode === "typo" ? "Typo rescue · Tab to insert" : "Tab to insert · ↑↓ · Esc";
+        suggestPop.dataset.mode = suggestMode;
+        const activeId = `${suggestList.id}-opt-${suggestIndex}`;
+        suggestList.replaceChildren(...suggestions.map((entry, idx) => {
+            const li = document.createElement("li");
+            li.id = `${suggestList.id}-opt-${idx}`;
+            li.className = "suggest-item";
+            li.setAttribute("role", "option");
+            li.setAttribute("aria-selected", String(idx === suggestIndex));
+            const trigSpan = document.createElement("span");
+            trigSpan.className = "suggest-trigger";
+            trigSpan.append(renderHighlighted(entry.item.trigger, entry.triggerHits));
+            const titleSpan = document.createElement("span");
+            titleSpan.className = "suggest-name";
+            titleSpan.append(renderHighlighted(entry.item.title, entry.titleHits));
+            li.append(trigSpan, titleSpan);
+            li.addEventListener("mousedown", (e) => { e.preventDefault(); clearTimeout(blurTimer); });
+            li.addEventListener("click", () => {
+                clearTimeout(blurTimer);
+                apply(entry.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+                field.focus();
+            });
+            return li;
+        }));
+        suggestPop.hidden = false;
+        field.setAttribute("aria-expanded", "true");
+        field.setAttribute("aria-activedescendant", activeId);
+    }
+
+    function update() {
+        clearTimeout(blurTimer);
+        if (field.selectionStart !== field.selectionEnd) { hide(); return; }
+        const caret = field.selectionStart;
+        const head = field.value.slice(0, caret);
+        const match = /(?:^|\s)(;[^\s]*)$/.exec(head);
+        if (!match) { dismissedAt = null; hide(); return; }
+        const token = match[1];
+        const tokenStart = caret - token.length;
+        if (dismissedAt === tokenStart) { hide(); return; }
+        const prevMode = suggestMode;
+        const result = matchCatalog(token);
+        if (result.items.length === 0) { hide(); return; }
+        suggestions = result.items;
+        suggestMode = result.mode;
+        suggestTokenStart = tokenStart;
+        suggestIndex = 0;
+        suggestMoved = false;
+        render();
+        if (result.mode === "typo") setStatus(`No exact match for ${token} — showing closest matches so typos never auto-expand.`);
+        else if (prevMode === "typo") setStatus(defaultStatus);
+    }
+
+    field.addEventListener("keydown", (e) => {
+        if (suggestions.length === 0) return;
+        if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === "ArrowDown") { e.preventDefault(); suggestIndex = (suggestIndex + 1) % suggestions.length; suggestMoved = true; render(); }
+        else if (e.key === "ArrowUp") { e.preventDefault(); suggestIndex = (suggestIndex - 1 + suggestions.length) % suggestions.length; suggestMoved = true; render(); }
+        else if (e.key === "Tab" && !e.shiftKey) {
+            e.preventDefault();
+            const chosen = suggestions[suggestIndex];
+            if (chosen) apply(chosen.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+        } else if (e.key === "Enter") {
+            if (suggestMoved) {
+                e.preventDefault();
+                const chosen = suggestions[suggestIndex];
+                if (chosen) apply(chosen.item, suggestTokenStart, field.selectionStart, suggestMode === "typo" ? "typo" : "suggest");
+            } else {
+                suggestMode = "none";
+                hide();
+                setStatus("Untouched Return stays chat-safe and passes through as a normal newline.");
+            }
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            dismissedAt = suggestTokenStart;
+            suggestMode = "none";
+            hide();
+            setStatus("Dismissed suggestions for this word — keep typing uninterrupted.");
+        }
+    });
+    field.addEventListener("focus", () => clearTimeout(blurTimer));
+    field.addEventListener("blur", () => {
+        clearTimeout(blurTimer);
+        blurTimer = setTimeout(() => { if (document.activeElement !== field) hide(); }, 180);
+    });
+    field.addEventListener("click", update);
+    field.addEventListener("keyup", (e) => {
+        if (["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) update();
+    });
+    field.addEventListener("input", () => {
+        clearTimeout(blurTimer);
+        if (field.selectionStart !== field.selectionEnd) { hide(); return; }
+        const caret = field.selectionStart;
+        const head = field.value.slice(0, caret);
+        const tokMatch = /(?:^|\s)(;[^\s]*)$/.exec(head);
+        if (tokMatch) {
+            const token = tokMatch[1];
+            const hit = demoCatalog.find((e) => e.trigger === token);
+            if (hit) { apply(hit, caret - token.length, caret, "exact"); return; }
+        }
+        update();
+    });
+}
+
 if (saleOn) sale();
 copyButtons();
 stickyHeader();
 document.querySelectorAll("[data-demo]").forEach(heroDemo);
+document.querySelectorAll("[data-suggest-demo]").forEach(suggestDemo);
 document.querySelectorAll("[data-download-page]").forEach(downloadPage);
 document.querySelectorAll("[data-help-search]").forEach(helpSearch);
 document.querySelectorAll("form.feedback").forEach(sentWith);

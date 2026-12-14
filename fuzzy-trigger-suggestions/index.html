@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Live trigger suggestions &amp; fuzzy snippet recall on Mac · Keyseal</title>
+<meta name="description" content="Stop memorizing hundreds of text-expander triggers. Keyseal shows live trigger suggestions beside your caret, matches accents, acronyms, and multi-word queries, and rescues typos without misfiring.">
+<link rel="canonical" href="https://keyseal.app/fuzzy-trigger-suggestions/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keyseal">
+<meta property="og:title" content="Live trigger suggestions &amp; fuzzy snippet recall on Mac · Keyseal">
+<meta property="og:description" content="Stop memorizing hundreds of text-expander triggers. Keyseal shows live trigger suggestions beside your caret, matches accents, acronyms, and multi-word queries, and rescues typos without misfiring.">
+<meta property="og:url" content="https://keyseal.app/fuzzy-trigger-suggestions/">
+<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Live trigger suggestions &amp; fuzzy snippet recall on Mac · Keyseal">
+<meta name="twitter:description" content="Stop memorizing hundreds of text-expander triggers. Keyseal shows live trigger suggestions beside your caret, matches accents, acronyms, and multi-word queries, and rescues typos without misfiring.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
+<link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+
+<script src="../assets/site.js" defer></script>
+</head>
+<body class="page-fuzzy-trigger-suggestions" data-ground="cobalt" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top"><div class="wrap">
+  <a class="mark" href="../"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M32 3l5.6 4.2 6.9-.9 2.6 6.4 6.4 2.6-.9 6.9L56.8 28l-2.2 6.6 2.2 6.6-4.2 5.6.9 6.9-6.4 2.6-2.6 6.4-6.9-.9L32 61l-5.6-4.2-6.9.9-2.6-6.4-6.4-2.6.9-6.9L7.2 36l2.2-6.6L7.2 22.8l4.2-5.6-.9-6.9 6.4-2.6 2.6-6.4 6.9.9z"/><path class="cut" d="M24 20h6v10l10.200-10h8.800L37 31.400 49.600 45h-8.700l-9.200-10.300-1.700 1.600V45h-6z"/></svg>Keyseal</a>
+  <nav aria-label="Site">
+    <a href="../pricing/">Pricing</a>
+    
+    <a class="hide-narrow" href="../stores/">What Keyseal stores</a>
+    <a href="../help/">Help</a>
+    <a class="button small" href="../download/">Download</a>
+  </nav>
+</div></header>
+<main id="main">
+<header class="page-head"><div class="wrap">
+<p class="eyebrow">Guide</p>
+<h1>Never forget a snippet trigger again</h1>
+<p class="lede">Every text expander feels great with ten snippets and falls apart at two hundred. Keyseal Pro shows live trigger suggestions beside your caret as you type, recalls snippets by initials or accent-free words, and rescues typos without ever auto-expanding by mistake.</p>
+<p class="cta"><a class="button" href="../download/">Download Keyseal 2.2.5</a> <a class="more" href="../pricing/">See pricing</a></p>
+</div></header>
+<div class="doc">
+<div class="suggest-box" data-suggest-demo>
+  <label for="guide-try-field">Try it here: type <kbd>;me</kbd>, <kbd>;cafe</kbd>, <kbd>;gp</kbd>, or mistype <kbd>;emial</kbd>.</label>
+  <div class="try-wrap">
+    <textarea id="guide-try-field" rows="1" spellcheck="false" autocomplete="off" placeholder="Try ;me, ;cafe, ;gp, or ;emial"></textarea>
+    <div class="suggest-pop" data-suggest-pop hidden>
+      <div class="suggest-head">
+        <strong data-suggest-title>Live suggestions</strong>
+        <span data-suggest-hint>Tab to insert · ↑↓ · Esc</span>
+      </div>
+      <ul class="suggest-list" role="listbox" aria-label="Trigger suggestions" data-suggest-list></ul>
+    </div>
+  </div>
+  <p class="try-status" role="status">Simulated Keyseal chooser. Press Tab or ↑↓ + Return to insert, untouched Return for a newline, or Esc to dismiss.</p>
+</div>
+
+<h2>The wall every text-expander user hits</h2>
+<p>Once your library passes a few dozen snippets, you start hesitating before every shortcut: was your work email <code>;email</code>, <code>;mail</code>, or <code>;me</code>? Did you name the GitHub template <code>;pr</code> or <code>;ghpr</code>? Most expanders make you either memorize every exact string or stop typing to open a separate launcher window.</p>
+
+<h2>Live trigger suggestions beside your caret</h2>
+<p>With Keyseal Pro, type at least two characters after your leader (like <code>;me</code>) or a symbol prefix your snippets use (like <code>@em</code> or <code>!!ad</code>) and pause for a beat. Keyseal opens a compact list right beside your caret with matched characters highlighted:</p>
+<ul>
+  <li><strong>Keep typing to narrow live:</strong> After the initial 200 ms pause, every next letter filters the list instantaneously with zero flicker.</li>
+  <li><strong>Tab or arrow + Return to insert:</strong> Press <kbd>Tab</kbd> to take the top match, or move with <kbd>↓</kbd>/<kbd>↑</kbd> and press <kbd>Return</kbd>. Keyseal inserts cleanly without leaving a stray trailing space behind.</li>
+  <li><strong>Chat-safe untouched Return:</strong> In Slack, Messages, or AI chats, pressing <kbd>Return</kbd> without moving the selection dismisses the list and sends your normal newline—never hijacking your message.</li>
+  <li><strong>Sticky Escape:</strong> Press <kbd>Esc</kbd> to dismiss suggestions for the current word and keep typing your exact trigger uninterrupted.</li>
+  <li><strong>Always optional:</strong> Toggle it anytime in <strong>Settings › Expanding › Matching › Suggest triggers as you type</strong>. Note that live suggestions require the standard keyboard tap and turn off while <strong>Sealed Tap</strong> or the <strong>Keyseal keyboard</strong> is active (since Sealed Tap withholds partial keystrokes from the main app).</li>
+</ul>
+
+<h2>Fuzzy, diacritic-folded, acronym &amp; multi-word recall</h2>
+<p>Whether you're typing a leader trigger inline or searching in the caret chooser (<kbd>⌃⌥;</kbd>), Keyseal matches how people actually remember names:</p>
+<ul>
+  <li><strong>Skip accents and diacritics:</strong> Typing <code>;deja</code> finds “Café déjà vu” and <code>;resume</code> finds “Résumé template”.</li>
+  <li><strong>Type initials or cross-word letters:</strong> Typing <code>;gpr</code> finds “GitHub Pull Request” and <code>;eod</code> finds “End of Day Summary”.</li>
+  <li><strong>Multi-word narrowing in <kbd>⌃⌥;</kbd>:</strong> Press <kbd>⌃⌥;</kbd> and type <code>wifi g</code> to zero in on “Guest Wi-Fi” without typing a single character into the underlying app.</li>
+</ul>
+
+<h2>Typo rescue that never misfires</h2>
+<p>Near-miss typos like <code>;emial</code> or <code>;addres</code> should never silently expand into the wrong snippet. Instead, Keyseal runs edit-distance matching asynchronously off the keyboard tap thread and shows a <strong>“Closest matches”</strong> list beside your caret (and a <strong>“Did you mean…?”</strong> hint in Try It) so you confirm the fix yourself.</p>
+
+<h2>Built for 16,000+ snippet libraries</h2>
+<p>Exact and fuzzy lookups stay sub-millisecond even with 16,000+ snippets in your vault, and edit-distance typo rescue runs asynchronously off the keyboard tap thread so typing never stalls—all encrypted locally on your Mac with zero cloud latency.</p>
+
+<p class="note">Download Keyseal 2.2.5 with 14 days of Pro free on every Mac and no credit card required.</p>
+</div>
+<section class="close" data-ground="cobalt">
+  <div class="wrap">
+    <div>
+      <h2>Try Keyseal free</h2>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
+    </div>
+    <div class="close-actions">
+      <a class="button" href="../download/">Download Keyseal 2.2.5</a>
+      <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
+      <p class="fine">macOS 15 or later, Apple silicon · Native Swift (~20 MB)</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="bottom"><div class="wrap">
+  <div class="cols">
+    <div data-mark="cobalt"><h3>Keyseal</h3><ul>
+      <li><a href="../pricing/">Pricing</a></li>
+      <li><a href="../apps/">Tested apps</a></li>
+      <li><a href="../changelog/">What's new</a></li>
+      <li><a href="../press/">Press</a></li>
+    </ul></div>
+    <div data-mark="sun"><h3>Help</h3><ul>
+      <li><a href="../help/">Help</a></li>
+      <li><a href="../feedback/">Send feedback</a></li>
+      <li><a href="../resend/">Resend my license</a></li>
+      <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="vault"><h3>Your data</h3><ul>
+      <li><a href="../stores/">What Keyseal stores</a></li>
+      <li><a href="../formats/">File formats</a></li>
+      <li><a href="../privacy/">Privacy</a></li>
+      <li><a href="../acknowledgements/">Acknowledgements</a></li>
+    </ul></div>
+    <div data-mark="unfiled"><h3>Buying</h3><ul>
+      <li><a href="../terms/">Terms</a></li>
+      <li><a href="../refunds/">Refunds</a></li>
+      <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
+    </ul></div>
+  </div>
+  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+</div></footer>
+</body>
+</html>

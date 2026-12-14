@@ -44,7 +44,7 @@
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Guide</p>
 <h1>A Mac text expander that works in Terminal &amp; SSH</h1>
-<p class="lede">Most Mac expanders paste your snippet through the clipboard. In terminals, SSH sessions, tmux panes, and remote desktops, pasting clobbers your clipboard, breaks bracketed paste, or drops characters. Keyseal types plain snippets as real keystrokes.</p>
+<p class="lede">Most Mac expanders paste every snippet through the clipboard. In terminals, SSH sessions, tmux panes, and remote desktops, sloppy pasting clobbers your clipboard or drops characters. Keyseal types short commands as real keystrokes with delivery read-back, and delivers long terminal prompts in milliseconds via atomic bracketed paste.</p>
 <p class="cta"><a class="button" href="../download/">Download Keyseal 2.2.5</a> <a class="more" href="../pricing/">See pricing</a></p>
 </div></header>
 <div class="doc">
@@ -57,17 +57,17 @@
 
 <h2>How Keyseal handles terminals differently</h2>
 <ul>
-  <li><strong>Real keystrokes, in order.</strong> Plain snippets are synthesized as ordered key events without touching your clipboard. Formatted snippets paste cleanly and restore your clipboard immediately.</li>
-  <li><strong>Delivery that checks itself (Free).</strong> After every expansion, Keyseal reads the field back where the app exposes it. When a slow app or remote desktop drops keys, Keyseal retries more slowly and remembers that pace for that app automatically—no manual typing-delay sliders.</li>
-  <li><strong>Fill-in forms for terminal prompts.</strong> When a snippet has tab stops inside a terminal that can't select ranges, Keyseal opens a compact fill-in form right beside your caret and types the finished result once you press Return.</li>
+  <li><strong>Real keystrokes for commands, millisecond bracketed paste for long prompts.</strong> Short snippets are synthesized as ordered key events without touching your clipboard. Long and multi-line snippets (64+ bytes or 3+ lines) go into Ghostty, Terminal, iTerm2, Kitty, WezTerm, Warp, and the integrated terminals in VS Code, Cursor, Windsurf, and Antigravity in one atomic bracketed paste—cutting long prompts in Claude Code or <code>agy</code> from seconds to milliseconds while restoring your previous clipboard immediately. Sensitive snippets never touch the clipboard.</li>
+  <li><strong>Delivery that checks itself (Free).</strong> After every typed expansion, Keyseal reads the field back where the app exposes it. When a slow app or remote desktop drops keys, Keyseal retries more slowly and remembers that pace for that app automatically—no manual typing-delay sliders.</li>
+  <li><strong>Fill-in forms for terminal &amp; proxy editors.</strong> When a snippet has tab stops inside a terminal, Monaco, xterm, or another editor that can't select ranges live, Keyseal opens a compact fill-in form right beside your caret and types the finished result once you press Return.</li>
   <li><strong>RAM-only terminal &amp; git context (Pro).</strong> Drop your current <code>&#123;&#123;term.branch}}</code>, <code>&#123;&#123;term.sha}}</code>, <code>&#123;&#123;term.cmd}}</code>, and <code>&#123;&#123;term.exit}}</code> directly into PR descriptions, bug reports, or commit messages. Context frames stay strictly in RAM and are never written to disk.</li>
-  <li><strong>Deterministic Caret Shell pipes (Pro).</strong> Select log lines or IDs anywhere and press <kbd>⌃⌥P</kbd> to run inline transforms like <code>redact | unique | sort</code>, <code>sqlIn</code>, <code>jsonFmt</code>, or <code>extract /id=(\d+)/</code> without opening a subshell or executing arbitrary scripts.</li>
+  <li><strong>Deterministic Caret Shell pipes &amp; <code>ks mcp</code> (Pro).</strong> Select log lines or IDs anywhere and press <kbd>⌃⌥P</kbd> to run inline transforms like <code>redact | unique | sort</code>, <code>sqlIn</code>, <code>jsonFmt</code>, or <code>extract /id=(\d+)/</code> without executing arbitrary scripts—or let Claude Code and Cursor stage text at your caret via <code>ks mcp</code> until you press Tab.</li>
 </ul>
 
 <h2>Compare with what you use today</h2>
 <p>Already keeping snippets in another tool? Import them in seconds and preview every conversion before anything is added:</p>
 <ul>
-  <li><a href="../espanso-alternative/">Moving from Espanso</a> — native Mac window, AES-256 vault, and real keystrokes even past 100 characters.</li>
+  <li><a href="../espanso-alternative/">Moving from Espanso</a> — native Mac window, AES-256 vault, real keystrokes with delivery read-back, and millisecond atomic bracketed paste for long terminal prompts.</li>
   <li><a href="../raycast-alternative/">Moving from Raycast</a> — dedicated typing engine with delivery read-back, Touch ID, and zero cloud sync subscription.</li>
   <li><a href="../apple-text-replacement/">Why not Apple's Text Replacement?</a> — Apple's built-in replacements don't expand reliably in terminals or custom editors.</li>
 </ul>

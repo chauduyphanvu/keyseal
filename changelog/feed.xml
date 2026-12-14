@@ -49,7 +49,7 @@
       <title>Keyseal 2.2.2</title>
       <link>https://keyseal.app/changelog/#v2.2.2</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.2</guid>
-      <pubDate>Mon, 14 Dec 2026 21:05:04 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:27:35 +0000</pubDate>
       <description><![CDATA[<p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
 <ul>
   <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>
