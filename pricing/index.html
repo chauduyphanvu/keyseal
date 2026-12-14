@@ -4,27 +4,135 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Pricing · Keyseal</title>
-<meta name="description" content="Keyseal is free for 10 active snippets. Pro is $39 once with a year of new features, live trigger suggestions, fuzzy recall, AI egress sealing, ambient context, caret pipelines, playbooks, and every fix for new macOS versions.">
+<title>Pricing — Keyseal Mac Text Expander ($39 Once)</title>
+<meta name="description" content="Free for 10 active snippets with AES-256 vault and Touch ID. Keyseal Pro is $39 once with live fuzzy recall, AI Egress Guard, and 1 year of features.">
 <link rel="canonical" href="https://keyseal.app/pricing/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Pricing · Keyseal">
-<meta property="og:description" content="Keyseal is free for 10 active snippets. Pro is $39 once with a year of new features, live trigger suggestions, fuzzy recall, AI egress sealing, ambient context, caret pipelines, playbooks, and every fix for new macOS versions.">
+<meta property="og:title" content="Pricing — Keyseal Mac Text Expander ($39 Once)">
+<meta property="og:description" content="Free for 10 active snippets with AES-256 vault and Touch ID. Keyseal Pro is $39 once with live fuzzy recall, AI Egress Guard, and 1 year of features.">
 <meta property="og:url" content="https://keyseal.app/pricing/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pricing · Keyseal">
-<meta name="twitter:description" content="Keyseal is free for 10 active snippets. Pro is $39 once with a year of new features, live trigger suggestions, fuzzy recall, AI egress sealing, ambient context, caret pipelines, playbooks, and every fix for new macOS versions.">
+<meta name="twitter:title" content="Pricing — Keyseal Mac Text Expander ($39 Once)">
+<meta name="twitter:description" content="Free for 10 active snippets with AES-256 vault and Touch ID. Keyseal Pro is $39 once with live fuzzy recall, AI Egress Guard, and 1 year of features.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Keyseal",
+          "item": "https://keyseal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Pricing \u2014 Keyseal Mac Text Expander ($39 Once)",
+          "item": "https://keyseal.app/pricing/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you only need a handful of static phrases in Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when clipboard pasting fails in Terminal, SSH, or remote desktops; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted with Touch ID instead of plaintext YAML; when you want live git/browser context and \u2303\u2325P inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the $19/year feature renewal a hidden subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing locks, expires, or nags after year one. Your license is cryptographically signed and verified offline on your Mac\u2014even if our server disappeared tomorrow, Keyseal keeps working forever with every feature released during your year, plus ongoing macOS compatibility fixes. You only pay $19 if a future year's new features are worth it to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should I trust an indie app with macOS Accessibility permission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You should be cautious with any Accessibility app. Keyseal has no account, no trackers, and only one optional daily update check ( GET keyseal.app/appcast.xml ). Turn on Sealed Tap in Settings \u203a Privacy & Vault and the helper reading keys runs in a macOS sandbox blocked from network and disk writes\u2014passing only matched trigger IDs to the main app. Password fields trigger macOS Secure Input, hiding keys at the OS level. See Permissions and What Keyseal stores ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Keyseal need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "macOS 15 or later, on a Mac with Apple silicon (M1 or later)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it sync between my Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and Keyseal itself never connects to the network. Your other Macs join with your recovery file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Git Project Overlays work for teams?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Commit a .keyseal/ folder containing manifest.yaml and .ks snippets into a repository. When a teammate works inside that repo, Keyseal asks for explicit least-privilege approval before mounting those triggers, so teams share workflows over Git with zero cloud accounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an iPhone or iPad app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Keyseal runs on the Mac."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can snippets hold formatting or images?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with Pro: bold, italic, underline, colours, links and pictures, or write in Markdown with semantic formatting so Keyseal adapts to each target app. Formatted snippets paste cleanly and put your clipboard right back. Plain snippets are typed as keystrokes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a discount for students and teachers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, half off Pro. Write to support@keyseal.app from your school or university address, and we'll send a code."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Something missing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tell us on the feedback page ."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-pricing" data-ground="cobalt" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
@@ -144,9 +252,17 @@
     </ul></div>
     <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
+      <li><a href="../support/">Support</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="jade"><h3>Guides</h3><ul>
+      <li><a href="../compare/">Compare expanders</a></li>
+      <li><a href="../terminal-text-expander/">Terminal &amp; SSH</a></li>
+      <li><a href="../fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
+      <li><a href="../ai-egress-guard/">AI Egress Guard</a></li>
+      <li><a href="../one-time-text-expander/">One-time pricing</a></li>
     </ul></div>
     <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>

@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Keyseal: the private Mac text expander that guards your secrets</title>
-<meta name="description" content="The Mac text expander with live trigger suggestions, fuzzy recall, real-keystroke terminal expansion, and AI Egress Guard before ChatGPT or Claude. $39 once, zero cloud.">
+<title>Keyseal — Private Mac Text Expander &amp; AI Secret Guard</title>
+<meta name="description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
 <link rel="canonical" href="https://keyseal.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Keyseal: the private Mac text expander that guards your secrets">
-<meta property="og:description" content="The Mac text expander with live trigger suggestions, fuzzy recall, real-keystroke terminal expansion, and AI Egress Guard before ChatGPT or Claude. $39 once, zero cloud.">
+<meta property="og:title" content="Keyseal — Private Mac Text Expander &amp; AI Secret Guard">
+<meta property="og:description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
 <meta property="og:url" content="https://keyseal.app/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keyseal: the private Mac text expander that guards your secrets">
-<meta name="twitter:description" content="The Mac text expander with live trigger suggestions, fuzzy recall, real-keystroke terminal expansion, and AI Egress Guard before ChatGPT or Claude. $39 once, zero cloud.">
+<meta name="twitter:title" content="Keyseal — Private Mac Text Expander &amp; AI Secret Guard">
+<meta name="twitter:description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
@@ -27,39 +27,147 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Keyseal",
-  "description": "The Mac text expander with live trigger suggestions, fuzzy recall, real-keystroke terminal expansion, and AI Egress Guard before ChatGPT or Claude. $39 once, zero cloud.",
-  "url": "https://keyseal.app/",
-  "softwareVersion": "2.2.5",
-  "operatingSystem": "macOS 15 or later (Apple silicon)",
-  "applicationCategory": "UtilitiesApplication",
-  "image": "https://keyseal.app/assets/og-card.png",
-  "screenshot": [
-    "https://keyseal.app/assets/shots/snippets-light.png",
-    "https://keyseal.app/assets/shots/editor-light.png",
-    "https://keyseal.app/assets/shots/playbooks-light.png",
-    "https://keyseal.app/assets/shots/activity-light.png"
-  ],
-  "publisher": {
-    "@type": "Organization",
-    "name": "Ardenfold"
-  },
-  "offers": [
+  "@graph": [
     {
-      "@type": "Offer",
-      "name": "Free",
-      "price": "0",
-      "priceCurrency": "USD"
+      "@type": "SoftwareApplication",
+      "name": "Keyseal",
+      "description": "Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.",
+      "url": "https://keyseal.app/",
+      "softwareVersion": "2.2.5",
+      "operatingSystem": "macOS 15 or later (Apple silicon)",
+      "applicationCategory": "UtilitiesApplication",
+      "image": "https://keyseal.app/assets/og-card.png",
+      "screenshot": [
+        "https://keyseal.app/assets/shots/snippets-light.png",
+        "https://keyseal.app/assets/shots/editor-light.png",
+        "https://keyseal.app/assets/shots/playbooks-light.png",
+        "https://keyseal.app/assets/shots/activity-light.png"
+      ],
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ardenfold"
+      },
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Free",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Pro",
+          "price": "39",
+          "priceCurrency": "USD"
+        }
+      ],
+      "downloadUrl": "https://keyseal.app/download/"
     },
     {
-      "@type": "Offer",
-      "name": "Pro",
-      "price": "39",
-      "priceCurrency": "USD"
+      "@type": "WebSite",
+      "name": "Keyseal",
+      "url": "https://keyseal.app/"
+    },
+    {
+      "@type": "Organization",
+      "name": "Ardenfold",
+      "url": "https://keyseal.app/",
+      "logo": "https://keyseal.app/assets/seal.svg"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you only need a few static phrases in Apple Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when pasting fails in Terminal, SSH, or remote desktops; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted behind Touch ID instead of plaintext YAML; when you need live git/URL context and \u2303\u2325P inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your week."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I forget a trigger or mistype it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "With Pro, pausing briefly after typing your leader (like ;me ) or a symbol prefix ( @em , !!ad ) opens a compact live suggestions list beside your caret with matched characters highlighted\u2014keep typing to narrow, press Tab to insert, or press Esc to keep typing uninterrupted. Fuzzy recall handles skipped accents ( ;deja ), acronyms ( ;gpr ), and multi-word search in \u2303\u2325; , while typos like ;emial show a \u201cClosest matches\u201d picker instead of silently misfiring."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the $19/year feature renewal a hidden subscription?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing stops, locks, or nags after year one. Your license is cryptographically signed and verified offline on your Mac\u2014even if our server disappeared tomorrow, Keyseal keeps working forever with every feature released during your year, plus ongoing macOS compatibility fixes. You only pay $19 if a future year's new features are worth it to you."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why should I trust an indie app with macOS Accessibility permission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You should be paranoid about Accessibility apps. Three concrete safeguards: (1) Keyseal has zero analytics, no account, and only one optional daily update check ( GET keyseal.app/appcast.xml , inspectable in Little Snitch). (2) Turn on Sealed Tap in Settings \u203a Privacy & Vault and the helper reading keystrokes runs in a macOS sandbox blocked from network and file writes, passing only matched trigger IDs to the main app. (3) Password fields trigger macOS Secure Input, hiding keys at the OS level. Read Permissions ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does AI Egress Guard protect sensitive text?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Before a protected snippet expands, Keyseal checks the active app and browser host. Inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, snippets tagged neverAI , neverWeb , or internal-only are intercepted with a one-click Insert redacted option or cancel; snippets marked Sensitive require Touch ID override or cancel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Ambient Context Bus record my screen or terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Context frames (such as your current git branch, last terminal command, or active browser URL) are kept strictly in RAM in memory-only structures that are never serialized to disk or sent over the network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a wax seal prove?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That the text was typed by someone holding your key, and that nothing in it has changed since. With a domain, the key is published in your DNS, so only whoever runs the domain can seal as it. The reader checks it on the verifier page , in their browser; the text they paste goes nowhere."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work in password fields?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Password fields turn on macOS's Secure Input, which hides keys from every app like Keyseal, so nothing expands there. More about Secure Input ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it sync between my Macs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and Keyseal itself never connects to the network."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there an iPhone or iPad app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Keyseal runs natively on the Mac (macOS 15 or later, Apple silicon)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get my snippets out again?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Export your snippets whenever you like, on Free or Pro. File formats shows how each file is laid out."
+          }
+        }
+      ]
     }
-  ],
-  "downloadUrl": "https://keyseal.app/download/"
+  ]
 }
 </script>
 <script src="./assets/site.js" defer></script>
@@ -252,7 +360,7 @@
   <div class="wrap">
     <p class="eyebrow">Switching</p>
     <h2>Leaving a subscription? Bring your snippets.</h2>
-    <p class="sub">Keyseal shows every snippet before anything is added: what it'll type, what changed, and which ones it can't bring over. Pick where you're coming from.</p>
+    <p class="sub">Keyseal shows every snippet before anything is added: what it'll type, what changed, and which ones it can't bring over. Pick where you're coming from, or <a href="compare/">compare all 8 alternatives side by side</a>.</p>
     <ul class="route">
       <li><a href="textexpander-alternative/">TextExpander</a></li>
       <li><a href="typinator-alternative/">Typinator</a></li>
@@ -410,9 +518,17 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
     </ul></div>
     <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="./help/">Help</a></li>
+      <li><a href="./support/">Support</a></li>
       <li><a href="./feedback/">Send feedback</a></li>
       <li><a href="./resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="jade"><h3>Guides</h3><ul>
+      <li><a href="./compare/">Compare expanders</a></li>
+      <li><a href="./terminal-text-expander/">Terminal &amp; SSH</a></li>
+      <li><a href="./fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
+      <li><a href="./ai-egress-guard/">AI Egress Guard</a></li>
+      <li><a href="./one-time-text-expander/">One-time pricing</a></li>
     </ul></div>
     <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="./stores/">What Keyseal stores</a></li>

@@ -336,6 +336,7 @@ img { max-width: 100%; height: auto; }
 /* A folder's mark, where its color isn't the ground. */
 [data-mark="cobalt"] { --mark: var(--cobalt); }
 [data-mark="sun"] { --mark: var(--sun); }
+[data-mark="jade"] { --mark: var(--jade); }
 [data-mark="vault"] { --mark: var(--vault); }
 [data-mark="unfiled"] { --mark: var(--unfiled); }
 
@@ -343,7 +344,7 @@ img { max-width: 100%; height: auto; }
 .bottom { padding-block: 64px 48px; }
 .bottom .wrap { border-top: 2px solid var(--ink); padding-inline: 0; padding-top: 26px; width: calc(100% - 2 * var(--gutter)); max-width: calc(1320px - 2 * var(--gutter)); }
 main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
-.bottom .cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 24px; }
+.bottom .cols { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 24px; }
 .bottom h3 { font-size: 21px; display: flex; align-items: center; gap: 9px; }
 .bottom h3::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--mark); }
 .bottom ul { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; font-size: 16px; }

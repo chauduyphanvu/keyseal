@@ -4,27 +4,104 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard</title>
-<meta name="description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<title>AI Egress Guard for Mac: Stop Leaks to ChatGPT · Keyseal</title>
+<meta name="description" content="Intercept sensitive snippets and secrets before they reach ChatGPT, Claude, or Gemini—with one-click redaction, Touch ID, and zero cloud proxy.">
 <link rel="canonical" href="https://keyseal.app/ai-egress-guard/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard">
-<meta property="og:description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<meta property="og:title" content="AI Egress Guard for Mac: Stop Leaks to ChatGPT · Keyseal">
+<meta property="og:description" content="Intercept sensitive snippets and secrets before they reach ChatGPT, Claude, or Gemini—with one-click redaction, Touch ID, and zero cloud proxy.">
 <meta property="og:url" content="https://keyseal.app/ai-egress-guard/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stop pasting secrets into ChatGPT &amp; Claude on Mac · Keyseal AI Egress Guard">
-<meta name="twitter:description" content="Block sensitive snippets, API keys, and client data before they land in ChatGPT, Claude, Gemini, or Perplexity—with one-click redaction, Touch ID, and zero cloud proxy.">
+<meta name="twitter:title" content="AI Egress Guard for Mac: Stop Leaks to ChatGPT · Keyseal">
+<meta name="twitter:description" content="Intercept sensitive snippets and secrets before they reach ChatGPT, Claude, or Gemini—with one-click redaction, Touch ID, and zero cloud proxy.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Keyseal",
+          "item": "https://keyseal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "AI Egress Guard for Mac: Stop Leaks to ChatGPT",
+          "item": "https://keyseal.app/ai-egress-guard/"
+        }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "headline": "AI Egress Guard for Mac: Stop Leaks to ChatGPT",
+      "description": "Intercept sensitive snippets and secrets before they reach ChatGPT, Claude, or Gemini\u2014with one-click redaction, Touch ID, and zero cloud proxy.",
+      "url": "https://keyseal.app/ai-egress-guard/",
+      "mainEntityOfPage": "https://keyseal.app/ai-egress-guard/",
+      "dateModified": "2026-12-14",
+      "image": "https://keyseal.app/assets/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Ardenfold"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ardenfold"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which AI chats does Keyseal AI Egress Guard recognize?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keyseal recognizes ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok across major browsers and desktop apps, and you can also lock snippets to specific internal domains or block all browsers with neverWeb ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AI Egress Guard send my text to a server to scan for secrets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Egress checks, keyed secret fingerprints, and \u2303\u2325P redact pipelines run strictly in local RAM on your Mac. Keyseal makes zero network requests when checking or redacting text."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens when a Sensitive snippet is triggered inside an AI chat?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Snippets marked Sensitive never offer silent fallback or clipboard paste\u2014they are intercepted and require explicit Touch ID override or cancel. Non-sensitive snippets tagged neverAI or neverWeb offer one-click Insert redacted or cancel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Clipboard Tripwire work with 1Password and other password managers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Keyseal recognizes concealed/auto-generated copies from password managers as well as keyed fingerprints of your own sealed secrets, holding \u2318V once in chat or mail so you never paste a credential by mistake."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-ai-egress-guard" data-ground="vault" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
@@ -49,21 +126,73 @@
 </div></header>
 <div class="doc">
 <h2>How accidental leaks actually happen</h2>
-<p>Nobody intends to paste a secret into an LLM prompt. Leaks happen through everyday speed: firing a snippet out of habit inside a browser tab, copying a log block containing an email or <code>sk_live_</code> token, or pasting a client's details into the wrong Slack or email thread.</p>
+<p>Nobody intends to paste a secret into an LLM prompt. Leaks happen through everyday speed: firing a snippet out of habit inside a browser tab, copying a stack trace containing a customer email or <code>sk_live_</code> token, or pasting a client's pricing sheet into the wrong Slack or email thread.</p>
 
 <h2>Four local layers that stop leaks before Send</h2>
 <ul>
-  <li><strong>Egress Guard rules (<code>neverAI</code>, <code>neverWeb</code>, internal-only):</strong> Before any protected snippet expands, Keyseal checks the active app and browser host. Inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, expansion is intercepted and you get a one-click <strong>Insert redacted</strong> option or cancel.</li>
-  <li><strong>Touch ID for sensitive snippets (Free):</strong> Mark bank accounts, Wi-Fi keys, or private details as sensitive. They stay encrypted inside your AES-256 vault (key in macOS Keychain) and refuse to expand anywhere without Touch ID.</li>
-  <li><strong>Clipboard Tripwires (Pro):</strong> When your clipboard holds one of your sealed secrets or a copy from a password manager, pressing <kbd>⌘V</kbd> in chat, mail, or web conversations is held once with the reason. Press <kbd>⌘V</kbd> again only if you genuinely meant to paste it.</li>
-  <li><strong>Counterparty Check (Pro):</strong> Keyseal knows which client a rate or account belongs to. If you're about to send Acme's details to a different client's domain, Keyseal holds the send key once and tells you why.</li>
+  <li><strong>Egress Guard rules (<code>neverAI</code>, <code>neverWeb</code>, internal-only) <span class="pro">Pro</span>:</strong> Before any protected snippet expands, Keyseal checks the active app and browser host. Inside ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok, non-sensitive snippets tagged <code>neverAI</code> or <code>neverWeb</code> are intercepted with a one-click <strong>Insert redacted</strong> option or cancel.</li>
+  <li><strong>Touch ID for sensitive snippets (Free):</strong> Mark bank accounts, Wi-Fi keys, or private credentials as <strong>Sensitive</strong>. They stay encrypted inside your AES-256 vault (key in macOS Keychain), never touch the clipboard, and inside AI chats require explicit Touch ID override or cancel.</li>
+  <li><strong>Clipboard Tripwires <span class="pro">Pro</span>:</strong> When your clipboard holds one of your sealed secrets (matched via keyed fingerprints, never plaintext logs) or a copy from a password manager, pressing <kbd>⌘V</kbd> in chat, mail, or web conversations is held once with the reason. Press <kbd>⌘V</kbd> again only if you genuinely meant to paste it.</li>
+  <li><strong>Counterparty Check <span class="pro">Pro</span>:</strong> Keyseal knows which client a rate or account belongs to. If you're about to send Acme's details to a different client's domain, Keyseal holds the send key once and tells you why.</li>
 </ul>
 
-<h2>Redact logs in place with Caret Shell</h2>
-<p>Need to paste a stack trace or log sample into Claude without exposing customer emails or tokens? Select the text in any editor or terminal, press <kbd>⌃⌥P</kbd>, and run <code>redact</code> (or chain <code>redact | unique | sort</code>). Everything transforms locally in memory—nothing touches a remote API.</p>
+<h2>Before &amp; after: one-click local redaction</h2>
+<p>Suppose your <code>;handoff</code> snippet (tagged <code>neverAI</code>) contains a customer email and a QA token, and muscle memory fires it inside ChatGPT or Claude:</p>
+<pre>Blocked on chatgpt.com (neverAI rule)
+Raw:      Release handoff: QA token sk_live_94f2a8c1 · sam.rivera@studio.example
+Redacted: Release handoff: QA token [REDACTED_SECRET] · [REDACTED_EMAIL]</pre>
+<p>Need to sanitize an arbitrary log block or stack trace you didn't store as a snippet? Select the text in any editor or terminal, press <kbd>⌃⌥P</kbd>, and run <code>redact</code> (or chain <code>redact | unique | sort</code>). Everything transforms deterministically in memory—nothing leaves your Mac.</p>
+
+<h2>Local guard vs. browser extensions and cloud DLP</h2>
+<table>
+  <thead>
+    <tr>
+      <th scope="col">Approach</th>
+      <th scope="col">Where text is inspected</th>
+      <th scope="col">Works outside Chrome?</th>
+      <th scope="col">Cloud proxy or account?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Keyseal AI Egress Guard</th>
+      <td>100% locally in macOS memory</td>
+      <td>Yes — browsers, native ChatGPT/Claude apps, Slack, Mail, terminals</td>
+      <td>No — zero cloud, zero telemetry</td>
+    </tr>
+    <tr>
+      <th scope="row">Browser DLP extension</th>
+      <td>Inside one browser (often shipped to cloud rules API)</td>
+      <td>No — misses native desktop apps and terminals</td>
+      <td>Usually requires account / vendor dashboard</td>
+    </tr>
+    <tr>
+      <th scope="row">Enterprise MITM proxy</th>
+      <td>Remote inspection gateway</td>
+      <td>Yes, with corporate root CA installed</td>
+      <td>Yes — heavyweight IT deployment</td>
+    </tr>
+  </tbody>
+</table>
 
 <h2>Privacy you can verify</h2>
 <p>Unlike browser extensions or enterprise DLP proxies that inspect every page in the cloud, Keyseal runs 100% locally on your Mac. Turn on <strong>Sealed Tap</strong> in Settings › Privacy &amp; Vault and the helper process reading keystrokes runs inside a macOS sandbox blocked from network access and file writes. Read <a href="../stores/">What Keyseal stores</a> and <a href="../permissions/">Permissions</a> for the exact file list and single optional daily update check.</p>
+
+<h2>Questions</h2>
+<div class="faq">
+  <details><summary>Which AI chats does Keyseal AI Egress Guard recognize?</summary><p>Keyseal recognizes ChatGPT, Claude, Gemini, Perplexity, DeepSeek, and Grok across major browsers and desktop apps, and you can also lock snippets to specific internal domains or block all browsers with <code>neverWeb</code>.</p></details>
+  <details><summary>Does AI Egress Guard send my text to a server to scan for secrets?</summary><p>No. Egress checks, keyed secret fingerprints, and <code>⌃⌥P</code> <code>redact</code> pipelines run strictly in local RAM on your Mac. Keyseal makes zero network requests when checking or redacting text.</p></details>
+  <details><summary>What happens when a Sensitive snippet is triggered inside an AI chat?</summary><p>Snippets marked <strong>Sensitive</strong> never offer silent fallback or clipboard paste—they are intercepted and require explicit Touch ID override or cancel. Non-sensitive snippets tagged <code>neverAI</code> or <code>neverWeb</code> offer one-click <strong>Insert redacted</strong> or cancel.</p></details>
+  <details><summary>Does Clipboard Tripwire work with 1Password and other password managers?</summary><p>Yes. Keyseal recognizes concealed/auto-generated copies from password managers as well as keyed fingerprints of your own sealed secrets, holding <kbd>⌘V</kbd> once in chat or mail so you never paste a credential by mistake.</p></details>
+</div>
+
+<h2>Related guides</h2>
+<ul>
+  <li><a href="../terminal-text-expander/">Mac text expander for Terminal, SSH &amp; Ghostty</a></li>
+  <li><a href="../fuzzy-trigger-suggestions/">Live trigger suggestions &amp; fuzzy snippet recall</a></li>
+  <li><a href="../one-time-text-expander/">One-time-purchase Mac text expander (no subscription)</a></li>
+  <li><a href="../compare/">Compare all 8 Mac text expanders</a></li>
+</ul>
 </div>
 <section class="close" data-ground="cobalt">
   <div class="wrap">
@@ -90,9 +219,17 @@
     </ul></div>
     <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
+      <li><a href="../support/">Support</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="jade"><h3>Guides</h3><ul>
+      <li><a href="../compare/">Compare expanders</a></li>
+      <li><a href="../terminal-text-expander/">Terminal &amp; SSH</a></li>
+      <li><a href="../fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
+      <li><a href="../ai-egress-guard/" aria-current="page">AI Egress Guard</a></li>
+      <li><a href="../one-time-text-expander/">One-time pricing</a></li>
     </ul></div>
     <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>

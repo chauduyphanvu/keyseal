@@ -4,27 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>An Espanso alternative for the Mac · Keyseal</title>
-<meta name="description" content="How Keyseal compares with Espanso, where Espanso is still the better choice, and how to bring your matches over.">
+<title>Espanso Alternative for Mac (Native UI &amp; Vault) · Keyseal</title>
+<meta name="description" content="Compare Keyseal with Espanso on macOS: native Swift UI, AES-256 + Touch ID vault, live caret suggestions, AI Egress Guard, and YAML match import.">
 <link rel="canonical" href="https://keyseal.app/espanso-alternative/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="An Espanso alternative for the Mac · Keyseal">
-<meta property="og:description" content="How Keyseal compares with Espanso, where Espanso is still the better choice, and how to bring your matches over.">
+<meta property="og:title" content="Espanso Alternative for Mac (Native UI &amp; Vault) · Keyseal">
+<meta property="og:description" content="Compare Keyseal with Espanso on macOS: native Swift UI, AES-256 + Touch ID vault, live caret suggestions, AI Egress Guard, and YAML match import.">
 <meta property="og:url" content="https://keyseal.app/espanso-alternative/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="An Espanso alternative for the Mac · Keyseal">
-<meta name="twitter:description" content="How Keyseal compares with Espanso, where Espanso is still the better choice, and how to bring your matches over.">
+<meta name="twitter:title" content="Espanso Alternative for Mac (Native UI &amp; Vault) · Keyseal">
+<meta name="twitter:description" content="Compare Keyseal with Espanso on macOS: native Swift UI, AES-256 + Touch ID vault, live caret suggestions, AI Egress Guard, and YAML match import.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Keyseal",
+          "item": "https://keyseal.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Compare",
+          "item": "https://keyseal.app/compare/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Espanso Alternative for Mac (Native UI & Vault)",
+          "item": "https://keyseal.app/espanso-alternative/"
+        }
+      ]
+    },
+    {
+      "@type": "Article",
+      "headline": "Espanso Alternative for Mac (Native UI & Vault)",
+      "description": "Compare Keyseal with Espanso on macOS: native Swift UI, AES-256 + Touch ID vault, live caret suggestions, AI Egress Guard, and YAML match import.",
+      "url": "https://keyseal.app/espanso-alternative/",
+      "mainEntityOfPage": "https://keyseal.app/espanso-alternative/",
+      "dateModified": "2026-12-14",
+      "image": "https://keyseal.app/assets/og-card.png",
+      "author": {
+        "@type": "Organization",
+        "name": "Ardenfold"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Ardenfold"
+      }
+    }
+  ]
+}
+</script>
 <script src="../assets/site.js" defer></script>
 </head>
 <body class="page-espanso-alternative" data-ground="sky" data-site="https://keyseal.app" data-api="https://api.keyseal.app">
@@ -88,7 +134,7 @@
 </ol>
 <p>The cursor position, dates with their offsets, the clipboard and form fields come over as Keyseal's own placeholders and tab stops, and choice and list fields as choice lists, which are part of Pro. HTML and images come in as formatted snippets, with pictures on the web left out. Shell commands, scripts and regular-expression triggers are left out, so a file can't make Keyseal run anything. Espanso loads files whose names start with <code>_</code> only when another file imports or includes them. Keyseal doesn't follow imports and skips those files, so copy their matches into a file it reads. Matches that would press Return or Tab arrive turned off, for you to check.</p>
 
-<p class="fine">Espanso's folder layout is from <a href="https://espanso.org/docs/configuration/basics">its documentation</a>, the files it loads from <a href="https://espanso.org/docs/matches/organizing-matches/">Organizing matches</a> and how it types or pastes from <a href="https://espanso.org/docs/configuration/options/">its options</a>, checked on 27 November 2026. Keyseal isn't connected with Espanso.</p>
+<p class="fine">Espanso's folder layout is from <a href="https://espanso.org/docs/configuration/basics">its documentation</a>, the files it loads from <a href="https://espanso.org/docs/matches/organizing-matches/">Organizing matches</a> and how it types or pastes from <a href="https://espanso.org/docs/configuration/options/">its options</a>, checked on 27 November 2026. Keyseal isn't connected with Espanso. <a href="../compare/">Compare all 8 Mac text expanders</a>.</p>
 </div>
 <section class="close" data-ground="cobalt">
   <div class="wrap">
@@ -115,9 +161,17 @@
     </ul></div>
     <div data-mark="sun"><h3>Help</h3><ul>
       <li><a href="../help/">Help</a></li>
+      <li><a href="../support/">Support</a></li>
       <li><a href="../feedback/">Send feedback</a></li>
       <li><a href="../resend/">Resend my license</a></li>
       <li><a href="mailto:support@keyseal.app">support@keyseal.app</a></li>
+    </ul></div>
+    <div data-mark="jade"><h3>Guides</h3><ul>
+      <li><a href="../compare/">Compare expanders</a></li>
+      <li><a href="../terminal-text-expander/">Terminal &amp; SSH</a></li>
+      <li><a href="../fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
+      <li><a href="../ai-egress-guard/">AI Egress Guard</a></li>
+      <li><a href="../one-time-text-expander/">One-time pricing</a></li>
     </ul></div>
     <div data-mark="vault"><h3>Your data</h3><ul>
       <li><a href="../stores/">What Keyseal stores</a></li>
