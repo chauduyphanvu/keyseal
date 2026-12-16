@@ -7,6 +7,21 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.3.0</title>
+      <link>https://keyseal.app/changelog/#v2.3.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.3.0</guid>
+      <pubDate>Wed, 16 Dec 2026 12:40:30 -0500</pubDate>
+      <description><![CDATA[<p>Triggers for images, PDFs, rich documents, and other files—encrypted inside your vault or linked on disk, with inline paste or file-attachment delivery and encrypted folder sync.</p>
+<ul>
+  <li>Vault-encrypted images, PDFs, and files (Pro): drop or open any image (PNG, JPEG, TIFF, HEIC, WebP, animated GIF), PDF, rich document (RTF, RTFD, HTML, DOCX), or other file up to 15 MB to encrypt it inside your vault as an AEAD-sealed sidecar blob verified with SHA-256 on every load.</li>
+  <li>Inline paste or Attach as file: images, PDFs, and rich documents paste inline when the target app supports it—restoring your clipboard right after—or turn on <strong>Attach as file</strong> to paste a file reference instead. Other file types expand as file attachments automatically.</li>
+  <li>Live QuickLook &amp; EXIF-normalized previews: multi-page PDFs render a page 1 preview with total page count, and portrait photos from iPhone or cameras rotate upright automatically in the editor, side editor, and Word Stage.</li>
+  <li>Upgraded Linked File source (<code>From a File</code>): files over 15 MB auto-link on disk, and <strong>Choose…</strong> now opens images, PDFs, rich docs, and archives instead of only plain text. Text files up to 64 KB type out as keystrokes; non-text files paste fresh from disk on every expansion.</li>
+  <li>Encrypted two-Mac sync &amp; sealed export: attachment blobs (<code>.ksatt</code>) sync via your chosen folder alongside your vault with graceful pending-sync notices, live decryption and verification on arrival, and full inclusion in sealed exports.</li>
+  <li>Honest safety guardrails: non-text triggers honor <code>neverAI</code> and <code>neverWeb</code> Egress Guard rules, stage temporary files with owner-only permissions (<code>0600</code>), and keep Touch ID and Wax Seal clearly disabled where pasteboard delivery applies.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.2.5</title>
       <link>https://keyseal.app/changelog/#v2.2.5</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.5</guid>
@@ -36,7 +51,7 @@
       <title>Keyseal 2.2.3</title>
       <link>https://keyseal.app/changelog/#v2.2.3</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.3</guid>
-      <pubDate>Fri, 11 Dec 2026 19:39:13 -0500</pubDate>
+      <pubDate>Wed, 16 Dec 2026 17:29:28 +0000</pubDate>
       <description><![CDATA[<p>Much faster expansion in terminals and AI coding TUIs, with instant clipboard restoration and tighter clipboard privacy.</p>
 <ul>
   <li>Long and multi-line snippets (64 bytes or more, or three or more lines) now go into Ghostty, Terminal, iTerm2, Kitty, WezTerm, Warp, and the integrated terminals in VS Code, Cursor, Windsurf, and Antigravity in one atomic bracketed paste instead of key by key—cutting long-prompt delivery from seconds to a few milliseconds in TUIs like Claude Code and <code>agy</code>.</li>
@@ -49,7 +64,7 @@
       <title>Keyseal 2.2.2</title>
       <link>https://keyseal.app/changelog/#v2.2.2</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.2</guid>
-      <pubDate>Thu, 10 Dec 2026 17:27:35 +0000</pubDate>
+      <pubDate>Wed, 16 Dec 2026 17:29:28 +0000</pubDate>
       <description><![CDATA[<p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
 <ul>
   <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>

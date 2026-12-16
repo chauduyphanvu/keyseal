@@ -33,7 +33,7 @@
       "name": "Keyseal",
       "description": "Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.",
       "url": "https://keyseal.app/",
-      "softwareVersion": "2.2.5",
+      "softwareVersion": "2.3.0",
       "operatingSystem": "macOS 15 or later (Apple silicon)",
       "applicationCategory": "UtilitiesApplication",
       "image": "https://keyseal.app/assets/og-card.png",
@@ -192,7 +192,7 @@
       <p class="eyebrow">Private typing engine for macOS · <span data-pro-price>$39</span> once</p>
       <h1><span>Type less.</span> <span>Guard secrets.</span> <span>Own your vault.</span></h1>
       <p class="lede">The Mac text expander built for terminals, browsers, and real work. Type snippets as real keystrokes, get live suggestions when you forget a trigger, and block sensitive text before it hits ChatGPT or Claude—all encrypted locally with zero cloud.</p>
-      <p class="cta"><a class="button" href="download/">Download Keyseal 2.2.5</a> <a class="more" href="pricing/">See pricing</a> <a class="more mobile-only" href="download/#email-link">Email me the Mac link</a></p>
+      <p class="cta"><a class="button" href="download/">Download Keyseal 2.3.0</a> <a class="more" href="pricing/">See pricing</a> <a class="more mobile-only" href="download/#email-link">Email me the Mac link</a></p>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">Free for 10 active snippets · 14-day Pro trial, no credit card · Pro is <span data-pro-price>$39</span> once, no subscription. macOS 15 or later, Apple silicon · Native Swift (~20 MB).</p>
     </div>
@@ -290,8 +290,13 @@
     </div>
 
     <details class="more-pro">
-      <summary>Everything else included in Keyseal Pro (Playbooks, Sequences, Conditions, Chords, Wax Seals, Git Overlays, MCP)</summary>
+      <summary>Everything else included in Keyseal Pro (Image &amp; File Triggers, Playbooks, Sequences, Conditions, Chords, Wax Seals, Git Overlays, MCP)</summary>
       <div class="rows">
+        <article>
+          <p class="sign" style="--n:9">;logo .pdf</p>
+          <h3>Image, PDF &amp; File Triggers</h3>
+          <p>Drop any PNG, JPEG, GIF, multi-page PDF, rich doc, or file up to 15 MB to encrypt it in your vault—or link larger files on disk—and paste inline or as a file attachment with automatic clipboard restore and encrypted folder sync. <a class="more" href="file-image-triggers/">Image &amp; file guide</a></p>
+        </article>
         <article>
           <p class="sign"><span class="visually-hidden">Control-Return</span><span aria-hidden="true"><kbd>⌃</kbd><kbd>⏎</kbd></span></p>
           <h3>Multi-Field Playbooks &amp; Runs</h3>
@@ -434,7 +439,7 @@
     <div class="request">
       <header>Once a day, if you allow it</header>
 <pre>GET https://keyseal.app/appcast.xml
-User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
+User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
       <footer>Nothing about your Mac, your snippets or how you use them goes with it.</footer>
     </div>
   </div>
@@ -456,13 +461,14 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
           <li>Import from 8 apps and export anytime</li>
           <li>Every update</li>
         </ul>
-        <a class="button plain" href="download/">Download Keyseal 2.2.5</a>
+        <a class="button plain" href="download/">Download Keyseal 2.3.0</a>
       </div>
       <div class="plan" data-ground="slab">
         <h3>Pro</h3>
         <p class="price"><span data-pro-price>$39</span><small>once</small></p>
         <ul class="checks">
           <li>All of your snippets expand, synced via a folder you choose</li>
+          <li>Image, PDF, GIF &amp; file triggers (vault-encrypted or linked on disk, inline or file attachment)</li>
           <li>Live trigger suggestions beside your caret &amp; fuzzy, typo-tolerant recall (<kbd>⌃⌥;</kbd>)</li>
           <li>AI Egress Guard (<code>neverAI</code>, <code>neverWeb</code>) &amp; semantic formatting</li>
           <li>Ambient Context Bus (<code class="token">&#123;&#123;term.branch}}</code>, browser URL), Caret Shell (<kbd>⌃⌥P</kbd>) &amp; <kbd>⌃⌥V</kbd> recent copies</li>
@@ -500,7 +506,7 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="./download/">Download Keyseal 2.2.5</a>
+      <a class="button" href="./download/">Download Keyseal 2.3.0</a>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">macOS 15 or later, Apple silicon · Native Swift (~20 MB)</p>
     </div>
@@ -525,6 +531,7 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
     </ul></div>
     <div data-mark="jade"><h3>Guides</h3><ul>
       <li><a href="./compare/">Compare expanders</a></li>
+      <li><a href="./file-image-triggers/">Image &amp; file triggers</a></li>
       <li><a href="./terminal-text-expander/">Terminal &amp; SSH</a></li>
       <li><a href="./fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
       <li><a href="./ai-egress-guard/">AI Egress Guard</a></li>

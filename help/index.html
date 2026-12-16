@@ -158,6 +158,14 @@
 <p>For a signature or a reply with bold, links or a logo, choose Formatted in the menu above a snippet's text (it says Plain Text until then). Use the bar under it, or ⌘B, ⌘I and ⌘U, or paste text and pictures in from Mail, a browser or a document. Placeholders such as <code>&#123;&#123;date}}</code> work in formatted text too.</p>
 <p>A formatted snippet is pasted rather than typed, so the app gets the formatting, and Keyseal puts your clipboard back right after. A snippet that includes the clipboard is pasted the same way. An app that takes only plain text gets the text, without the pictures. Pictures on the web aren't fetched when you paste a web page's text in: copy the picture itself and paste that. Formatted snippets can't be sensitive, since sensitive text is never pasted. Formatting is part of Pro.</p>
 
+<h2 id="file-and-image-triggers">Images, PDFs, and other files</h2>
+<p>You can bind a trigger to an image (PNG, JPEG, TIFF, HEIC, WebP, or animated GIF), a multi-page PDF, a rich document (RTF, RTFD, HTML, DOCX), or another file. Drop a file onto Keyseal's window or choose an attachment in the editor's source menu. Files up to 15 MB are encrypted inside your vault (in <code>Attachments/</code>, verified by SHA-256 on every load); files over 15 MB automatically link to their path on disk via <strong>From a File</strong>. Non-text triggers are part of Pro. See the <a href="../file-image-triggers/">Image, PDF &amp; File Triggers guide</a> for details.</p>
+<ul>
+  <li><strong>Inline paste or Attach as file:</strong> Images, PDFs, and rich documents paste inline when the target app supports it—restoring your previous clipboard right after—or turn on <strong>Attach as file</strong> to paste a file reference instead. Other file types paste as file attachments automatically.</li>
+  <li><strong>Linked files (<code>From a File</code>):</strong> Click <strong>Choose…</strong> to pick any supported file on disk. Keyseal reads the file fresh on every expansion: text files up to 64 KB type out as keystrokes, while images, PDFs, rich docs, and other files paste cleanly with EXIF-normalized previews.</li>
+  <li><strong>Encrypted folder sync &amp; guardrails:</strong> Embedded attachment blobs (<code>.ksatt</code>) sync encrypted alongside your vault via iCloud Drive or Dropbox. Non-text triggers honor <code>neverAI</code> and <code>neverWeb</code> Egress Guard rules, stage temporary attachment files with <code>0600</code> owner-only permissions, and keep Touch ID and Wax Seal disabled because they expand via the pasteboard.</li>
+</ul>
+
 <h2 id="folders">Folders</h2>
 <p>Each snippet can be in one folder. Make one with New Folder in the sidebar, then drag snippets onto its name there, or use Move to in the bar under several selected snippets or in a snippet's right-click menu, or choose its Folder in the snippet's editor. Each folder has a color, and the window takes it whenever one of its snippets is shown. A folder's right-click menu in the sidebar changes its color, renames it, turns all its snippets on or off at once, or deletes it, with or without its snippets. Folders only sort your library: where a snippet expands is set on the snippet.</p>
 <p>Several snippets can share a trigger when each is kept to different apps or sites, so <code>;sig</code> can type one signature in Mail and another in Slack. The one kept to the app in front types, else the one kept to the page's site in a browser, else the one kept nowhere. The editor names the others and where they type. Keeping a snippet to some apps or sites is part of Pro.</p>
@@ -289,6 +297,7 @@
     </ul></div>
     <div data-mark="jade"><h3>Guides</h3><ul>
       <li><a href="../compare/">Compare expanders</a></li>
+      <li><a href="../file-image-triggers/">Image &amp; file triggers</a></li>
       <li><a href="../terminal-text-expander/">Terminal &amp; SSH</a></li>
       <li><a href="../fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
       <li><a href="../ai-egress-guard/">AI Egress Guard</a></li>

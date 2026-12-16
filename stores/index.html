@@ -76,6 +76,7 @@
   <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
   <tbody>
     <tr><td><code>vault.keyseal</code></td><td>Your snippets, folders, records, playbooks, and settings.</td><td>Until you delete them.</td></tr>
+    <tr><td><code>Attachments/&lt;uuid&gt;.ksatt</code></td><td>Embedded image, PDF, rich doc, and file triggers (up to 15 MB each), encrypted with AES-256-GCM under a dedicated attachment key and verified against their SHA-256 digest on every load. Stored by UUID so original filenames never leak into directory listings.</td><td>Until the snippet using it is deleted and pruned.</td></tr>
     <tr><td><code>Backups</code></td><td>A copy of the vault from each day you changed it, encrypted the same way, to go back to from Settings.</td><td>The last 14 days.</td></tr>
     <tr><td><code>overlays.keyseal</code></td><td>Only if you approve a repository's <code>.keyseal/</code> overlay bundle: its path, content digest, and the least-privilege capabilities you granted.</td><td>Until you revoke the overlay.</td></tr>
     <tr><td><code>emissions.keyseal</code></td><td>Where each expansion went: the app, the site's address without anything after the <code>?</code>, the window or document title, and the field. Never the text: a keyed hash of each snippet only tells whether it has changed since. Sensitive snippets leave out the title, and nothing is kept for expansions into a password manager or an app holding <a href="../secure-input/">Secure Input</a>. Settings › Privacy &amp; Vault › Expansion history turns this off and deletes it.</td><td>90 days, and 20,000 expansions at most.</td></tr>
@@ -94,6 +95,7 @@
   <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
   <tbody>
     <tr><td><code>Keyseal/vault.&lt;id&gt;.keyseal</code></td><td>One for each Mac: your snippets, folders, records, and playbooks, which items were deleted, and the Mac's name, encrypted with your vault's key. The id is a one-way hash, not your Mac's serial number. Settings, counts, history and the license stay on each Mac.</td><td>Until you turn sync off on that Mac.</td></tr>
+    <tr><td><code>Keyseal/Attachments/&lt;uuid&gt;.ksatt</code></td><td>Encrypted attachment blobs referenced by synced snippets, sealed with your vault's attachment key and verified by SHA-256 when another Mac imports them.</td><td>While referenced by a synced snippet.</td></tr>
   </tbody>
 </table>
 <p>Your recovery file never goes there: Keyseal won't sync through a folder that holds one, and won't save one into the folder you sync.</p>
@@ -103,7 +105,7 @@
 <h2>What Keyseal sends</h2>
 <p>One request, once a day, if you allow it when Keyseal asks. It asks for the list of versions:</p>
 <pre>GET https://keyseal.app/appcast.xml
-User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
+User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
 <p>That's Keyseal's name and version, and the version of Sparkle, the open-source updater it uses. Nothing about your Mac, your snippets or how you use them goes with it. Like any request, it reaches the server from your internet address. The server adds one to a count of that day's checks for that version, once for each internet address, which is how we know about how many copies are in use. It keeps the address until a day or two after the check, only for that, and nothing else about the request. Settings › Privacy &amp; Vault › Automatic update checks turns it off; Check Now sends the same request when you choose.</p>
 <p>When you install an update, Keyseal downloads it from GitHub, where the disk images are kept.</p>
 <p>Keyseal checks your license on your Mac. It never sends it anywhere.</p>
@@ -119,7 +121,7 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
       <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="../download/">Download Keyseal 2.2.5</a>
+      <a class="button" href="../download/">Download Keyseal 2.3.0</a>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">macOS 15 or later, Apple silicon · Native Swift (~20 MB)</p>
     </div>
@@ -144,6 +146,7 @@ User-Agent: Keyseal/2.2.5 Sparkle/2.10.1</pre>
     </ul></div>
     <div data-mark="jade"><h3>Guides</h3><ul>
       <li><a href="../compare/">Compare expanders</a></li>
+      <li><a href="../file-image-triggers/">Image &amp; file triggers</a></li>
       <li><a href="../terminal-text-expander/">Terminal &amp; SSH</a></li>
       <li><a href="../fuzzy-trigger-suggestions/">Live fuzzy recall</a></li>
       <li><a href="../ai-egress-guard/">AI Egress Guard</a></li>

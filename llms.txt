@@ -3,7 +3,7 @@
 > Keyseal is a local-first typing engine and text expander for macOS. Expand snippets as real keystrokes, pull RAM-only context from your terminal and browser, transform selected text with deterministic Caret Shell pipelines, automate multi-field forms, and guard sensitive text from reaching AI chats. Everything is encrypted locally with AES-256-GCM and a key in macOS Keychain — zero cloud, no account, one-time purchase.
 
 ## Product Facts
-- Current version: 2.2.5
+- Current version: 2.3.0
 - Platform: macOS 15 or later (Apple silicon)
 - Pricing: Free for 10 active snippets (full typing engine, AES-256 vault, Touch ID, delivery checks). Pro is $39 once (no subscription), includes 1 year of new features on all of your Macs and ongoing macOS compatibility fixes; optional renewal is $19/year.
 - Trial: 14 days of Pro on every Mac, counted from first expansion, no credit card required.
@@ -16,6 +16,7 @@
 ## Core Capabilities
 - **Typing Engine & Terminal Speed (Free):** Real keystroke expansion (works in terminals, SSH, and remote desktops without clobbering the clipboard), millisecond atomic bracketed paste for long prompts in Ghostty, iTerm2, VS Code, Cursor, and Claude Code, delivery read-back that slows down for lossy apps, tab stops, dates with workdays, Backspace undo, AES-256 vault, 14-day encrypted snapshots, Touch ID for sensitive snippets, optional sandboxed Sealed Tap helper.
 - **Live Trigger Suggestions & Fuzzy Recall (Pro):** Pausing briefly after a leader (`;me`) or symbol prefix (`@em`, `!!ad`) shows live suggestions beside the caret with highlighted characters (`Tab` or `↑↓`+`Return` to insert without trailing space; untouched `Return` stays chat-safe; sticky `Esc`). Fuzzy, diacritic-folded, acronym, and multi-word recall (`;deja`, `;gpr`, `⌃⌥;` `wifi g`) stays sub-millisecond across 16,000+ snippets, while typos (`;emial`) open an off-tap “Closest matches” picker instead of silently misfiring.
+- **Image, PDF & File Triggers (Pro):** Drop or open images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF), multi-page PDFs, rich docs (RTF, RTFD, HTML, DOCX), or other files up to 15 MB to encrypt them as AEAD-sealed sidecar blobs (`Attachments/*.ksatt`, SHA-256 verified) with inline paste or explicit **Attach as file** delivery and automatic clipboard restore. Larger files auto-link on disk (`From a File`) with EXIF-normalized previews, and `.ksatt` blobs sync encrypted across Macs via Folder Sync.
 - **AI Egress Guard & Semantic Formatting (Pro):** Rules (`neverAI`, `neverWeb`, internal-only) intercept sensitive text before ChatGPT, Claude, Gemini, Perplexity, DeepSeek, or Grok with one-click redaction.
 - **Ambient Context Bus & Recent Copies (Pro):** RAM-only variables (`{{term.branch}}`, `{{term.sha}}`, `{{term.cmd}}`, active browser URL, IDE file) and `⌃⌥V` recent non-secret clipboard history never persisted to disk.
 - **Caret Shell Pipelines (Pro):** `⌃⌥P` transforms selected text in place (`redact`, `extract`, `unique`, `sort`, `sqlIn`, `mdTable`, `jsonFmt`, `cleanURL`, `calc`, time zones) with saved `@name` transforms and no arbitrary shell execution.
@@ -36,6 +37,7 @@
 - [Privacy Policy](https://keyseal.app/privacy/) · [Terms](https://keyseal.app/terms/) · [Refunds](https://keyseal.app/refunds/)
 
 ## Guides
+- [Image, PDF & File Triggers on Mac](https://keyseal.app/file-image-triggers/)
 - [Live Trigger Suggestions & Fuzzy Snippet Recall on Mac](https://keyseal.app/fuzzy-trigger-suggestions/)
 - [Mac Text Expander for Terminal, SSH & Remote Desktops](https://keyseal.app/terminal-text-expander/)
 - [AI Egress Guard: Stop Pasting Secrets into ChatGPT & Claude on Mac](https://keyseal.app/ai-egress-guard/)
