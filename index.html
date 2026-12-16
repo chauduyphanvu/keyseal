@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Keyseal — Private Mac Text Expander &amp; AI Secret Guard</title>
-<meta name="description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
+<title>Keyseal — Private Mac Text, Image &amp; PDF Expander</title>
+<meta name="description" content="Native Mac text, image &amp; PDF expander with live fuzzy suggestions, terminal keystrokes, AES-256 vault, and AI secret guard. $39 once, zero cloud.">
 <link rel="canonical" href="https://keyseal.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Keyseal — Private Mac Text Expander &amp; AI Secret Guard">
-<meta property="og:description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
+<meta property="og:title" content="Keyseal — Private Mac Text, Image &amp; PDF Expander">
+<meta property="og:description" content="Native Mac text, image &amp; PDF expander with live fuzzy suggestions, terminal keystrokes, AES-256 vault, and AI secret guard. $39 once, zero cloud.">
 <meta property="og:url" content="https://keyseal.app/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Keyseal — Private Mac Text Expander &amp; AI Secret Guard">
-<meta name="twitter:description" content="Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.">
+<meta name="twitter:title" content="Keyseal — Private Mac Text, Image &amp; PDF Expander">
+<meta name="twitter:description" content="Native Mac text, image &amp; PDF expander with live fuzzy suggestions, terminal keystrokes, AES-256 vault, and AI secret guard. $39 once, zero cloud.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="./assets/seal.svg" type="image/svg+xml">
@@ -31,7 +31,7 @@
     {
       "@type": "SoftwareApplication",
       "name": "Keyseal",
-      "description": "Native Mac text expander with live fuzzy suggestions, terminal keystroke delivery, AES-256 vault, and AI Egress Guard. $39 once, zero cloud.",
+      "description": "Native Mac text, image & PDF expander with live fuzzy suggestions, terminal keystrokes, AES-256 vault, and AI secret guard. $39 once, zero cloud.",
       "url": "https://keyseal.app/",
       "softwareVersion": "2.3.0",
       "operatingSystem": "macOS 15 or later (Apple silicon)",
@@ -82,7 +82,7 @@
           "name": "Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If you only need a few static phrases in Apple Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when pasting fails in Terminal, SSH, or remote desktops; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted behind Touch ID instead of plaintext YAML; when you need live git/URL context and \u2303\u2325P inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your week."
+            "text": "If you only need a few static phrases in Apple Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when pasting fails in Terminal, SSH, or remote desktops; when you want to expand triggers into encrypted images, multi-page PDFs, or files without clobbering your clipboard; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted behind Touch ID instead of plaintext YAML; when you need live git/URL context and \u2303\u2325P inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your week."
           }
         },
         {
@@ -146,7 +146,7 @@
           "name": "Does it sync between my Macs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and Keyseal itself never connects to the network."
+            "text": "Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes its own encrypted vault file there (plus encrypted attachment blobs for embedded files), sealed with your vault's key, and Keyseal itself never connects to the network."
           }
         },
         {
@@ -191,7 +191,7 @@
     <div>
       <p class="eyebrow">Private typing engine for macOS · <span data-pro-price>$39</span> once</p>
       <h1><span>Type less.</span> <span>Guard secrets.</span> <span>Own your vault.</span></h1>
-      <p class="lede">The Mac text expander built for terminals, browsers, and real work. Type snippets as real keystrokes, get live suggestions when you forget a trigger, and block sensitive text before it hits ChatGPT or Claude—all encrypted locally with zero cloud.</p>
+      <p class="lede">The Mac text expander built for terminals, browsers, and real work. Expand triggers into real keystrokes—or vault-encrypted images, multi-page PDFs, and files—get live suggestions when you forget a trigger, and block secrets before ChatGPT or Claude, all local with zero cloud.</p>
       <p class="cta"><a class="button" href="download/">Download Keyseal 2.3.0</a> <a class="more" href="pricing/">See pricing</a> <a class="more mobile-only" href="download/#email-link">Email me the Mac link</a></p>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
       <p class="fine">Free for 10 active snippets · 14-day Pro trial, no credit card · Pro is <span data-pro-price>$39</span> once, no subscription. macOS 15 or later, Apple silicon · Native Swift (~20 MB).</p>
@@ -264,9 +264,14 @@
 <section class="band">
   <div class="wrap">
     <p class="eyebrow">Why switch to Keyseal</p>
-    <h2>Four things basic expanders can't do</h2>
+    <h2>Five things basic expanders can't do</h2>
     <p class="sub">Everything runs natively on your Mac—local, deterministic, and encrypted. No cloud accounts, no clipboard clobbering, no arbitrary shell scripts.</p>
     <div class="primitives">
+      <article class="primitive wide" data-ground="sky">
+        <p class="sign" style="--n:14">;logo · ;pdf</p>
+        <h3>New in 2.3: Vault-encrypted images, PDFs &amp; files <span class="pro">Pro</span></h3>
+        <p>Stop digging through Finder for the same company logo, proposal PDF, W-9, or reaction GIF every day. Drop any image, multi-page PDF, rich doc (RTF, RTFD, HTML), or file up to 15 MB to encrypt it inside your vault—or link larger files on disk via <strong>From a File</strong>—and paste inline or as a file attachment with your clipboard put right back and encrypted two-Mac folder sync. <a class="more" href="file-image-triggers/">Image, PDF &amp; file guide</a></p>
+      </article>
       <article class="primitive" data-ground="jade">
         <p class="sign" style="--n:9">Read back</p>
         <h3>Works in Terminal, SSH &amp; coding TUIs <span class="pro">Free</span></h3>
@@ -290,13 +295,8 @@
     </div>
 
     <details class="more-pro">
-      <summary>Everything else included in Keyseal Pro (Image &amp; File Triggers, Playbooks, Sequences, Conditions, Chords, Wax Seals, Git Overlays, MCP)</summary>
+      <summary>Everything else included in Keyseal Pro (Playbooks, Sequences, Conditions, Chords, Wax Seals, Git Overlays, MCP)</summary>
       <div class="rows">
-        <article>
-          <p class="sign" style="--n:9">;logo .pdf</p>
-          <h3>Image, PDF &amp; File Triggers</h3>
-          <p>Drop any PNG, JPEG, GIF, multi-page PDF, rich doc, or file up to 15 MB to encrypt it in your vault—or link larger files on disk—and paste inline or as a file attachment with automatic clipboard restore and encrypted folder sync. <a class="more" href="file-image-triggers/">Image &amp; file guide</a></p>
-        </article>
         <article>
           <p class="sign"><span class="visually-hidden">Control-Return</span><span aria-hidden="true"><kbd>⌃</kbd><kbd>⏎</kbd></span></p>
           <h3>Multi-Field Playbooks &amp; Runs</h3>
@@ -484,7 +484,7 @@ User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
 
     <h2 class="next">Questions</h2>
     <div class="faq">
-      <details><summary>Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?</summary><p>If you only need a few static phrases in Apple Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when pasting fails in Terminal, SSH, or remote desktops; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted behind Touch ID instead of plaintext YAML; when you need live git/URL context and <code>⌃⌥P</code> inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your week.</p></details>
+      <details><summary>Why pay $39 when Raycast, Espanso, and Apple Text Replacement are free?</summary><p>If you only need a few static phrases in Apple Notes or Mail, Apple's built-in Text Replacement is free and already on your Mac. Keyseal Pro is for when free expanders break down: when pasting fails in Terminal, SSH, or remote desktops; when you want to expand triggers into encrypted images, multi-page PDFs, or files without clobbering your clipboard; when you have dozens of triggers and want live caret suggestions and typo rescue; when you want snippets encrypted behind Touch ID instead of plaintext YAML; when you need live git/URL context and <code>⌃⌥P</code> inline pipes; or when one accidental paste into ChatGPT or Claude would ruin your week.</p></details>
       <details><summary>What if I forget a trigger or mistype it?</summary><p>With Pro, pausing briefly after typing your leader (like <code>;me</code>) or a symbol prefix (<code>@em</code>, <code>!!ad</code>) opens a compact live suggestions list beside your caret with matched characters highlighted—keep typing to narrow, press <kbd>Tab</kbd> to insert, or press <kbd>Esc</kbd> to keep typing uninterrupted. Fuzzy recall handles skipped accents (<code>;deja</code>), acronyms (<code>;gpr</code>), and multi-word search in <kbd>⌃⌥;</kbd>, while typos like <code>;emial</code> show a “Closest matches” picker instead of silently misfiring.</p></details>
       <details><summary>Is the $19/year feature renewal a hidden subscription?</summary><p>No. Nothing stops, locks, or nags after year one. Your license is cryptographically signed and verified offline on your Mac—even if our server disappeared tomorrow, Keyseal keeps working forever with every feature released during your year, plus ongoing macOS compatibility fixes. You only pay $19 if a future year's new features are worth it to you.</p></details>
       <details><summary>Why should I trust an indie app with macOS Accessibility permission?</summary><p>You should be paranoid about Accessibility apps. Three concrete safeguards: (1) Keyseal has zero analytics, no account, and only one optional daily update check (<code>GET keyseal.app/appcast.xml</code>, inspectable in Little Snitch). (2) Turn on <strong>Sealed Tap</strong> in Settings › Privacy &amp; Vault and the helper reading keystrokes runs in a macOS sandbox blocked from network and file writes, passing only matched trigger IDs to the main app. (3) Password fields trigger macOS Secure Input, hiding keys at the OS level. <a href="permissions/">Read Permissions</a>.</p></details>
@@ -492,7 +492,7 @@ User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
       <details><summary>Does the Ambient Context Bus record my screen or terminal?</summary><p>No. Context frames (such as your current git branch, last terminal command, or active browser URL) are kept strictly in RAM in memory-only structures that are never serialized to disk or sent over the network.</p></details>
       <details><summary>What does a wax seal prove?</summary><p>That the text was typed by someone holding your key, and that nothing in it has changed since. With a domain, the key is published in your DNS, so only whoever runs the domain can seal as it. The reader checks it on <a href="verify/">the verifier page</a>, in their browser; the text they paste goes nowhere.</p></details>
       <details><summary>Does it work in password fields?</summary><p>No. Password fields turn on macOS's Secure Input, which hides keys from every app like Keyseal, so nothing expands there. <a href="secure-input/">More about Secure Input</a>.</p></details>
-      <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes one file there, encrypted with your vault's key, and Keyseal itself never connects to the network.</p></details>
+      <details><summary>Does it sync between my Macs?</summary><p>Yes, with Pro, through a folder that iCloud Drive, Dropbox or another service already syncs. Each Mac writes its own encrypted vault file there (plus encrypted attachment blobs for embedded files), sealed with your vault's key, and Keyseal itself never connects to the network.</p></details>
       <details><summary>Is there an iPhone or iPad app?</summary><p>Not yet. Keyseal runs natively on the Mac (macOS 15 or later, Apple silicon).</p></details>
       <details><summary>Can I get my snippets out again?</summary><p>Yes. Export your snippets whenever you like, on Free or Pro. <a href="formats/">File formats</a> shows how each file is laid out.</p></details>
     </div>

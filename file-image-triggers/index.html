@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Image, PDF &amp; File Triggers on Mac · Keyseal</title>
-<meta name="description" content="Expand triggers into images, multi-page PDFs, GIFs, and files on Mac. Encrypted locally with AES-256, inline or file-attachment paste, and zero cloud.">
+<title>Mac Text Expander for Images, PDFs &amp; Files · Keyseal</title>
+<meta name="description" content="Type ;logo or ;pdf to paste images, GIFs, multi-page PDFs, and files in any Mac app without clobbering your clipboard. AES-256 encrypted, $39 once.">
 <link rel="canonical" href="https://keyseal.app/file-image-triggers/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Image, PDF &amp; File Triggers on Mac · Keyseal">
-<meta property="og:description" content="Expand triggers into images, multi-page PDFs, GIFs, and files on Mac. Encrypted locally with AES-256, inline or file-attachment paste, and zero cloud.">
+<meta property="og:title" content="Mac Text Expander for Images, PDFs &amp; Files · Keyseal">
+<meta property="og:description" content="Type ;logo or ;pdf to paste images, GIFs, multi-page PDFs, and files in any Mac app without clobbering your clipboard. AES-256 encrypted, $39 once.">
 <meta property="og:url" content="https://keyseal.app/file-image-triggers/">
-<meta property="og:image" content="https://keyseal.app/assets/og-card.png">
+<meta property="og:image" content="https://keyseal.app/assets/og-file-triggers.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta property="og:image:alt" content="Keyseal 2.3: Expand ;pdf and ;logo triggers into vault-encrypted images, multi-page PDFs, and files on macOS.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Image, PDF &amp; File Triggers on Mac · Keyseal">
-<meta name="twitter:description" content="Expand triggers into images, multi-page PDFs, GIFs, and files on Mac. Encrypted locally with AES-256, inline or file-attachment paste, and zero cloud.">
-<meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
+<meta name="twitter:title" content="Mac Text Expander for Images, PDFs &amp; Files · Keyseal">
+<meta name="twitter:description" content="Type ;logo or ;pdf to paste images, GIFs, multi-page PDFs, and files in any Mac app without clobbering your clipboard. AES-256 encrypted, $39 once.">
+<meta name="twitter:image" content="https://keyseal.app/assets/og-file-triggers.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,19 +40,19 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Image, PDF & File Triggers on Mac",
+          "name": "Mac Text Expander for Images, PDFs & Files",
           "item": "https://keyseal.app/file-image-triggers/"
         }
       ]
     },
     {
       "@type": "TechArticle",
-      "headline": "Image, PDF & File Triggers on Mac",
-      "description": "Expand triggers into images, multi-page PDFs, GIFs, and files on Mac. Encrypted locally with AES-256, inline or file-attachment paste, and zero cloud.",
+      "headline": "Mac Text Expander for Images, PDFs & Files",
+      "description": "Type ;logo or ;pdf to paste images, GIFs, multi-page PDFs, and files in any Mac app without clobbering your clipboard. AES-256 encrypted, $39 once.",
       "url": "https://keyseal.app/file-image-triggers/",
       "mainEntityOfPage": "https://keyseal.app/file-image-triggers/",
       "dateModified": "2026-12-16",
-      "image": "https://keyseal.app/assets/og-card.png",
+      "image": "https://keyseal.app/assets/og-file-triggers.png",
       "author": {
         "@type": "Organization",
         "name": "Ardenfold"
@@ -70,7 +70,7 @@
           "name": "Which file types can I bind to a Keyseal trigger?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF), PDFs, rich documents (RTF, RTFD, HTML, DOCX), and general files up to 15 MB embedded in your vault\u2014or larger files linked directly on disk via From a File . Folders, applications, and disk images are refused for safety."
+            "text": "Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF, SVG), multi-page PDFs, rich documents (RTF, RTFD, HTML), and other files (DOCX, ZIP, Keynote, archives) up to 15 MB embedded in your vault\u2014or larger files linked on disk via From a File (up to 50 MB for images, 20 MB for rich docs, 100 MB for PDFs/SVGs/other files or anything with Attach as file , and 64 KB for typed plain text/code/JSON/CSV). Folders, apps, and disk images are refused for safety."
           }
         },
         {
@@ -86,7 +86,7 @@
           "name": "How are embedded files encrypted and synced between Macs?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each embedded file is sealed with AES-256-GCM using a key derived from your local Keychain vault key, stored in Attachments/<uuid>.ksatt , and checked against its SHA-256 digest on load. Folder Sync copies those encrypted blobs through your chosen iCloud Drive or Dropbox folder with zero Keyseal cloud servers."
+            "text": "Each embedded file is sealed with AES-256-GCM using a key derived from your local Keychain vault key, stored at Attachments/<sha256>.keyseal , and verified against its SHA-256 digest on every load. Folder Sync copies those encrypted blobs through your chosen iCloud Drive or Dropbox folder with zero Keyseal cloud servers."
           }
         }
       ]
@@ -113,60 +113,73 @@
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Guide</p>
 <h1>Expand triggers into images, PDFs &amp; files</h1>
-<p class="lede">Type <code>;logo</code>, <code>;pdf</code>, or <code>;sig</code> to paste a company logo, multi-page PDF, animated GIF, or document into Mail, Slack, Linear, or Finder—encrypted locally inside your vault or read fresh from disk, with your clipboard put right back.</p>
+<p class="lede">Stop hunting through Finder for the same logo, W-9, proposal PDF, or reaction GIF every day. Type <code>;logo</code>, <code>;pdf</code>, or <code>;gif</code> in Mail, Slack, Messages, Linear, or Notion—Keyseal pastes inline or attaches as a file, keeps files encrypted locally, and puts your clipboard right back.</p>
 <p class="cta"><a class="button" href="../download/">Download Keyseal 2.3.0</a> <a class="more" href="../pricing/">See pricing</a></p>
 </div></header>
 <div class="doc">
+<h2>Daily workflows, not Finder hunts</h2>
+<ul>
+  <li><strong><code>;logo</code> in Mail or Slack:</strong> Paste your crisp company mark inline without opening Downloads or dragging a file across windows.</li>
+  <li><strong><code>;pdf</code> for recurring attachments:</strong> Attach a multi-page proposal, rate card, or W-9 straight into a reply—with page 1 previewed right inside Keyseal.</li>
+  <li><strong><code>;diagram</code> in Linear, Notion, or GitHub:</strong> Link an architecture PNG or SVG on disk so your trigger always pastes the latest exported version.</li>
+  <li><strong><code>;w9</code> or internal PDFs guarded from AI:</strong> Keep sensitive documents encrypted on your Mac and tagged <code>neverAI</code> so they're intercepted before ChatGPT or Claude.</li>
+</ul>
+
 <h2>Drop a file, give it a trigger</h2>
-<p>With Keyseal Pro, text expanders don't have to stop at plain text. Drop or open any image, PDF, rich document, or file up to 15 MB to encrypt it inside your Keyseal vault as a verified attachment sidecar. Files larger than 15 MB automatically link on disk instead of bloating your vault.</p>
+<p>With Keyseal Pro, drop any image, PDF, rich document, or file up to 15 MB onto Keyseal—or pick <strong>File or Image…</strong> in the editor's format menu—to encrypt it inside your vault. Dropping a file larger than 15 MB automatically links to its path on disk (up to its category limit) instead of bloating your vault.</p>
 
 <figure class="shot">
-  <img src="../assets/guides/file-triggers-editor.png" width="1320" height="905" alt="Annotated Keyseal full editor showing an embedded PNG image trigger ;logo with live preview, pixel dimensions, Replace button, Attach as file toggle, source kind menu, and disabled Touch ID row." loading="lazy" decoding="async">
+  <img src="../assets/guides/file-triggers-editor.png" width="1320" height="905" alt="Annotated Keyseal full editor showing an embedded PNG image trigger ;logo with live preview, pixel dimensions, Replace button, Attach as file toggle, Content Kind menu, and disabled Touch ID row." loading="lazy" decoding="async">
   <figcaption>An embedded PNG behind <code>;logo</code>: live thumbnail, dimensions, drag-and-drop swap, delivery toggle, and honest non-text guardrails.</figcaption>
 </figure>
 
 <h2>Inline paste or “Attach as file” — your choice</h2>
-<p>Different apps expect files in different ways. Keyseal builds the exact pasteboard representation each format needs, omits spurious plain-text filenames that would otherwise paste as ugly file paths, and restores your previous clipboard immediately after pasting:</p>
+<p>Different Mac apps expect files in different ways. Keyseal writes the exact pasteboard types each format needs, leaves out stray file paths that would otherwise paste as plain text, and restores your previous clipboard—including previous file references—as soon as the app reads it:</p>
 <ul>
-  <li><strong>Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF):</strong> Paste inline directly into Mail, Slack, Discord, Notion, or Messages—with EXIF camera orientation normalized upright—or toggle <strong>Attach as file</strong> to paste a file reference instead.</li>
-  <li><strong>Multi-page PDFs:</strong> QuickLook renders a page 1 preview with total page count right in the editor, side editor, and Word Stage. Paste inline into rich composers or flip <strong>Attach as file</strong> to drop the PDF as an attachment.</li>
-  <li><strong>Rich documents (RTF, RTFD, HTML, DOCX):</strong> Paste formatted content inline or attach the document file directly.</li>
-  <li><strong>Any other file type (ZIP, CSV, JSON, archives, etc.):</strong> Expands as a file attachment automatically—never as raw binary gibberish.</li>
+  <li><strong>Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF, SVG):</strong> Paste inline directly into Mail, Slack, Discord, Notion, or Messages—with portrait iPhone photos always rotated right-side up—or flip <strong>Attach as file</strong> to paste a file reference instead.</li>
+  <li><strong>Multi-page PDFs:</strong> QuickLook renders a page 1 preview with total page count in the editor, side editor, and Word Stage. Paste inline into rich composers or turn on <strong>Attach as file</strong> to drop the PDF as an attachment.</li>
+  <li><strong>Rich documents (RTF, RTFD, HTML):</strong> Paste formatted content inline or attach the document file directly.</li>
+  <li><strong>Other files (DOCX, ZIP, Keynote, archives, etc.):</strong> Expand as file attachments automatically—never as raw binary text.</li>
 </ul>
 
 <figure class="shot">
-  <img src="../assets/guides/file-triggers-pdf.png" width="1320" height="905" alt="Annotated Keyseal editor showing a two-page PDF trigger ;pdf with live QuickLook page 1 preview, Attach as file toggled on, and the rule summary updating live to pasted as file." loading="lazy" decoding="async">
-  <figcaption>Multi-page PDF preview behind <code>;pdf</code> with <strong>Attach as file</strong> turned on: both the card caption and the rule summary update live.</figcaption>
+  <img src="../assets/guides/file-triggers-pdf.png" width="1320" height="905" alt="Annotated Keyseal editor showing a two-page PDF trigger ;pdf with live multi-page QuickLook preview, Attach as file toggled on, and the trigger summary updating live to pasted as file." loading="lazy" decoding="async">
+  <figcaption>Multi-page PDF preview behind <code>;pdf</code> with <strong>Attach as file</strong> turned on: both the card caption and the live trigger summary update immediately.</figcaption>
 </figure>
 
 <h2>Embedded in your vault vs. linked on disk</h2>
 <ul>
-  <li><strong>Embedded attachments (≤ 15 MB):</strong> Sealed with AES-256-GCM using a dedicated attachment subkey derived from your Keychain vault key, stored under UUID filenames in <code>Attachments/</code>, and verified against their SHA-256 digest on every load. Original Unicode and emoji filenames (like <code>notes-émoji-🚀.png</code>) are preserved safely on paste.</li>
-  <li><strong>Linked files (<code>From a File</code>):</strong> Point a trigger at any file on disk via <strong>Choose…</strong>—images, PDFs, rich docs, archives, or text. Keyseal reads the file fresh on every expansion: text files up to 64 KB type out as keystrokes, while non-text files paste inline or as file attachments with live upright previews.</li>
+  <li><strong>Embedded attachments (up to 15 MB):</strong> Encrypted inside your vault alongside your snippets so they travel with sealed exports and folder sync. Original Unicode and emoji filenames (like <code>notes-émoji-🚀.png</code>) are preserved on paste while never leaking into on-disk filenames.</li>
+  <li><strong>Linked files (<code>From a File</code>):</strong> Choose <strong>Add › Source › A File…</strong> and click <strong>Choose…</strong> to point a trigger at any supported file on disk—images (up to 50 MB), rich docs (up to 20 MB), PDFs, SVGs, other files, or anything with <strong>Attach as file</strong> (up to 100 MB), and plain text, code, JSON, or CSV (up to 64 KB). Keyseal reads the file fresh on every expansion: text files up to 64 KB type out as keystrokes unless <strong>Attach as file</strong> is on, while non-text files paste cleanly with upright previews.</li>
 </ul>
 
 <h2>Encrypted two-Mac folder sync</h2>
-<p>Turn on Folder Sync (iCloud Drive, Dropbox, or any synced folder) and your encrypted <code>.ksatt</code> attachment blobs sync right alongside your vault. If snippet metadata arrives on a second Mac before a large file finishes syncing, Keyseal shows a clear non-blocking notice—then authenticates, verifies SHA-256, clears the notice, and renders the preview live the moment the blob lands.</p>
+<p>Turn on Folder Sync (iCloud Drive, Dropbox, or any synced folder) and your encrypted <code>.keyseal</code> attachment files sync right alongside your vault. If a snippet arrives on a second Mac before a large file finishes syncing, Keyseal shows a clear, non-blocking warning—then verifies, clears the warning, and renders the preview live the moment the file lands.</p>
 
 <figure class="shot">
-  <img src="../assets/guides/file-triggers-sync.png" width="1330" height="930" alt="Side-by-side comparison of two-Mac encrypted attachment sync showing Mac B with a graceful pending-sync notice before the encrypted .ksatt blob arrives and the live decrypted ACME logo thumbnail immediately after arrival." loading="lazy" decoding="async">
-  <figcaption>Two-Mac encrypted sync: graceful pending-sync state before the <code>.ksatt</code> blob arrives (left), followed by live decryption and SHA-256 verification on arrival (right).</figcaption>
+  <img src="../assets/guides/file-triggers-sync.png" width="1330" height="900" alt="Side-by-side comparison of two-Mac encrypted attachment sync showing Mac B with a clear pending-sync notice before the encrypted .keyseal blob arrives and the live decrypted ACME logo thumbnail immediately after arrival." loading="lazy" decoding="async">
+  <figcaption>Two-Mac encrypted sync: clear pending-sync notice while the encrypted <code>.keyseal</code> file is still syncing (left), followed by live decryption and verification on arrival (right).</figcaption>
 </figure>
 
 <h2>Honest privacy &amp; safety guardrails</h2>
 <ul>
-  <li><strong>AI Egress Guard honored:</strong> Tag file triggers with <code>neverAI</code> or <code>neverWeb</code> to catch accidental drops into ChatGPT, Claude, Gemini, or browser apps before pasting.</li>
-  <li><strong>Zero-clobber clipboard &amp; <code>0600</code> staging:</strong> When attaching a file from the encrypted vault, Keyseal stages a temporary copy with owner-only permissions (<code>0600</code>), restores your previous clipboard as soon as the app reads it, and sweeps staged files automatically.</li>
-  <li><strong>No silent security theater:</strong> Non-text attachments expand via the pasteboard, so Touch ID and cryptographic Wax Seals stay clearly disabled in the editor instead of pretending to work.</li>
+  <li><strong>AI Egress Guard honored:</strong> Tag file triggers with <code>neverAI</code> or <code>neverWeb</code> to catch accidental drops into ChatGPT, Claude, Gemini, or web apps before pasting.</li>
+  <li><strong>Clipboard restored &amp; temporary copies swept:</strong> Your previous clipboard is put back right after paste, and temporary decrypted copies expire automatically and are wiped on vault lock and quit.</li>
+  <li><strong>No security theater:</strong> Non-text attachments expand through the clipboard, so Touch ID and cryptographic Wax Seals stay clearly disabled in the editor instead of pretending to work.</li>
 </ul>
+
+<details class="more-pro">
+  <summary>Under the hood: encryption, file layout &amp; staging details</summary>
+  <p>Embedded files are sealed with AES-256-GCM (magic <code>KSA</code>, version 1) using a 32-byte key derived via HKDF-SHA256 (info <code>keyseal.attachments</code>) from your Keychain vault key, stored content-addressed at <code>Attachments/&lt;sha256&gt;.keyseal</code> (so identical files deduplicate and original filenames never appear on disk), and verified against their SHA-256 digest on every load and sync import. When expanding an embedded binary, image, or PDF trigger, Keyseal briefly stages a decrypted copy under <code>~/Library/Caches/app.keyseal.Keyseal/Staging</code> with <code>0700</code>/<code>0600</code> owner-only permissions (120-second TTL, swept on expiry, launch, vault lock, and quit). See <a href="../stores/">What Keyseal stores</a> and <a href="../formats/">File formats</a> for the full specification.</p>
+</details>
 
 <p class="note">Download Keyseal 2.3.0 with 14 days of Pro free on every Mac and no credit card required.</p>
 
 <h2>Questions</h2>
 <div class="faq">
-  <details><summary>Which file types can I bind to a Keyseal trigger?</summary><p>Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF), PDFs, rich documents (RTF, RTFD, HTML, DOCX), and general files up to 15 MB embedded in your vault—or larger files linked directly on disk via <strong>From a File</strong>. Folders, applications, and disk images are refused for safety.</p></details>
+  <details><summary>Which file types can I bind to a Keyseal trigger?</summary><p>Images (PNG, JPEG, TIFF, HEIC, WebP, animated GIF, SVG), multi-page PDFs, rich documents (RTF, RTFD, HTML), and other files (DOCX, ZIP, Keynote, archives) up to 15 MB embedded in your vault—or larger files linked on disk via <strong>From a File</strong> (up to 50 MB for images, 20 MB for rich docs, 100 MB for PDFs/SVGs/other files or anything with <strong>Attach as file</strong>, and 64 KB for typed plain text/code/JSON/CSV). Folders, apps, and disk images are refused for safety.</p></details>
   <details><summary>Will expanding an image or PDF clobber what I already copied?</summary><p>No. Keyseal swaps in the exact pasteboard types for the file, triggers paste, and restores your previous clipboard contents—including previous file references—as soon as the target app reads it.</p></details>
-  <details><summary>How are embedded files encrypted and synced between Macs?</summary><p>Each embedded file is sealed with AES-256-GCM using a key derived from your local Keychain vault key, stored in <code>Attachments/&lt;uuid&gt;.ksatt</code>, and checked against its SHA-256 digest on load. Folder Sync copies those encrypted blobs through your chosen iCloud Drive or Dropbox folder with zero Keyseal cloud servers.</p></details>
+  <details><summary>How are embedded files encrypted and synced between Macs?</summary><p>Each embedded file is sealed with AES-256-GCM using a key derived from your local Keychain vault key, stored at <code>Attachments/&lt;sha256&gt;.keyseal</code>, and verified against its SHA-256 digest on every load. Folder Sync copies those encrypted blobs through your chosen iCloud Drive or Dropbox folder with zero Keyseal cloud servers.</p></details>
 </div>
 
 <h2>Related guides</h2>

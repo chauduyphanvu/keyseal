@@ -330,6 +330,9 @@ img { max-width: 100%; height: auto; }
 .shot { margin: 0; min-width: 0; }
 .shot img { display: block; }
 .shot figcaption { color: var(--soft); font-size: 15px; margin-top: 2px; }
+.doc > .shot { margin: 32px 0 12px; max-width: 980px; }
+.doc > .shot img { border-radius: 16px; }
+.doc > .shot figcaption { margin-top: 10px; max-width: var(--measure); }
 .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 36px 24px; align-items: end; margin-top: 28px; }
 .icon { display: block; }
 
@@ -448,6 +451,7 @@ main:has(> .close:last-child) + .bottom .wrap { border-top: 0; padding-top: 0; }
 /* Tiles: each thing Keyseal does in the color of the snippet that does it. */
 .primitives { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: clamp(40px, 5vw, 64px); }
 .primitive { border-radius: 28px; padding: 28px 28px 32px; display: flex; flex-direction: column; container-type: inline-size; min-height: 340px; }
+.primitive.wide { grid-column: 1 / -1; min-height: 0; }
 .primitive .sign { font: 800 min(60px, calc(100cqi / (var(--n) * 0.56)))/1 var(--display); letter-spacing: -0.025em; white-space: nowrap; min-height: 66px; display: flex; align-items: center; gap: 8px; margin-bottom: auto; padding-bottom: 40px; font-variant-ligatures: no-common-ligatures; }
 .sign kbd { font-size: 31px; line-height: 1.5; padding: 0 0.42em 0.04em; border-radius: 13px; border-bottom-width: 4px; }
 .primitive h3 { font-size: 27px; }
