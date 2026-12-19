@@ -1,0 +1,32 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:keyseal="https://keyseal.app/xml/2026" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Keyseal for Linux</title>
+    <item>
+        <title>2.4.0</title>
+        <pubDate>Sat, 19 Dec 2026 14:32:22 -0500</pubDate>
+        <link>https://keyseal.app/download/</link>
+        <sparkle:version>16</sparkle:version>
+        <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>6.1</sparkle:minimumSystemVersion>
+        <sparkle:hardwareRequirements>x86_64</sparkle:hardwareRequirements>
+        <keyseal:os>linux</keyseal:os>
+        <keyseal:osFix>false</keyseal:osFix>
+        <description><![CDATA[<p>Keyseal 2.4.0 for Linux (x86_64 &amp; ARM64, X11 &amp; Wayland): native GTK4/libadwaita interface, full vault parity with macOS, Landlock + seccomp Sealed Tap, IBus &amp; Fcitx5 Telex/VNI IMEs, and two-way encrypted Folder Sync.</p>]]></description>
+        <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.4.0/Keyseal-2.4.0-x86_64.AppImage" length="55359992" type="application/octet-stream" sparkle:edSignature="IvibnUSNsXFfrhzg+qkUyFzKbhtpi7sNqSAu9l+BRrzHIfWW7HV+VGo1rDZLnGM7/4GQSd0WQPdXV3BiBEtAAA==" keyseal:sha256="26651875e26adc8397f713da1c8b3a2d96caf6a3a628c41cb4651608d7c601a1" keyseal:arch="x86_64"/>
+    </item>
+    <item>
+        <title>2.4.0</title>
+        <pubDate>Sat, 19 Dec 2026 14:32:22 -0500</pubDate>
+        <link>https://keyseal.app/download/</link>
+        <sparkle:version>16</sparkle:version>
+        <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>6.1</sparkle:minimumSystemVersion>
+        <sparkle:hardwareRequirements>aarch64</sparkle:hardwareRequirements>
+        <keyseal:os>linux</keyseal:os>
+        <keyseal:osFix>false</keyseal:osFix>
+        <description><![CDATA[<p>Keyseal 2.4.0 for Linux (x86_64 &amp; ARM64, X11 &amp; Wayland): native GTK4/libadwaita interface, full vault parity with macOS, Landlock + seccomp Sealed Tap, IBus &amp; Fcitx5 Telex/VNI IMEs, and two-way encrypted Folder Sync.</p>]]></description>
+        <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.4.0/Keyseal-2.4.0-aarch64.AppImage" length="53557768" type="application/octet-stream" sparkle:edSignature="v85HCCZOUrUttBr3ySX/vt2nYpUrOH4OiouG3JOzBtd847EifHYBCV9znLsokjwI0oSK1HPusotlOl7RzCbQCQ==" keyseal:sha256="d17d798fdace254e7b241f449eeabd9aa2488d609249c22232c840abbe321525" keyseal:arch="aarch64"/>
+    </item>
+    </channel>
+</rss>

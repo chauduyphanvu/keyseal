@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS, Windows, and Linux. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Permissions · Keyseal">
 <meta name="twitter:description" content="Why Keyseal needs Accessibility access, what it asks macOS for, and how to fix access that stopped working.">
@@ -111,7 +111,23 @@
 </ul>
 
 <h2>The Keyseal keyboard</h2>
-<p>The Keyseal keyboard is optional, and in beta. It's an input source of its own that shows each expansion before it goes in, and types Vietnamese with Telex or VNI. It needs no other permission. Install it from Keyseal's Settings under Expanding, then log out and back in: macOS lists a new input source only after a new login. Then add “Keyseal – ABC”, “Keyseal – Telex” or “Keyseal – VNI” in Keyboard settings › Input Sources.</p>
+<p>The Keyseal keyboard is optional, and in beta. It's an input source of its own that shows each expansion before it goes in, and types Vietnamese with Telex or VNI. On macOS, install it from Keyseal's Settings under Expanding, then log out and back in and add “Keyseal – ABC”, “Keyseal – Telex” or “Keyseal – VNI” in Keyboard settings › Input Sources. On Windows, the installer registers the optional Keyseal TSF input method. On Linux, enable <code>ibus-keyseal</code> (GNOME/IBus) or <code>fcitx5-keyseal</code> (KDE/Fcitx5).</p>
+
+<h2>Windows</h2>
+<ul>
+  <li><strong>No Administrator required for everyday use:</strong> Keyseal runs at standard Medium Integrity Level so Win32 UIPI allows keyboard expansion in standard apps. Windows intentionally blocks expansion into elevated Administrator windows unless Keyseal is run elevated.</li>
+  <li><strong>Isolated keyboard tap:</strong> <code>keyseal-tap.exe</code> runs in a Restricted Token + Job Object with strict <code>ProcessMitigationPolicy</code> flags and an installer-registered Windows Firewall outbound block rule.</li>
+  <li><strong>Windows Hello:</strong> Sensitive snippets prompt for Windows Hello (PIN, fingerprint, or face) before expanding.</li>
+  <li><strong>Password fields:</strong> Keyseal checks UI Automation <code>IsPassword</code> before expanding and disables typing in password managers and credential prompts.</li>
+</ul>
+
+<h2>Linux (X11 &amp; Wayland)</h2>
+<ul>
+  <li><strong>X11:</strong> Keyseal watches and injects keys using <code>XRecord</code> and <code>XTest</code> with no elevated group membership needed.</li>
+  <li><strong>Wayland:</strong> Keyseal prefers compositor input methods (<code>ibus-keyseal</code> or <code>fcitx5-keyseal</code>) and <code>zwp_virtual_keyboard_v1</code> when available. For global expansion across every Wayland app, Keyseal can read keyboard events non-exclusively via <code>evdev</code> and inject via <code>uinput</code> after you opt in to the installer's udev rule (never using exclusive <code>EVIOCGRAB</code>).</li>
+  <li><strong>Landlock + seccomp Sealed Tap:</strong> <code>keyseal-tap</code> drops filesystem write access via Landlock and blocks <code>AF_INET</code>/<code>AF_INET6</code> sockets via <code>seccomp-bpf</code> before processing keystrokes.</li>
+  <li><strong>Fail-closed secrets:</strong> Under raw <code>uinput</code> without a Unicode IME active, Keyseal refuses to fall back to the clipboard for secret or password-field snippets.</li>
+</ul>
 </div>
 
 </main>
@@ -150,7 +166,7 @@
       <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
     </ul></div>
   </div>
-  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+  <p class="fine">© 2026 <a href="https://ardenfold.com/">Ardenfold</a>. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
 </div></footer>
 </body>
 </html>

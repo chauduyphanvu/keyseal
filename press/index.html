@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS, Windows, and Linux. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Press · Keyseal">
 <meta name="twitter:description" content="The facts about Keyseal, a short and a long description, the icon, and screenshots in light and dark, in one download.">
@@ -72,10 +72,10 @@
 <h2>The facts</h2>
 <table>
   <tbody>
-    <tr><th scope="row">What it is</th><td>A local-first typing engine for the Mac: text, image, PDF, and file triggers, live trigger suggestions and fuzzy recall, ambient context, caret pipelines, multi-field form playbooks, and AI egress sealing, encrypted locally with zero cloud.</td></tr>
-    <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once, with a year of new features; another year is $19. No subscription and no account.</td></tr>
-    <tr><th scope="row">Latest version</th><td>2.3.0 · <a href="../changelog/">What's new</a> · <a href="../download/">Download</a></td></tr>
-    <tr><th scope="row">Needs</th><td>A Mac with Apple silicon and macOS 15 or later.</td></tr>
+    <tr><th scope="row">What it is</th><td>A local-first typing engine for macOS, Windows, and Linux: text, image, PDF, and file triggers, live trigger suggestions and fuzzy recall, ambient context, caret pipelines, multi-field form playbooks, and AI egress sealing, encrypted locally with zero cloud.</td></tr>
+    <tr><th scope="row">Price</th><td>Free for 10 active snippets. Pro is $39 once across all your Macs, PCs, and Linux machines, with a year of new features; another year is $19. No subscription and no account.</td></tr>
+    <tr><th scope="row">Latest version</th><td>2.4.0 · <a href="../changelog/">What's new</a> · <a href="../download/">Download</a></td></tr>
+    <tr><th scope="row">Needs</th><td>macOS 15 or later (Apple silicon), Windows 10 (21H2+) or Windows 11, or Linux (Ubuntu 24.04+, Fedora 40+, Arch; X11 &amp; Wayland).</td></tr>
     <tr><th scope="row">Imports from</th><td>TextExpander, Typinator, Espanso, Raycast, Alfred, aText, Keyboard Maestro, Apple's Text Replacements and CSV.</td></tr>
     <tr><th scope="row">Made by</th><td>Ardenfold</td></tr>
     <tr><th scope="row">Contact</th><td><a href="mailto:support@keyseal.app">support@keyseal.app</a></td></tr>
@@ -83,14 +83,31 @@
 </table>
 
 <h2>In a sentence</h2>
-<p>Keyseal is a local-first typing engine for the Mac—expanding triggers into real keystrokes, vault-encrypted images, PDFs, and files, with live fuzzy recall, RAM-only developer context, multi-field forms, and AI Egress Guard, bought once with zero cloud.</p>
+<p>Keyseal is a local-first typing engine for macOS, Windows, and Linux—expanding triggers into real keystrokes, vault-encrypted images, PDFs, and files, with live fuzzy recall, RAM-only developer context, multi-field forms, and AI Egress Guard, bought once with zero cloud.</p>
 
 <h2>In a paragraph</h2>
-<p>Keyseal is a local-first typing engine for macOS that expands short triggers into real keystrokes, vault-encrypted images, multi-page PDFs, and files across mail, chat, browsers, and terminals. Snippets and embedded attachments (up to 15 MB) are encrypted on your Mac with a key in Keychain, sensitive text snippets require Touch ID, and AI Egress Guard stops protected snippets from leaking into ChatGPT or Claude. Pro adds live caret trigger suggestions, fuzzy and typo-tolerant recall, inline text pipelines, RAM-only terminal and browser context, multi-field form playbooks, encrypted folder sync, Git overlays, and MCP staging for AI coding agents—free for 10 active snippets, or $39 once with zero cloud.</p>
+<p>Keyseal is a local-first typing engine for macOS, Windows 10/11, and Linux (X11 &amp; Wayland) that expands short triggers into real keystrokes, vault-encrypted images, multi-page PDFs, and files across mail, chat, browsers, and terminals. Snippets and embedded attachments (up to 15 MB) are encrypted locally with AES-256-GCM and a key in your OS keyring (macOS Keychain, Windows DPAPI/Credential Manager, or Linux Secret Service), sensitive text snippets require biometric or OS verification (Touch ID, Windows Hello, Polkit), and AI Egress Guard stops protected snippets from leaking into ChatGPT or Claude. Pro adds live caret trigger suggestions, fuzzy and typo-tolerant recall, inline text pipelines, RAM-only terminal and browser context, multi-field form playbooks, encrypted cross-OS folder sync, Git overlays, and MCP staging for AI coding agents—free for 10 active snippets, or $39 once for all your computers with zero cloud.</p>
 
 <h2>The icon</h2>
 <p><img class="icon" src="keyseal-icon.png" width="128" height="128" alt="Keyseal's icon: a seal pressed in red wax on paper."></p>
 <p><a href="keyseal-icon.png">PNG, 1024 by 1024</a> · <a href="keyseal-icon.svg">SVG</a></p>
+
+<h2>Cross-platform screenshots (Windows 11 &amp; Linux)</h2>
+<p>Native WinUI 3 + Mica on Windows 11 and direct Swift GTK4 / libadwaita on Ubuntu Linux, sharing the same AES-256 vault and 7-room Loud-stage design as macOS.</p>
+<div class="shots">
+  <figure class="shot">
+    <img src="../assets/guides/cross-platform-windows.png" alt="Keyseal running natively on Windows 11 with WinUI 3, Mica backdrop, 7-room sidebar, live Try-It expansion, and Caret HUD overlay." loading="lazy" decoding="async">
+    <figcaption>Windows 11 (WinUI 3 + Mica + Caret HUD) · <a href="../assets/guides/cross-platform-windows.png">PNG</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="../assets/guides/cross-platform-linux.png" alt="Keyseal running natively on Ubuntu Linux with GTK4 and libadwaita, 7-room sidebar, Loud-stage snippet word card, and live Try-It panel." loading="lazy" decoding="async">
+    <figcaption>Linux (GTK4 / libadwaita) · <a href="../assets/guides/cross-platform-linux.png">PNG</a></figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="../assets/guides/cross-platform-rooms.png" alt="Side-by-side comparison of Keyseal rooms across Windows 11 and Linux showing Playbooks, Records, Entities, Activity, Places, and Keys parity." loading="lazy" decoding="async">
+    <figcaption>Cross-platform room parity · <a href="../assets/guides/cross-platform-rooms.png">PNG</a></figcaption>
+  </figure>
+</div>
 
 <h2>Screenshots</h2>
 <p>Each in light and dark, at twice its size, with the window's shadow on a clear background. The library in them is made up.</p>
@@ -206,7 +223,7 @@
       <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
     </ul></div>
   </div>
-  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+  <p class="fine">© 2026 <a href="https://ardenfold.com/">Ardenfold</a>. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
 </div></footer>
 </body>
 </html>

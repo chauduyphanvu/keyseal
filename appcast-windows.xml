@@ -1,0 +1,19 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:keyseal="https://keyseal.app/xml/2026" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Keyseal for Windows</title>
+    <item>
+        <title>2.4.0</title>
+        <pubDate>Sat, 19 Dec 2026 14:32:22 -0500</pubDate>
+        <link>https://keyseal.app/download/</link>
+        <sparkle:version>16</sparkle:version>
+        <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+        <sparkle:minimumSystemVersion>10.0.19044</sparkle:minimumSystemVersion>
+        <sparkle:hardwareRequirements>x64</sparkle:hardwareRequirements>
+        <keyseal:os>windows</keyseal:os>
+        <keyseal:osFix>false</keyseal:osFix>
+        <description><![CDATA[<p>Keyseal 2.4.0 for Windows 10 (21H2+) and Windows 11: native WinUI 3 interface with Mica backdrop, full vault parity with macOS, Windows Hello verification, optional TSF Telex/VNI/ABC keyboard, and two-way encrypted Folder Sync.</p>]]></description>
+        <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.4.0/Keyseal-2.4.0-x64-Setup.exe" length="87261596" type="application/octet-stream" sparkle:edSignature="nDUcIUKzQBNEVsSThUE+ylPzGAU5cGvXcq0SHlreHRbgP8aKFUJPXaj6/H7JAq0k3yT6C9J0VXjXCsuz3L6YCg==" keyseal:sha256="bcd0e18d4d0e3ef3b531668b7c6fdca59cebadb5fed766ffe5016130f680e0f5" keyseal:arch="x64"/>
+    </item>
+    </channel>
+</rss>

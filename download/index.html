@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Download Keyseal for macOS</title>
-<meta name="description" content="Download the latest version of Keyseal for macOS, install with Homebrew, or email yourself the Mac download link from your phone.">
+<title>Download Keyseal for macOS, Windows &amp; Linux</title>
+<meta name="description" content="Download Keyseal for macOS, Windows 10/11, or Linux (X11 &amp; Wayland), install via Homebrew or winget, or email yourself a link.">
 <link rel="canonical" href="https://keyseal.app/download/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Keyseal">
-<meta property="og:title" content="Download Keyseal for macOS">
-<meta property="og:description" content="Download the latest version of Keyseal for macOS, install with Homebrew, or email yourself the Mac download link from your phone.">
+<meta property="og:title" content="Download Keyseal for macOS, Windows &amp; Linux">
+<meta property="og:description" content="Download Keyseal for macOS, Windows 10/11, or Linux (X11 &amp; Wayland), install via Homebrew or winget, or email yourself a link.">
 <meta property="og:url" content="https://keyseal.app/download/">
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS, Windows, and Linux. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Download Keyseal for macOS">
-<meta name="twitter:description" content="Download the latest version of Keyseal for macOS, install with Homebrew, or email yourself the Mac download link from your phone.">
+<meta name="twitter:title" content="Download Keyseal for macOS, Windows &amp; Linux">
+<meta name="twitter:description" content="Download Keyseal for macOS, Windows 10/11, or Linux (X11 &amp; Wayland), install via Homebrew or winget, or email yourself a link.">
 <meta name="twitter:image" content="https://keyseal.app/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Keyseal changelog" href="https://keyseal.app/changelog/feed.xml">
 <link rel="icon" href="../assets/seal.svg" type="image/svg+xml">
@@ -40,7 +40,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Download Keyseal for macOS",
+          "name": "Download Keyseal for macOS, Windows & Linux",
           "item": "https://keyseal.app/download/"
         }
       ]
@@ -67,15 +67,15 @@
 <header class="page-head"><div class="wrap">
 <p class="eyebrow">Get Keyseal</p>
 <h1>Download Keyseal</h1>
-<p class="lede">Keyseal 2.3.0 for macOS 15 or later on Apple silicon (~20 MB). Free for 10 active snippets, with 14 days of Pro and no credit card required.</p>
+<p class="lede">Keyseal 2.4.0 for macOS, Windows, and Linux. Free for 10 active snippets, with 14 days of Pro on every computer and no credit card required.</p>
 </div></header>
 <div class="doc download-page" data-download-page data-dmg="https://api.keyseal.app/download">
 <section class="download-mac">
-  <h2>Install on your Mac</h2>
-  <p class="status" data-download-status role="status">Click below to download the signed and notarized disk image.</p>
+  <h2>macOS</h2>
+  <p class="status" data-download-status role="status">macOS 15 or later on Apple silicon (~22 MB). Signed and notarized disk image.</p>
   <p class="cta">
-    <a class="button" href="https://api.keyseal.app/download" data-download-direct>Download Keyseal 2.3.0</a>
-    <a class="more" href="../changelog/">What's new in 2.3.0</a>
+    <a class="button" href="https://api.keyseal.app/download" data-download-direct>Download for macOS (2.4.0)</a>
+    <a class="more" href="../changelog/">What's new in 2.4.0</a>
   </p>
   
   <p class="note">Or install with Homebrew:</p>
@@ -83,21 +83,44 @@
   
   <h3>After the download finishes</h3>
   <ol>
-    <li>Open <code>Keyseal-2.3.0.dmg</code> from your Downloads folder.</li>
+    <li>Open <code>Keyseal-2.4.0.dmg</code> from your Downloads folder.</li>
     <li>Drag <strong>Keyseal</strong> into your <strong>Applications</strong> folder.</li>
     <li>Open Keyseal and allow Accessibility when macOS asks — <a href="../permissions/">why Keyseal needs it</a>.</li>
   </ol>
-  <p class="note">Already bought Pro? Open the link from your license email, or <a href="../resend/">resend your license</a>. Coming from another expander? <a href="../help/#moving-to-keyseal">Import your snippets</a> in a few clicks.</p>
+</section>
+
+<section class="download-windows" id="windows">
+  <h2>Windows</h2>
+  <p>Windows 10 (21H2+) or Windows 11 (x64). Native WinUI 3 app with Windows Hello verification, optional TSF Telex/VNI/ABC keyboard, and encrypted Folder Sync with macOS &amp; Linux.</p>
+  <p class="cta">
+    <a class="button" href="https://api.keyseal.app/download?os=windows">Download for Windows (2.4.0)</a>
+  </p>
+  
+  <p class="note">Or install with winget:</p>
+  <div class="brew"><code>winget install Ardenfold.Keyseal</code><button type="button" class="brew-copy" data-copy="winget install Ardenfold.Keyseal">Copy</button></div>
+  
+  <p class="note">Run <code>Keyseal-2.4.0-x64-Setup.exe</code> to install Keyseal, <code>keyseal-tap.exe</code> (with a Windows Firewall outbound block rule), the <code>ks</code> CLI, and the optional TSF input method.</p>
+</section>
+
+<section class="download-linux" id="linux">
+  <h2>Linux</h2>
+  <p>Linux (Ubuntu 24.04+, Fedora 40+, Arch; X11 &amp; Wayland) (x86_64 &amp; ARM64). Native GTK4 / libadwaita app with Landlock + seccomp Sealed Tap, X11 &amp; Wayland support, and IBus / Fcitx5 Telex &amp; VNI engines.</p>
+  <p class="cta">
+    <a class="button" href="https://api.keyseal.app/download?os=linux">Download Linux AppImage (2.4.0)</a>
+    <a class="more" href="https://github.com/chauduyphanvu/keyseal/releases/tag/v2.4.0">.deb &amp; .rpm packages</a>
+  </p>
+  <p class="note">For Wayland global expansion, install the <code>.deb</code> or <code>.rpm</code> package (which registers the udev <code>uinput</code> rule) or enable <code>ibus-keyseal</code> / <code>fcitx5-keyseal</code> — see <a href="../permissions/">Permissions</a>.</p>
+  <p class="note">Already bought Pro? One license works on all your Macs, PCs, and Linux machines. Open the link from your license email, or <a href="../resend/">resend your license</a>. Coming from another expander? <a href="../help/#moving-to-keyseal">Import your snippets</a> in a few clicks.</p>
 </section>
 
 <section class="download-mobile" id="email-link">
-  <h2>On your phone? Send the link to your Mac</h2>
-  <p>Keyseal is a native Mac app (macOS 15 or later, Apple silicon). Enter your email and we'll send you the download link and Homebrew command for when you're back at your Mac.</p>
+  <h2>On your phone? Send the link to your computer</h2>
+  <p>Keyseal runs natively on macOS, Windows, and Linux. Enter your email and we'll send you the download link for when you're back at your desk.</p>
   <form data-endpoint="remind">
     <div class="field">
       <label class="visually-hidden" for="remind-email">Email address</label>
       <input id="remind-email" type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
-      <button type="submit">Email Me the Mac Link</button>
+      <button type="submit">Email Me the Download Link</button>
     </div>
     <div class="cf-turnstile" data-sitekey="0x4AAAAAAGWHD9aMqs5W5Moq"></div>
     <p class="status" role="status"></p>
@@ -143,7 +166,7 @@
       <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
     </ul></div>
   </div>
-  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+  <p class="fine">© 2026 <a href="https://ardenfold.com/">Ardenfold</a>. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
 </div></footer>
 </body>
 </html>

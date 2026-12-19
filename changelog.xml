@@ -7,6 +7,20 @@
     <description>Release notes for Keyseal, the local-first typing engine for macOS.</description>
     <language>en-us</language>
     <item>
+      <title>Keyseal 2.4.0</title>
+      <link>https://keyseal.app/changelog/#v2.4.0</link>
+      <guid isPermaLink="true">https://keyseal.app/changelog/#v2.4.0</guid>
+      <pubDate>Sat, 19 Dec 2026 14:32:19 -0500</pubDate>
+      <description><![CDATA[<p>Keyseal 2.4 brings the full local-first Keyseal typing engine to <strong>Windows 10/11</strong> and <strong>Linux (X11 &amp; Wayland)</strong> alongside macOS — with one vault format, two-way encrypted Folder Sync, and one Pro license covering every computer you own.</p>
+<ul>
+  <li><strong>Native Windows 10/11 app (WinUI 3 + Mica):</strong> Full 7-room Loud-stage desktop interface powered by <code>KeysealBridge.dll</code>, Windows Hello biometric verification for sensitive snippets, DPAPI/Credential Manager vault key storage, <code>WDA_EXCLUDEFROMCAPTURE</code> screen-capture exclusion on caret HUDs, optional Text Services Framework (TSF) ABC/Telex/VNI input method, restricted Medium-IL <code>keyseal-tap.exe</code> with an outbound Windows Firewall block rule, and <code>ks.exe</code> CLI &amp; MCP server.</li>
+  <li><strong>Native Linux app (GTK4 / libadwaita):</strong> Direct Swift desktop app with native libadwaita chrome and Bricolage Grotesque typography, Secret Service (<code>libsecret</code>) key storage, Polkit verification, X11 and Wayland (<code>uinput</code> + IBus / Fcitx5 ABC/Telex/VNI) expansion, Landlock + seccomp-bpf sandboxed <code>keyseal-tap</code>, and <code>ks</code> CLI &amp; MCP server — packaged as portable AppImages and Debian/Ubuntu <code>.deb</code> packages for both <code>x86_64</code> and <code>ARM64</code>.</li>
+  <li><strong>Two-way encrypted cross-OS Folder Sync (Pro):</strong> Sync one AES-256-GCM vault (and content-addressed <code>Attachments/&lt;sha256&gt;.keyseal</code> image, PDF, and file blobs) seamlessly across macOS, Windows, and Linux via iCloud Drive, Dropbox, OneDrive, or Syncthing — zero Keyseal servers, verified on arrival.</li>
+  <li><strong>Portable rich text, images, PDFs &amp; files:</strong> Cross-platform <code>RichDocument</code> + portable flat RTFD/HTML codecs keep formatted snippets, links, and encrypted attachments compatible between macOS, Windows, and Linux.</li>
+  <li><strong>One license for all your computers:</strong> Your existing Keyseal Pro license activates offline on every Mac, Windows PC, and Linux machine you own at no extra cost.</li>
+</ul>]]></description>
+    </item>
+    <item>
       <title>Keyseal 2.3.0</title>
       <link>https://keyseal.app/changelog/#v2.3.0</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.3.0</guid>
@@ -38,7 +52,7 @@
       <title>Keyseal 2.2.4</title>
       <link>https://keyseal.app/changelog/#v2.2.4</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.4</guid>
-      <pubDate>Sun, 13 Dec 2026 17:26:13 -0500</pubDate>
+      <pubDate>Sun, 13 Dec 2026 22:05:24 +0000</pubDate>
       <description><![CDATA[<p>Reliable Tab Stops across long snippets, web and Electron editors, smart punctuation fields, and Fill-In fallback.</p>
 <ul>
   <li>Long and multi-line snippets with tab stops now open and step through stops reliably instead of leaving the caret at the end—including in Chrome, Electron apps, Obsidian, Notion, and other rich web editors where the field updates asynchronously after pasting.</li>
@@ -51,7 +65,7 @@
       <title>Keyseal 2.2.3</title>
       <link>https://keyseal.app/changelog/#v2.2.3</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.3</guid>
-      <pubDate>Wed, 16 Dec 2026 18:23:36 +0000</pubDate>
+      <pubDate>Sat, 12 Dec 2026 00:17:56 +0000</pubDate>
       <description><![CDATA[<p>Much faster expansion in terminals and AI coding TUIs, with instant clipboard restoration and tighter clipboard privacy.</p>
 <ul>
   <li>Long and multi-line snippets (64 bytes or more, or three or more lines) now go into Ghostty, Terminal, iTerm2, Kitty, WezTerm, Warp, and the integrated terminals in VS Code, Cursor, Windsurf, and Antigravity in one atomic bracketed paste instead of key by key—cutting long-prompt delivery from seconds to a few milliseconds in TUIs like Claude Code and <code>agy</code>.</li>
@@ -64,7 +78,7 @@
       <title>Keyseal 2.2.2</title>
       <link>https://keyseal.app/changelog/#v2.2.2</link>
       <guid isPermaLink="true">https://keyseal.app/changelog/#v2.2.2</guid>
-      <pubDate>Wed, 16 Dec 2026 18:23:36 +0000</pubDate>
+      <pubDate>Thu, 10 Dec 2026 17:27:35 +0000</pubDate>
       <description><![CDATA[<p>Keyseal now runs on macOS 15 Sequoia and later, with faster first-run setup, richer starter snippets, and a one-time summary when the 14-day Pro trial ends.</p>
 <ul>
   <li>macOS 15 Sequoia support: Keyseal now runs on macOS 15 or later on Apple silicon (on-device Apple Intelligence reply-slot extraction stays available on macOS 26 and later).</li>

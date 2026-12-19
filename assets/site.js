@@ -871,17 +871,27 @@ function postForm(form) {
     });
 }
 
-// The feedback page, opened from Keyseal with ?v=<version>&os=<macOS>: both go with the message, and the page says so.
+// The feedback page, opened from Keyseal with ?v=<version>&os=<os>: both go with the message, and the page says so.
 // Send Report also puts the diagnostics in #diagnostics=<base64url>.
 function sentWith(form) {
     const query = new URLSearchParams(location.search);
     const clean = (value) => (/^[0-9A-Za-z.() -]{1,40}$/.test(value ?? "") ? value : "");
     const version = clean(query.get("v"));
-    const macOS = clean(query.get("os"));
+    const rawOS = clean(query.get("os"));
+    const isBareMacVersion = /^\d/.test(rawOS);
     form.querySelector("[name=version]").value = version;
-    form.querySelector("[name=macOS]").value = macOS;
+    const macField = form.querySelector("[name=macOS]");
+    const osField = form.querySelector("[name=os]");
+    if (isBareMacVersion) {
+        if (macField) macField.value = rawOS;
+        if (osField) osField.value = "";
+    } else {
+        if (macField) macField.value = "";
+        if (osField) osField.value = rawOS;
+    }
+    const platformLabel = rawOS ? (isBareMacVersion ? `macOS ${rawOS}` : rawOS) : "";
     const line = form.querySelector(".sent-with");
-    const about = [version && `Keyseal ${version}`, macOS && `macOS ${macOS}`].filter(Boolean).join(" on ");
+    const about = [version && `Keyseal ${version}`, platformLabel].filter(Boolean).join(" on ");
     if (about) {
         line.textContent = `Sent with: ${about}.`;
         line.hidden = false;
@@ -1041,15 +1051,28 @@ function stickyHeader() {
     observer.observe(sentinel);
 }
 
-// Download page: auto-start the signed disk image on macOS desktop; prioritize email reminder on phones/non-Mac.
+// Download page: prioritize the visitor's desktop OS (macOS, Windows, or Linux); prioritize email reminder on phones/tablets.
 function downloadPage(root) {
     const dmg = root.dataset.dmg;
     const status = root.querySelector("[data-download-status]");
     const direct = root.querySelector("[data-download-direct]");
+    const ua = navigator.userAgent || "";
+    const isWindowsDesktop = /Windows NT/i.test(ua);
+    const isLinuxDesktop = /Linux/i.test(ua) && !/Android/i.test(ua);
+    if (isWindowsDesktop) {
+        const win = root.querySelector(".download-windows");
+        if (win) root.prepend(win);
+        return;
+    }
+    if (isLinuxDesktop) {
+        const lin = root.querySelector(".download-linux");
+        if (lin) root.prepend(lin);
+        return;
+    }
     if (!isMacDesktop) {
-        const mac = root.querySelector(".download-mac");
-        if (mac) root.append(mac);
-        if (status) status.textContent = "You're not on a Mac right now — use the form above to email yourself the link, or download the .dmg below.";
+        const mobile = root.querySelector(".download-mobile");
+        if (mobile) root.prepend(mobile);
+        if (status) status.textContent = "You're on a mobile device — use the form above to email yourself the link, or pick a desktop installer below.";
         return;
     }
     if (!dmg || dmg === "#" || location.hash === "#email-link") return;

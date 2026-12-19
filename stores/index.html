@@ -15,7 +15,7 @@
 <meta property="og:image" content="https://keyseal.app/assets/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Keyseal: private typing engine for macOS. Encrypted locally, zero cloud, one-time purchase.">
+<meta property="og:image:alt" content="Keyseal: private typing engine for macOS, Windows, and Linux. Encrypted locally, zero cloud, one-time purchase.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="What Keyseal stores · Keyseal">
 <meta name="twitter:description" content="Every file Keyseal keeps on your Mac, what&#x27;s in it and for how long, and the one request it sends: the update check.">
@@ -70,8 +70,8 @@
 <p class="lede">Everything Keyseal keeps is on your Mac, and in a folder you sync if you turn on sync. The only thing it sends is the update check, shown below exactly as it goes.</p>
 </div></header>
 <div class="doc">
-<h2>On your Mac</h2>
-<p>In <code>~/Library/Application Support/Keyseal</code>. Each file except the license is encrypted with AES-256-GCM, and the key is kept in your Mac's Keychain, where only Keyseal can read it. The license is signed, not encrypted, and holds only what's listed below. <a href="../formats/">File formats</a> shows how each file is laid out.</p>
+<h2>On your computer</h2>
+<p>Vault files live in <code>~/Library/Application Support/Keyseal</code> on macOS, <code>%LOCALAPPDATA%\Keyseal</code> on Windows, and <code>~/.local/share/keyseal</code> (or <code>$XDG_DATA_HOME/keyseal</code>) on Linux. Each file except the license is encrypted with AES-256-GCM, and the master key is kept in your OS secret store (macOS Keychain, Windows Credential Manager + DPAPI, or Linux Secret Service / libsecret via GNOME Keyring or KWallet), where only your user account can read it. The license is signed, not encrypted, and holds only what's listed below. <a href="../formats/">File formats</a> shows how each file is laid out.</p>
 <table>
   <thead><tr><th scope="col">File</th><th scope="col">What's in it</th><th scope="col">For how long</th></tr></thead>
   <tbody>
@@ -88,7 +88,7 @@
   </tbody>
 </table>
 <p>When expanding an embedded binary, image, or PDF trigger, Keyseal briefly stages a decrypted copy inside <code>~/Library/Caches/app.keyseal.Keyseal/Staging</code> with owner-only permissions (<code>0700</code> directory, <code>0600</code> file) so target apps can read the file reference; staged copies expire after 120 seconds and are swept automatically on expiry, vault lock, quit, and launch.</p>
-<p>Keyseal also uses local-only Unix domain sockets (<code>context.sock</code>, <code>compose.sock</code>, and <code>rpc.sock</code>, owner-only permissions) to receive shell context frames, talk to its optional keyboard helper, and serve local <code>ks</code> commands on this Mac. None opens a network port. Ambient Context Bus frames (such as your active git branch, terminal command, browser URL, and up to 20 recent non-concealed clipboard items) stay strictly in RAM. They are never serialized to disk and are cleared when your Mac locks or sleeps.</p>
+<p>Keyseal also uses local-only IPC channels — owner-only Unix domain sockets (<code>context.sock</code>, <code>compose.sock</code>, and <code>rpc.sock</code>) on macOS and Linux (<code>$XDG_RUNTIME_DIR/keyseal/</code>), and local-only Named Pipes (<code>\\.\pipe\keyseal-*</code> with <code>PIPE_REJECT_REMOTE_CLIENTS</code> and current-user DACLs) on Windows — to receive shell context frames, talk to its optional keyboard helper, and serve local <code>ks</code> commands. None opens a network port. Ambient Context Bus frames (such as your active git branch, terminal command, browser URL, and up to 20 recent non-concealed clipboard items) stay strictly in RAM. They are never serialized to disk and are cleared when your computer locks or sleeps.</p>
 <p>Keyseal's preferences also hold the day your trial started, so reinstalling doesn't restart it, and whether Keyseal has told you it ended. The keys you type are held in memory only, a few at a time, to spot a trigger. They are never written down or sent.</p>
 <h2>In the folder you sync</h2>
 <p>Only with sync turned on, in Settings › Sync. Keyseal writes to the folder and reads from it; iCloud Drive, Dropbox or whichever service syncs the folder moves the files between your Macs, under its own terms. Keyseal never connects to it. The service sees each file's name, size and when it changed, not what's in it.</p>
@@ -104,9 +104,11 @@
 <p>When Keyseal pastes, it puts back what was on the clipboard a moment later. If that was copied from a password manager, the password manager can no longer clear it by itself, so Keyseal clears it 90 seconds later, unless you've copied something else.</p>
 
 <h2>What Keyseal sends</h2>
-<p>One request, once a day, if you allow it when Keyseal asks. It asks for the list of versions:</p>
-<pre>GET https://keyseal.app/appcast.xml
-User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
+<p>One request, once a day, if you allow it when Keyseal asks. It asks for the list of versions for your operating system:</p>
+<pre>GET https://keyseal.app/appcast.xml          (macOS)
+GET https://keyseal.app/appcast-windows.xml  (Windows)
+GET https://keyseal.app/appcast-linux.xml    (Linux)
+User-Agent: Keyseal/2.4.0 ...</pre>
 <p>That's Keyseal's name and version, and the version of Sparkle, the open-source updater it uses. Nothing about your Mac, your snippets or how you use them goes with it. Like any request, it reaches the server from your internet address. The server adds one to a count of that day's checks for that version, once for each internet address, which is how we know about how many copies are in use. It keeps the address until a day or two after the check, only for that, and nothing else about the request. Settings › Privacy &amp; Vault › Automatic update checks turns it off; Check Now sends the same request when you choose.</p>
 <p>When you install an update, Keyseal downloads it from GitHub, where the disk images are kept.</p>
 <p>Keyseal checks your license on your Mac. It never sends it anywhere.</p>
@@ -119,12 +121,12 @@ User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
   <div class="wrap">
     <div>
       <h2>Try Keyseal free</h2>
-      <p>Free for the 10 snippets you use most, with 14 days of Pro on every Mac. No credit card required.</p>
+      <p>Free for the 10 snippets you use most, with 14 days of Pro on every computer. No credit card required.</p>
     </div>
     <div class="close-actions">
-      <a class="button" href="../download/">Download Keyseal 2.3.0</a>
+      <a class="button" href="../download/">Download Keyseal 2.4.0</a>
       <div class="brew"><code>brew install --cask chauduyphanvu/keyseal/keyseal</code><button type="button" class="brew-copy" data-copy="brew install --cask chauduyphanvu/keyseal/keyseal">Copy</button></div>
-      <p class="fine">macOS 15 or later, Apple silicon · Native Swift (~20 MB)</p>
+      <p class="fine">macOS, Windows &amp; Linux · Native Swift, WinUI 3 &amp; GTK4 (~22 MB)</p>
     </div>
   </div>
 </section>
@@ -165,7 +167,7 @@ User-Agent: Keyseal/2.3.0 Sparkle/2.10.1</pre>
       <li><a href="https://paddle.net">Receipts &amp; invoices</a></li>
     </ul></div>
   </div>
-  <p class="fine">© 2026 Ardenfold. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
+  <p class="fine">© 2026 <a href="https://ardenfold.com/">Ardenfold</a>. Our order process is run by our online reseller Paddle.com, the merchant of record for all our orders.</p>
 </div></footer>
 </body>
 </html>

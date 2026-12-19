@@ -1,5 +1,13 @@
-# Keep Sparkle update feed fresh for rapid hotfixes
+# Keep update feeds fresh for rapid hotfixes
 /appcast.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/appcast-windows.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300
+
+/appcast-linux.xml
   Content-Type: application/xml; charset=utf-8
   Cache-Control: public, max-age=300
 

@@ -3,6 +3,25 @@
     <channel>
         <title>Keyseal</title>
         <item>
+            <title>2.4.0</title>
+            <pubDate>Sat, 19 Dec 2026 14:32:19 -0500</pubDate>
+            <link>https://keyseal.app</link>
+            <sparkle:version>16</sparkle:version>
+            <sparkle:shortVersionString>2.4.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description><![CDATA[<p>Keyseal 2.4 brings the full local-first Keyseal typing engine to <strong>Windows 10/11</strong> and <strong>Linux (X11 &amp; Wayland)</strong> alongside macOS — with one vault format, two-way encrypted Folder Sync, and one Pro license covering every computer you own.</p>
+<ul>
+  <li><strong>Native Windows 10/11 app (WinUI 3 + Mica):</strong> Full 7-room Loud-stage desktop interface powered by <code>KeysealBridge.dll</code>, Windows Hello biometric verification for sensitive snippets, DPAPI/Credential Manager vault key storage, <code>WDA_EXCLUDEFROMCAPTURE</code> screen-capture exclusion on caret HUDs, optional Text Services Framework (TSF) ABC/Telex/VNI input method, restricted Medium-IL <code>keyseal-tap.exe</code> with an outbound Windows Firewall block rule, and <code>ks.exe</code> CLI &amp; MCP server.</li>
+  <li><strong>Native Linux app (GTK4 / libadwaita):</strong> Direct Swift desktop app with native libadwaita chrome and Bricolage Grotesque typography, Secret Service (<code>libsecret</code>) key storage, Polkit verification, X11 and Wayland (<code>uinput</code> + IBus / Fcitx5 ABC/Telex/VNI) expansion, Landlock + seccomp-bpf sandboxed <code>keyseal-tap</code>, and <code>ks</code> CLI &amp; MCP server — packaged as portable AppImages and Debian/Ubuntu <code>.deb</code> packages for both <code>x86_64</code> and <code>ARM64</code>.</li>
+  <li><strong>Two-way encrypted cross-OS Folder Sync (Pro):</strong> Sync one AES-256-GCM vault (and content-addressed <code>Attachments/&lt;sha256&gt;.keyseal</code> image, PDF, and file blobs) seamlessly across macOS, Windows, and Linux via iCloud Drive, Dropbox, OneDrive, or Syncthing — zero Keyseal servers, verified on arrival.</li>
+  <li><strong>Portable rich text, images, PDFs &amp; files:</strong> Cross-platform <code>RichDocument</code> + portable flat RTFD/HTML codecs keep formatted snippets, links, and encrypted attachments compatible between macOS, Windows, and Linux.</li>
+  <li><strong>One license for all your computers:</strong> Your existing Keyseal Pro license activates offline on every Mac, Windows PC, and Linux machine you own at no extra cost.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.4.0/Keyseal-2.4.0.dmg" length="21940595" type="application/octet-stream" sparkle:edSignature="CozTnhiJUPkJ7dQrLheddzN5acdAILBmZWCHAXmKPlTc32gMR1Sx8EJWa0CecN5YBaEkUeXvF1Nz3obNVvvxBA=="/>
+        </item>
+        <item>
             <title>2.3.0</title>
             <pubDate>Wed, 16 Dec 2026 12:40:30 -0500</pubDate>
             <link>https://keyseal.app</link>
@@ -39,24 +58,6 @@
 </ul>
 ]]></description>
             <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.5/Keyseal-2.2.5.dmg" length="19934266" type="application/octet-stream" sparkle:edSignature="f/7jMKKQfrOYtZR6Fag/GsmwKvgscwNIdpCrk4ZHr5EFj63slU+LIpxgFRQDmsZWFfKfeH2rOFl5/ZeIviVwBA=="/>
-        </item>
-        <item>
-            <title>2.2.4</title>
-            <pubDate>Sun, 13 Dec 2026 17:26:13 -0500</pubDate>
-            <link>https://keyseal.app</link>
-            <sparkle:version>13</sparkle:version>
-            <sparkle:shortVersionString>2.2.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description><![CDATA[<p>Reliable Tab Stops across long snippets, web and Electron editors, smart punctuation fields, and Fill-In fallback.</p>
-<ul>
-  <li>Long and multi-line snippets with tab stops now open and step through stops reliably instead of leaving the caret at the end—including in Chrome, Electron apps, Obsidian, Notion, and other rich web editors where the field updates asynchronously after pasting.</li>
-  <li>Tab stops stay aligned in editors that rewrite whitespace or punctuation on insert: non-breaking spaces, collapsed newlines in contenteditable fields, and macOS Smart Quotes, Smart Dashes, and Smart Ellipses no longer cause live stops or linked mirrors to drop out.</li>
-  <li>When an app blocks live accessibility selection or uses a proxy input (such as Monaco, xterm, rich HTML composers, or formatted paste targets), Keyseal cleanly opens the Fill-In sheet instead of bypassing stops or leaving raw placeholders behind.</li>
-  <li>Triggers completed with a word delimiter or Return preserve trailing text, duplicate mirrors wait safely for slow renderers, <code>&#123;&#123;cursor}}</code> stops land accurately at the end of a stop, and password fields remain strictly excluded.</li>
-</ul>
-]]></description>
-            <enclosure url="https://github.com/chauduyphanvu/keyseal/releases/download/v2.2.4/Keyseal-2.2.4.dmg" length="19767959" type="application/octet-stream" sparkle:edSignature="gMQSyt2HYu06+t8/6gxiMOuwqz15xD6T5CA4eeN0qkIgmVr/f4ZbPdxWBeO0yBIBUFgzqaJ0xwgNxW3UzbUhAA=="/>
         </item>
         <item>
             <title>2.2.1</title>
