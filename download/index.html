@@ -96,10 +96,7 @@
     <a class="button" href="https://api.keyseal.app/download?os=windows">Download for Windows (2.4.0)</a>
   </p>
   
-  <p class="note">Or install with winget:</p>
-  <div class="brew"><code>winget install Ardenfold.Keyseal</code><button type="button" class="brew-copy" data-copy="winget install Ardenfold.Keyseal">Copy</button></div>
-  
-  <p class="note">Run <code>Keyseal-2.4.0-x64-Setup.exe</code> to install Keyseal, <code>keyseal-tap.exe</code> (with a Windows Firewall outbound block rule), the <code>ks</code> CLI, and the optional TSF input method.</p>
+  <p class="note">Run <code>Keyseal-2.4.0-x64-Setup.exe</code> to install Keyseal, <code>keyseal-tap.exe</code> (with a Windows Firewall outbound block rule), the <code>ks</code> CLI, and the optional TSF input method. The Windows installer is currently unsigned while we set up Authenticode signing, so Windows SmartScreen will ask you to click <strong>More info → Run anyway</strong>; you can verify the SHA-256 digest and Ed25519 signature in <a href="../appcast-windows.xml">appcast-windows.xml</a>.</p>
 </section>
 
 <section class="download-linux" id="linux">
@@ -107,9 +104,9 @@
   <p>Linux (Ubuntu 24.04+, Fedora 40+, Arch; X11 &amp; Wayland) (x86_64 &amp; ARM64). Native GTK4 / libadwaita app with Landlock + seccomp Sealed Tap, X11 &amp; Wayland support, and IBus / Fcitx5 Telex &amp; VNI engines.</p>
   <p class="cta">
     <a class="button" href="https://api.keyseal.app/download?os=linux">Download Linux AppImage (2.4.0)</a>
-    <a class="more" href="https://github.com/chauduyphanvu/keyseal/releases/tag/v2.4.0">.deb &amp; .rpm packages</a>
+    <a class="more" href="https://github.com/chauduyphanvu/keyseal/releases/tag/v2.4.0">.deb packages &amp; ARM64 AppImage</a>
   </p>
-  <p class="note">For Wayland global expansion, install the <code>.deb</code> or <code>.rpm</code> package (which registers the udev <code>uinput</code> rule) or enable <code>ibus-keyseal</code> / <code>fcitx5-keyseal</code> — see <a href="../permissions/">Permissions</a>.</p>
+  <p class="note">For Wayland global expansion, install the <code>.deb</code> package (which registers the udev <code>uinput</code> rule) or enable <code>ibus-keyseal</code> / <code>fcitx5-keyseal</code> — see <a href="../permissions/">Permissions</a>.</p>
   <p class="note">Already bought Pro? One license works on all your Macs, PCs, and Linux machines. Open the link from your license email, or <a href="../resend/">resend your license</a>. Coming from another expander? <a href="../help/#moving-to-keyseal">Import your snippets</a> in a few clicks.</p>
 </section>
 
